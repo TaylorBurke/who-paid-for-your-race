@@ -1,0 +1,395 @@
+# Headline facts for "Who Paid For Your Race?" (ticket #9).
+# Field dictionary and licensing notes: headline_facts.md.
+# retrieved: 2026-11-30 for every entry. Final post-election OpenSecrets totals were not
+# found; OpenSecrets.org itself returned HTTP 403 to our fetcher, so OpenSecrets figures
+# below are read from a reprint (Truthout, published by OpenSecrets authors) or from news
+# outlets quoting OpenSecrets, and are labelled as such.
+facts:
+
+  # ---- Total cost of the 2026 cycle ----
+  - id: total_cost_2026_opensecrets_projection
+    label: Projected total cost of the 2026 midterms, candidates plus outside groups (OpenSecrets projection, as reported by Tampa Free Press)
+    value: 11900000000
+    unit: USD
+    as_of: 2026-10-31
+    retrieved: 2026-11-30
+    source_name: Tampa Free Press, citing a new OpenSecrets report
+    source_url: https://www.tampafp.com/midterm-election-spending-poised-to-shatter-records-at-nearly-12-billion/
+    source_type: news
+    quote: "Spending on the 2026 midterm elections is expected to hit a record-breaking $11.9 billion."
+    notes: >
+      A projection for the full cycle, not a tally of money already spent. Attributed by the outlet
+      to OpenSecrets; we could not load the OpenSecrets page (HTTP 403) so this is a news summary.
+      The article also gives 2022 as $8.9 billion (about $10.2 billion inflation-adjusted).
+      See total_cost_2026_al_jazeera for the rounded figure cited in the README.
+
+  - id: total_cost_2026_al_jazeera
+    label: Total spent by candidates and outside groups in the 2026 midterms, "close to a record $12bn" (Al Jazeera, citing OpenSecrets)
+    value: 12000000000
+    unit: USD
+    as_of: 2026-11-03
+    retrieved: 2026-11-30
+    source_name: Al Jazeera, citing OpenSecrets
+    source_url: https://www.aljazeera.com/news/2026/11/3/how-us-midterms-have-cost-a-record-12bn-as-cost-of-living-soars
+    source_type: news
+    quote: "close to a record $12bn has been spent by candidates and outside political groups on campaigning."
+    notes: >
+      CONFLICT/ROUNDING: this is the same OpenSecrets projection as total_cost_2026_opensecrets_projection
+      ($11.9 billion), rounded; value 12000000000 is the outlet's rounding, not a separate measurement.
+      Prefer 11.9 billion where space allows. Al Jazeera also states outside spending
+      "nearly tripling in the past decade alone from $4.12bn in 2016 to an estimated $11.9bn for 2026's
+      midterm elections"; $11.9bn is the all-in total elsewhere, so that sentence appears to conflate total
+      cost with outside spending. Do not use that sentence as an outside-spending figure.
+      Final post-election OpenSecrets total: not found as of retrieval.
+
+  # ---- Outside spending ----
+  - id: outside_spending_2026_opensecrets_oct5
+    label: Outside spending in the 2026 cycle through Oct 5 (OpenSecrets, "nearly $2 billion")
+    value: 2000000000
+    unit: USD
+    as_of: 2026-10-05
+    retrieved: 2026-11-30
+    source_name: OpenSecrets (McCreary and Mayersohn), reprinted by Truthout with permission, published 2026-10-10
+    source_url: https://truthout.org/articles/outside-groups-have-spent-nearly-2-billion-on-campaigns-this-election-cycle/
+    source_type: nonpartisan_research
+    quote: "Outside groups have poured nearly $2 billion into this election cycle"
+    notes: >
+      Value is an approximation ("nearly $2 billion"). Reprint of the OpenSecrets article; the original on
+      opensecrets.org was not retrievable. Group-level figures in the article run "as of Oct. 5".
+
+  - id: outside_spending_2026_opensecrets_projection
+    label: Projected total outside spending for the full 2026 cycle (OpenSecrets projection, as reported by Tampa Free Press)
+    value: 3900000000
+    unit: USD
+    as_of: 2026-10-31
+    retrieved: 2026-11-30
+    source_name: Tampa Free Press, citing a new OpenSecrets report
+    source_url: https://www.tampafp.com/midterm-election-spending-poised-to-shatter-records-at-nearly-12-billion/
+    source_type: news
+    quote: "$3.9 billion this year"
+    notes: >
+      A projection, not spending to date. The article says this is about 85% more than the roughly $2 billion
+      spent four years earlier (2022). Quote is a fragment from the outlet's sentence about independent
+      groups' spending. Not confirmed on opensecrets.org.
+
+  - id: outside_spending_2026_fec_analysis_oct17
+    label: Outside (independent expenditure) spending in 2026 through Oct 17, independent analysis of FEC bulk files
+    value: 2490000000
+    unit: USD
+    as_of: 2026-10-17
+    retrieved: 2026-11-30
+    source_name: "How the World Really Works (Substack newsletter), analysis of FEC bulk independent-expenditure files"
+    source_url: https://howtheworldreallyworks.substack.com/p/outside-groups-have-already-spent
+    source_type: news
+    quote: null
+    notes: >
+      The page text carries a correction note, "$2.49 billion instead of $2.47 billion", so we use $2.49 billion;
+      we did not capture the sentence verbatim, hence quote null. Method: FEC bulk IE files plus committee and
+      candidate master files, downloaded 2026-10-26, filings received through Oct 17. Self-published newsletter,
+      not a research institution. CONFLICT with OpenSecrets (about $2 billion, Oct 5): different cutoff dates
+      and methods (the author says the two are not directly comparable). To be replaced by our own FEC
+      computation (ticket #18).
+
+  # ---- Super PAC share ----
+  - id: super_pac_outside_spending_opensecrets_oct5
+    label: Portion of outside spending that came from super PACs through Oct 5 (OpenSecrets)
+    value: 1500000000
+    unit: USD
+    as_of: 2026-10-05
+    retrieved: 2026-11-30
+    source_name: OpenSecrets (McCreary and Mayersohn), reprinted by Truthout
+    source_url: https://truthout.org/articles/outside-groups-have-spent-nearly-2-billion-on-campaigns-this-election-cycle/
+    source_type: nonpartisan_research
+    quote: "more than $1.5 billion of it"
+    notes: >
+      "Of it" refers to the roughly $2 billion of outside spending, so super PACs are at least about three
+      quarters on this measure. The article gives no percentage; we do not compute one here. Value is a floor
+      ("more than").
+
+  - id: super_pac_share_fec_analysis_oct17
+    label: Share of cleaned 2026 outside spending from super PACs and hybrid PACs through Oct 17 (independent analysis of FEC data)
+    value: 98.8
+    unit: percent
+    as_of: 2026-10-17
+    retrieved: 2026-11-30
+    source_name: "How the World Really Works (Substack newsletter), analysis of FEC bulk files"
+    source_url: https://howtheworldreallyworks.substack.com/p/outside-groups-have-already-spent
+    source_type: news
+    quote: "super PACs and their hybrid variants account for $2.46 billion, or 98.8%"
+    notes: >
+      CONFLICT with the OpenSecrets-based "more than $1.5 billion of about $2 billion" (about 75% or more):
+      different denominators and definitions of which committees count as outside groups; this author's
+      "cleaned" total counts super PACs and hybrids almost exclusively. Recompute from FEC in ticket #18
+      before publishing a share.
+
+  # ---- Dark money ----
+  - id: dark_money_2026_opensecrets_identified
+    label: Dark money identified by OpenSecrets flowing to outside committees in the 2026 cycle
+    value: 1470000000
+    unit: USD
+    as_of: 2026-10-31
+    retrieved: 2026-11-30
+    source_name: Tampa Free Press, citing a new OpenSecrets report
+    source_url: https://www.tampafp.com/midterm-election-spending-poised-to-shatter-records-at-nearly-12-billion/
+    source_type: news
+    quote: null
+    notes: >
+      The article reports OpenSecrets has identified about $1.47 billion in dark money this cycle, already above
+      the $1.35 billion of 2024. We captured this as a paraphrase, not verbatim, so quote is null. Compare
+      dark_money_2026_opensecrets_projected.
+
+  - id: dark_money_2026_opensecrets_projected
+    label: Projected 2026 dark money, expected to pass a record (OpenSecrets projection, as reported by Al Jazeera)
+    value: 1500000000
+    unit: USD
+    as_of: 2026-11-03
+    retrieved: 2026-11-30
+    source_name: Al Jazeera, citing OpenSecrets
+    source_url: https://www.aljazeera.com/news/2026/11/3/how-us-midterms-have-cost-a-record-12bn-as-cost-of-living-soars
+    source_type: news
+    quote: "surpass a record $1.5bn in these midterm elections"
+    notes: >
+      A floor/projection ("surpass"), not a final total. Consistent with the $1.47 billion identified so far.
+      Dark money is defined by OpenSecrets as funds whose original source cannot be identified; totals are
+      likely undercounts (Brennan Center, per search summary). The Brennan Center / New York Times figure of
+      "more than $1 billion" by Oct 13 uses a different definition and date and is not recorded as a fact here.
+
+  - id: dark_money_2024_record
+    label: Dark money in the 2024 cycle (previous record)
+    value: 1350000000
+    unit: USD
+    as_of: 2024-12-31
+    retrieved: 2026-11-30
+    source_name: Al Jazeera, citing OpenSecrets
+    source_url: https://www.aljazeera.com/news/2026/11/3/how-us-midterms-have-cost-a-record-12bn-as-cost-of-living-soars
+    source_type: news
+    quote: null
+    notes: >
+      Article gives 1.35bn for 2024 as the prior record; we did not capture the sentence verbatim. as_of is the
+      cycle end, an approximation. Verify against OpenSecrets before publishing.
+
+  # ---- Public Citizen ----
+  - id: pc_million_dollar_donors_count
+    label: Donors who gave at least $1 million to super PACs in the 2026 cycle so far
+    value: 515
+    unit: donors
+    as_of: 2026-10-23
+    retrieved: 2026-11-30
+    source_name: Public Citizen, "Millionaires and Billionaires Fuel 2026 Super PAC Spending" (published 2026-10-27)
+    source_url: https://www.citizen.org/article/millionaires-and-billionaires-fuel-2026-super-pac-spending/
+    source_type: advocacy_group
+    quote: "In the 2026 cycle so far, super PACs have reported receiving $4.2 billion from 515 donors"
+    notes: >
+      Advocacy-group analysis of FEC filings. The page states no explicit as-of date; as_of is the date of the
+      most recent source it cites (Oct 23, 2026), so it is an approximation. The page also uses "500+" in an
+      infographic.
+
+  - id: pc_million_dollar_donors_total
+    label: Money those $1M+ donors gave to super PACs in the 2026 cycle so far
+    value: 4200000000
+    unit: USD
+    as_of: 2026-10-23
+    retrieved: 2026-11-30
+    source_name: Public Citizen
+    source_url: https://www.citizen.org/article/millionaires-and-billionaires-fuel-2026-super-pac-spending/
+    source_type: advocacy_group
+    quote: "In the 2026 cycle so far, super PACs have reported receiving $4.2 billion from 515 donors"
+    notes: Same sentence and as-of caveat as pc_million_dollar_donors_count.
+
+  - id: pc_million_dollar_donor_share
+    label: Share of super PAC contributions that came from $1M+ donors
+    value: 73
+    unit: percent
+    as_of: 2026-10-23
+    retrieved: 2026-11-30
+    source_name: Public Citizen
+    source_url: https://www.citizen.org/article/millionaires-and-billionaires-fuel-2026-super-pac-spending/
+    source_type: advocacy_group
+    quote: "73% Of super PAC Contributions"
+    notes: >
+      Quote is infographic text. The body text says "more than 70 percent" (we did not capture that sentence
+      verbatim). The ticket and README describe the 73% as individuals, corporations and nonprofits; the page text we
+      loaded does not use that wording, so say "$1M+ donors" until checked. Same as-of caveat as above.
+
+  - id: pc_musk_super_pac_giving
+    label: Elon Musk's contributions to super PACs in the 2026 cycle so far
+    value: 445000000
+    unit: USD
+    as_of: 2026-10-23
+    retrieved: 2026-11-30
+    source_name: Public Citizen
+    source_url: https://www.citizen.org/article/millionaires-and-billionaires-fuel-2026-super-pac-spending/
+    source_type: advocacy_group
+    quote: "Elon Musk has contributed $445 million to super PACs thus far during the 2026 election cycle."
+    notes: Same as-of caveat as above.
+
+  - id: pc_maga_inc_100plus_donors
+    label: MAGA Inc. receipts from donors who gave $1M+ (Public Citizen)
+    value: 405000000
+    unit: USD
+    as_of: 2026-10-23
+    retrieved: 2026-11-30
+    source_name: Public Citizen
+    source_url: https://www.citizen.org/article/millionaires-and-billionaires-fuel-2026-super-pac-spending/
+    source_type: advocacy_group
+    quote: "has received $405 million from more than 100 donors who gave at least $1 million to the super PAC"
+    notes: >
+      UNVERIFIED CLAIM: the ticket asked for "100+ super PACs majority-funded by one donor". The page we loaded does
+      NOT say this. Its "100+" refers to donors to MAGA Inc., not to super PACs, and it does not say a single donor
+      funds a majority of any PAC. Do not publish that claim without another source. The article's table lists
+      MAGA Inc. at $449 million total 2026 receipts, 90% from $1M+ donors. Same as-of caveat as above.
+
+  - id: pc_corporate_super_pac_money
+    label: Corporate money given to super PACs and hybrid PACs in the 2026 cycle through Oct 23
+    value: 737300000
+    unit: USD
+    as_of: 2026-10-23
+    retrieved: 2026-11-30
+    source_name: Public Citizen, "Corporations Pour Record-Smashing $737 Million Into 2026 Midterms" (published 2026-10-29)
+    source_url: https://www.citizen.org/article/corporations-pour-record-smashing-737-million-2026-midterms/
+    source_type: advocacy_group
+    quote: "Corporations Pour Record-Smashing $737 Million Into 2026 Midterms"
+    notes: >
+      Quote is the headline. Key Findings give $737.3 million. Counts for-profit corporate contributions of $5,000 or
+      more to super PACs and hybrid PACs (FEC filings; OpenSecrets for 2010-2024); the report says totals likely undercount
+      corporate spending. An earlier Public Citizen report put it at $646 million (different cutoff).
+
+  # ---- Top outside spenders: FEC primary data ----
+  - id: slf_pac_ie_fec
+    label: Independent expenditures by SLF PAC (Senate Leadership Fund), 2026 cycle to date, from FEC committee totals
+    value: 248237805.57
+    unit: USD
+    as_of: 2026-10-14
+    retrieved: 2026-11-30
+    source_name: Federal Election Commission, openFEC API, committee C00571703 totals, cycle 2026
+    source_url: https://api.open.fec.gov/v1/committee/C00571703/totals/?cycle=2026
+    source_type: primary_government
+    quote: null
+    notes: >
+      JSON API field independent_expenditures, coverage through the PRE-GENERAL report (2026-10-14). Retrieved with the
+      public DEMO_KEY, which is rate-limited; the URL is shown without the key parameter. Not
+      a quotable web page, so quote is null. Later 24/48-hour reports are not included. Differs from the OpenSecrets
+      (about $174M on Oct 5) and Substack ($214M on Oct 17) figures because of cutoff dates; recompute in ticket #18.
+
+  - id: clf_ie_fec
+    label: Independent expenditures by Congressional Leadership Fund (CLF), 2026 cycle to date, from FEC committee totals
+    value: 138051007.32
+    unit: USD
+    as_of: 2026-10-14
+    retrieved: 2026-11-30
+    source_name: Federal Election Commission, openFEC API, committee C00504530 totals, cycle 2026
+    source_url: https://api.open.fec.gov/v1/committee/C00504530/totals/?cycle=2026
+    source_type: primary_government
+    quote: null
+    notes: Same method and caveats as slf_pac_ie_fec. OpenSecrets showed $67.2 million on Oct 5; Substack $111 million on Oct 17.
+
+  - id: smp_ie_fec
+    label: Independent expenditures reported by Senate Majority PAC (SMP) in FEC committee totals, 2026 cycle to date
+    value: 0
+    unit: USD
+    as_of: 2026-10-14
+    retrieved: 2026-11-30
+    source_name: Federal Election Commission, openFEC API, committee C00484642 totals, cycle 2026
+    source_url: https://api.open.fec.gov/v1/committee/C00484642/totals/?cycle=2026
+    source_type: primary_government
+    quote: null
+    notes: >
+      The FEC committee-level independent_expenditures field is 0.0 for SMP through 2026-10-14, while the same record
+      shows $354.4 million in receipts. We have not established why (for example, how SMP reports spending that
+      flows through other committees). Do NOT present this as SMP having spent nothing. Treat as an open question and use
+      Schedule E detail in ticket #18. Semafor (2026-10-14) reports SMP "bringing the group's total investment up to
+      nearly $35 million" in Michigan alone.
+
+  - id: smp_michigan_investment
+    label: Senate Majority PAC total investment in the Michigan Senate race, as reported Oct 14
+    value: 35000000
+    unit: USD
+    as_of: 2026-10-14
+    retrieved: 2026-11-30
+    source_name: Semafor
+    source_url: https://www.semafor.com/article/10/14/2026/top-democratic-super-pac-spends-more-in-michigan-maine
+    source_type: news
+    quote: "bringing the group's total investment up to nearly $35 million in a must-win race"
+    notes: >
+      "Nearly $35 million" is an approximation and may include reserved, not yet spent, airtime. The word
+      "must-win" is Semafor's characterization, not ours.
+
+  # ---- Top outside spenders: OpenSecrets ranking as of Oct 5 ----
+  - id: slf_opensecrets_oct5
+    label: Senate Leadership Fund outside spending through Oct 5 (OpenSecrets)
+    value: 174000000
+    unit: USD
+    as_of: 2026-10-05
+    retrieved: 2026-11-30
+    source_name: OpenSecrets (McCreary and Mayersohn), reprinted by Truthout
+    source_url: https://truthout.org/articles/outside-groups-have-spent-nearly-2-billion-on-campaigns-this-election-cycle/
+    source_type: nonpartisan_research
+    quote: null
+    notes: >
+      Value is "about $174 million" as read from the article; we did not capture the sentence verbatim. Other
+      groups in the same article as of Oct 5 (also unquoted): Texas PAC about $134M, WinSenate PAC about
+      $109M, Congressional Leadership Fund $67.2M, Defend American Jobs $56.1M, United Democracy Project over $53M, House
+      Majority PAC $49.3M, Protect Progress $27.6M, Think Big PAC $22.4M; Americans for Prosperity Action and
+      No Going Back PAC each above $60M. Article says the top six groups each spent more than $60 million.
+
+  - id: top_spenders_fec_analysis_oct17
+    label: Largest 2026 outside spenders through Oct 17 (independent analysis of FEC data), SLF PAC
+    value: 214000000
+    unit: USD
+    as_of: 2026-10-17
+    retrieved: 2026-11-30
+    source_name: "How the World Really Works (Substack newsletter), analysis of FEC bulk files"
+    source_url: https://howtheworldreallyworks.substack.com/p/outside-groups-have-already-spent
+    source_type: news
+    quote: null
+    notes: >
+      SLF PAC about $214M. Others listed in the same article (not quoted verbatim): WinSenate $159M, No Going Back PAC
+      $152M, Texas PAC $143M, Congressional Leadership Fund $111M, House Majority PAC $110M; the ten largest total
+      $1.14 billion. Secondary and unverified; use FEC figures (slf_pac_ie_fec) instead.
+
+  # ---- Historical comparisons ----
+  - id: outside_spending_2010_opensecrets
+    label: Outside group spending in the 2010 midterms through Nov 1, 2010 (first post-Citizens United cycle)
+    value: 294400000
+    unit: USD
+    as_of: 2010-11-01
+    retrieved: 2026-11-30
+    source_name: Roll Call, citing OpenSecrets (Center for Responsive Politics)
+    source_url: https://rollcall.com/2010/11/01/no-doubt-about-this-record-spending-2/
+    source_type: news
+    quote: "outside groups had spent $294.4 million"
+    notes: >
+      Pre-election tally; the final cycle total was likely higher. The article says this exceeds "more than every
+      other midterm cycle since 1990 combined." Other sources give about $290 million (Progressive Policy Institute using
+      OpenSecrets; excludes party committees), so methods vary. Nominal dollars; not inflation-adjusted. Not comparable
+      without the same definition as the 2026 figures; recompute 2010 and 2026 from FEC in ticket #18.
+
+  - id: total_cost_2022_midterms
+    label: Total cost of the 2022 midterms (OpenSecrets figure as reported by Tampa Free Press)
+    value: 8900000000
+    unit: USD
+    as_of: 2022-12-31
+    retrieved: 2026-11-30
+    source_name: Tampa Free Press, citing OpenSecrets
+    source_url: https://www.tampafp.com/midterm-election-spending-poised-to-shatter-records-at-nearly-12-billion/
+    source_type: news
+    quote: "Voters saw $8.9 billion spent during that race."
+    notes: >
+      Nominal dollars; the article gives about $10.2 billion adjusted for inflation. as_of is the cycle end (approximation).
+      Note other search hits cite $16.7 billion for 2022, which covers state and federal races together and is not
+      comparable.
+
+  - id: outside_spending_2022_approx
+    label: Outside spending in the 2022 midterms, "roughly $2 billion"
+    value: 2000000000
+    unit: USD
+    as_of: 2022-12-31
+    retrieved: 2026-11-30
+    source_name: Tampa Free Press, citing OpenSecrets
+    source_url: https://www.tampafp.com/midterm-election-spending-poised-to-shatter-records-at-nearly-12-billion/
+    source_type: news
+    quote: null
+    notes: >
+      Article says the 2026 outside-spending projection is about 85% more than the roughly $2 billion of four years
+      earlier. Approximate; not verbatim. FactCheck.org (per search summary, not loaded) also cites about $2 billion for
+      2022 outside spending from OpenSecrets.
