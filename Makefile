@@ -16,8 +16,8 @@ clean-data: sync
 	@echo "clean-data: no cleaning scripts yet (Epic 2)"
 	@for f in scripts/clean/*.py; do [ ! -e "$$f" ] || $(UV) run python "$$f" || exit 1; done
 
-validate:
-	@echo "validate: no validation yet (Epic 2)"
+validate: sync
+	$(UV) run python -c "import sys; sys.path.insert(0, 'scripts'); from wpfyr.validate_results import main; sys.exit(main())"
 
 site:
 	@echo "site: nothing to build yet (Epic 3)"
