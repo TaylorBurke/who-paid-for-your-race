@@ -60,3 +60,22 @@ Counts are from the `cm` file above. The ones this project needs:
 Other codes in the file: `C` communication cost filer (114), `E` electioneering communication filer (128), `H` House campaign committee (5,778), `S` Senate campaign committee (1,118), `P` presidential campaign committee (1,500), `N` PAC, non-qualified (3,734), `Q` PAC, qualified (3,301). `D` (delegate committee) and `Z` (national party non-federal account) appear in FEC's code list but not in this file. Code meanings follow the FEC committee type list; confirm one against it before relying on a rare code.
 
 Committee designation (`CMTE_DSGN`): A authorized by a candidate, B lobbyist/registrant PAC, D leadership PAC, J joint fundraiser, P principal campaign committee, U unauthorized.
+
+## Independent expenditures and electioneering (ticket #6)
+
+Script: `scripts/gather/20_fec_independent_expenditures.py`. Raw files go to `$WPFYR_RAW_DIR/fec/ie/`, Parquet to `$WPFYR_RAW_DIR/fec/parquet/` (`independent_expenditures_2026.parquet`, `electioneering_2026.parquet`).
+
+| File | Source | Notes |
+|---|---|---|
+| `independent_expenditure_2026.csv` | `https://www.fec.gov/files/bulk-downloads/2026/independent_expenditure_2026.csv` | Schedule E. Raw: 24/48-hour reports, later periodic reports and amendments are all kept. Dedupe in Epic 2 with `filing_id`, `amendment_ind`, `prev_filing_id`, `transaction_id`. |
+| `ElectioneeringComm_2026.csv` | `https://www.fec.gov/files/bulk-downloads/2026/ElectioneeringComm_2026.csv` | Electioneering communications. `reported_amount` is the full cost of a communication, repeated per named candidate; `amount` is the per-candidate share (`candidate_share`), so totals do not double count. |
+
+**Snapshot date: 2026-11-30.** Post-general reports are due **Dec 3, 2026**, and late filings and amendments keep arriving after that, so this snapshot is incomplete. Refresh after Dec 3 with `python scripts/gather/20_fec_independent_expenditures.py --force`; every output carries a `snapshot_date` column.
+
+Gaps, to close once `FEC_API_KEY` exists (DEMO_KEY allows only about 10 requests per hour, not enough):
+
+- The bulk Schedule E file has no filing form, report type or memo code. The Parquet has `filing_form`, `report_type` and `memo_code` columns, all null for now. They come from API `/schedules/schedule_e/`.
+- Party coordinated expenditures (Schedule F) have no 2026 bulk file; they need API `/schedules/schedule_f/`. Not fetched yet.
+- Bad filings exist in the raw file (for example amounts of $1,000,000,000 and $9,000,000,000 from spoof-named filers). They are kept in raw data. The logged totals include a column that leaves out rows of $100 million or more, for information only; even that is not cleaned. Epic 2 decides what to exclude.
+
+Outputs committed in `data/processed/`: `ie_spender_committees.csv` (distinct Schedule E spender committee ids, input to ticket #7) and `ie_raw_totals_by_office.csv`.

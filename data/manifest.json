@@ -63,6 +63,22 @@
       "sha256": "86fe00a87b53fb442608ff695a82f321f49e70718bc815a08a070a120412da0c",
       "license": "Public domain (U.S. government work, FEC)",
       "notes": "Column names for cn"
+    },
+    "fec/ie/ElectioneeringComm_2026.csv": {
+      "url": "https://www.fec.gov/files/bulk-downloads/2026/ElectioneeringComm_2026.csv",
+      "retrieved_at": "2026-11-30T22:30:25+00:00",
+      "bytes": 12275,
+      "sha256": "203e6145e1f6b66c802b3520f6cc277fa9fee036a090df9a9053b01432e6681a",
+      "license": "Public domain (U.S. government work, FEC)",
+      "notes": "Electioneering communications, 2026 cycle, bulk file."
+    },
+    "fec/ie/independent_expenditure_2026.csv": {
+      "url": "https://www.fec.gov/files/bulk-downloads/2026/independent_expenditure_2026.csv",
+      "retrieved_at": "2026-11-30T22:30:25+00:00",
+      "bytes": 13745946,
+      "sha256": "13b2b876c3676b440f72b1f2a51217cb48fedbd4c8eb9501e3613a32403f97b7",
+      "license": "Public domain (U.S. government work, FEC)",
+      "notes": "Schedule E independent expenditures, 2026 cycle, bulk file. Raw, includes 24/48-hour reports and amendments."
     }
   }
 }
