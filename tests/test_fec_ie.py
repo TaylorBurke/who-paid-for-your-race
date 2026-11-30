@@ -72,4 +72,15 @@ def test_normalise_ec(tmp_path):
            "MEDIA", "18-SEP-26", "19-SEP-26", "19-SEP-26", "833.33", "1", "833.33"]
     write_csv(p, list(EC_RENAME), [row])
     ec = normalise_ec(p, "2026-11-30")
-    assert ec["amount"][0] == 833.33 and ec["communication_date"][0] == date(2026, 9, 19)
+    assert ec["reported_amount"][0] == 833.33 and ec["amount"][0] == 833.33 and ec["communication_date"][0] == date(2026, 9, 19)
+
+
+def test_ec_multi_candidate_amount_is_share(tmp_path):
+    p = tmp_path / "ec.csv"
+    def row(cand):
+        return [cand, "X", "H", "IL", "01", "C3", "ALLIANCE", "img", "ASCENT", "1 Main", "DC", "DC",
+                "MEDIA", "18-SEP-26", "19-SEP-26", "19-SEP-26", "29000", "2", "14500"]
+    write_csv(p, list(EC_RENAME), [row("H1"), row("H2")])
+    ec = normalise_ec(p, "2026-11-30")
+    assert ec["reported_amount"].sum() == 58000.0  # double counted
+    assert totals_by_office(ec)["total_amount"][0] == 29000.0

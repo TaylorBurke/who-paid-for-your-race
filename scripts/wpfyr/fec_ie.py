@@ -56,7 +56,7 @@ EC_RENAME = {
     "DISBURSEMENT_DATE": "disbursement_date",
     "COMMUNICATION_DATE": "communication_date",
     "PUBLIC_DISBURSEMENT_DATE": "public_disbursement_date",
-    "REPORTED_DISBURSEMENT_AMOUNT": "amount",
+    "REPORTED_DISBURSEMENT_AMOUNT": "reported_amount",
     "NUMBER_OF_CANDIDATES": "number_of_candidates",
     "CALCULATED_CANDIDATE_SHARE": "candidate_share",
 }
@@ -111,8 +111,12 @@ def normalise_ec(path: Path, snapshot_date: str) -> pl.DataFrame:
     if missing:
         raise ValueError(f"{path} is missing expected columns: {sorted(missing)}")
     df = _blank_to_null(df.select(list(EC_RENAME)).rename(EC_RENAME))
+    # `reported_amount` is the full cost of the communication, repeated on every
+    # candidate row it names. `amount` is the per-candidate share, so summing it
+    # does not double count multi-candidate communications.
+    df = df.with_columns(_money("reported_amount"), _money("candidate_share"))
     return df.with_columns(
-        _money("amount"), _money("candidate_share"), *[_date(c) for c in EC_DATES],
+        pl.col("candidate_share").alias("amount"), *[_date(c) for c in EC_DATES],
         pl.col("number_of_candidates").cast(pl.Int32, strict=False),
         pl.lit(snapshot_date).str.to_date().alias("snapshot_date"),
     )

@@ -68,7 +68,7 @@ Script: `scripts/gather/20_fec_independent_expenditures.py`. Raw files go to `$W
 | File | Source | Notes |
 |---|---|---|
 | `independent_expenditure_2026.csv` | `https://www.fec.gov/files/bulk-downloads/2026/independent_expenditure_2026.csv` | Schedule E. Raw: 24/48-hour reports, later periodic reports and amendments are all kept. Dedupe in Epic 2 with `filing_id`, `amendment_ind`, `prev_filing_id`, `transaction_id`. |
-| `ElectioneeringComm_2026.csv` | `https://www.fec.gov/files/bulk-downloads/2026/ElectioneeringComm_2026.csv` | Electioneering communications. |
+| `ElectioneeringComm_2026.csv` | `https://www.fec.gov/files/bulk-downloads/2026/ElectioneeringComm_2026.csv` | Electioneering communications. `reported_amount` is the full cost of a communication, repeated per named candidate; `amount` is the per-candidate share (`candidate_share`), so totals do not double count. |
 
 **Snapshot date: 2026-11-30.** Post-general reports are due **Dec 3, 2026**, and late filings and amendments keep arriving after that, so this snapshot is incomplete. Refresh after Dec 3 with `python scripts/gather/20_fec_independent_expenditures.py --force`; every output carries a `snapshot_date` column.
 
