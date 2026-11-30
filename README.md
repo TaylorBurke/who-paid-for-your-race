@@ -50,4 +50,4 @@ Read [`CLAUDE.md`](CLAUDE.md) before starting. Briefly:
 
 ## License
 
-Not chosen yet (tracked in an issue). Until a license is added, all rights are reserved by default.
+[MIT](LICENSE). Source data keeps its own terms: FEC and Census data are public domain, and secondary sources are cited with attribution.
