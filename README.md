@@ -40,6 +40,25 @@ Read [`CLAUDE.md`](CLAUDE.md) before starting. Briefly:
 - Pick up one ticket at a time, work on a branch, and open a PR that closes the ticket.
 - Raw downloads go in `data/raw/` (gitignored). Only scripts, small derived outputs and the provenance manifest are committed.
 
+### Setup and commands
+
+Needs [`uv`](https://docs.astral.sh/uv/) and Python 3.12+. Dependencies are in `pyproject.toml` and locked in `uv.lock`; `uv sync` creates a project-local `.venv`.
+
+```
+cp .env.example .env    # then fill in API keys (never commit .env)
+make test               # unit tests
+make gather             # fetch raw data (stub until Epic 1 tickets land)
+make all                # gather, clean-data, validate, site
+```
+
+| Env var | Purpose |
+|---|---|
+| `FEC_API_KEY`, `CONGRESS_API_KEY` | api.data.gov keys |
+| `LEGISCAN_API_KEY` | LegiScan API key |
+| `WPFYR_RAW_DIR` | Where raw downloads live. Defaults to `<repo>/data/raw`. Set it to keep multi-GB files on another drive. |
+
+Fetch scripts use `wpfyr.provenance.download(url, dest, license=..., notes=None, force=False)`, which caches, streams to disk and records URL, retrieval time, size, SHA-256 and license in `data/manifest.json` (paths relative to the raw dir). Source terms are summarized in [`docs/data-sources.md`](docs/data-sources.md).
+
 ## Data sources (planned)
 
 - [FEC bulk data and API](https://www.fec.gov/data/browse-data/?tab=bulk-data): independent expenditures (Schedule E), committee receipts (Schedule A), candidate and committee master files.
