@@ -600,6 +600,22 @@
       "license": "Public domain (U.S. government work, FEC)",
       "notes": "FEC bulk file cn, 2025-2026 cycle"
     },
+    "fec/2026/indiv26.zip": {
+      "url": "https://www.fec.gov/files/bulk-downloads/2026/indiv26.zip",
+      "retrieved_at": "2026-11-30T22:36:53+00:00",
+      "bytes": 2697230560,
+      "sha256": "c37c9bea59b7ebc23c6406df229390c86fc70c88b5953ec4e9d6a047ad69d087",
+      "license": "Public domain (U.S. government work, FEC)",
+      "notes": "FEC bulk indiv26"
+    },
+    "fec/2026/oth26.zip": {
+      "url": "https://www.fec.gov/files/bulk-downloads/2026/oth26.zip",
+      "retrieved_at": "2026-11-30T22:34:10+00:00",
+      "bytes": 227958679,
+      "sha256": "75380f7a1d61fe66de62dd8f936e88f8d5244c2d7a31fba814450af0778c6e78",
+      "license": "Public domain (U.S. government work, FEC)",
+      "notes": "FEC bulk oth26"
+    },
     "fec/2026/weball26.zip": {
       "url": "https://www.fec.gov/files/bulk-downloads/2026/weball26.zip",
       "retrieved_at": "2026-11-30T22:30:20+00:00",
@@ -607,6 +623,14 @@
       "sha256": "f06fb9a62145a5536f91460af07fcb173fffb7a10a818059db157eed05c28e3c",
       "license": "Public domain (U.S. government work, FEC)",
       "notes": "FEC bulk file weball, 2025-2026 cycle"
+    },
+    "fec/2026/webk26.zip": {
+      "url": "https://www.fec.gov/files/bulk-downloads/2026/webk26.zip",
+      "retrieved_at": "2026-11-30T22:33:53+00:00",
+      "bytes": 491102,
+      "sha256": "aab6d0c049680407726463ac9660d4f037f366e7c1db71f8b75f0d328d4c43e0",
+      "license": "Public domain (U.S. government work, FEC)",
+      "notes": "FEC bulk webk26"
     },
     "fec/2026/webl26.zip": {
       "url": "https://www.fec.gov/files/bulk-downloads/2026/webl26.zip",

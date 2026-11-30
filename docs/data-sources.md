@@ -119,3 +119,38 @@ Map vintages (`map_vintage`): `120th` = the 2026-election map where it changed (
 2. Make the roster the swearing-in list: fill in `bioguide_id` for the new members (the Congress.gov member list for the 120th gives them) and change `members_119` to `member/congress/120`.
 3. Expect empty cosponsor lists at first (bills are introduced over weeks); show `no_record` as "none yet" until the lists fill in. Re-run weekly through February, then monthly. Run with `--refresh` so cached bill details are re-fetched.
 4. Update `data/manual/actions.yaml` references to S. 3991 and the September 2025 amendment.
+
+## Receipts: who funded the outside spenders (ticket #7)
+
+Script: `scripts/gather/40_fec_receipts.py` (helpers in `scripts/wpfyr/fec_receipts.py`). Raw zips go to `$WPFYR_RAW_DIR/fec/2026/`, Parquet to `$WPFYR_RAW_DIR/fec/parquet/`. Snapshot date **2026-11-30**; refresh after the Dec 3 post-general reports with `--force`.
+
+| File | Source | Used for |
+|---|---|---|
+| `indiv26.zip` (`itcont.txt`, 2.7 GB zipped) | `https://www.fec.gov/files/bulk-downloads/2026/indiv26.zip` | Itemized receipts from individuals, organisations and committee-type donors, as reported by the filing committee |
+| `oth26.zip` (`itoth.txt`) | `https://www.fec.gov/files/bulk-downloads/2026/oth26.zip` | Committee-to-committee transactions, as reported by the filing committee |
+| `webk26.zip` | `https://www.fec.gov/files/bulk-downloads/2026/webk26.zip` | PAC and party summary totals (receipts, individual and committee contributions, coverage end date). No FEC header file exists; the 27-column layout is pinned in `fec_receipts.py` |
+
+Both big files are streamed out of the zip and filtered to the 962 Schedule E spender committees in `data/processed/ie_spender_committees.csv` by the first field (`CMTE_ID`, the *filing* committee) before parsing. Nothing is extracted. Outputs: `receipts_individual_2026.parquet`, `receipts_committee_2026.parquet`, `receipts_summary_2026.parquet`.
+
+What is kept and flagged:
+
+- Raw rows, as filed. Amendments and memo entries are not removed; `amendment_ind`, `filing_id`, `sub_id`, `transaction_id` and `memo_code` are kept so Epic 2 can dedupe. `is_memo` is true for memo code `X` (already counted in another line), `is_refund` for refund types (20Y, 22Y, 22Z, ...), and `in_cycle` for a transaction date in 2025-2026.
+- Only money in or refunds of it. Rows that are the committee's own disbursements (24-series types) and conduit pass-throughs (24T, 24I) are dropped, because the recipient's own filing already carries them. Receipts seen only from the donor side (the other committee filed it, the spender did not) are not in this table.
+- Donor fields for entity resolution: name, city, state, zip, employer, occupation, date, amount, transaction type, entity type, memo code and text, `other_id` (the donor committee id for committee donors), image number.
+
+**Legal note.** Federal law (52 U.S.C. 30111(a)(4)) bars using individual contributor names and addresses taken from FEC reports to solicit contributions or for commercial purposes. The individual-level Parquet stays in the raw dir and is not committed. The published page must never present a list of individual donors that could be used for solicitation: show committee-level and aggregated figures, and name individuals only where the project's methodology allows it.
+
+### Coverage check (top 50 outside spenders)
+
+`data/processed/receipts_coverage_top50.csv` compares itemized receipts with the committee's reported total receipts (`webk`, cycle to date through `coverage_end`). The top 50 are the committees with the largest raw Schedule E totals, leaving out lines of $100 million or more. Unitemized receipts are not in any bulk file, so they are **implied**: reported individual contributions minus itemized rows from persons (individuals and organisations), floored at zero. That term closes the individual side by construction, so the test that means something is `unexplained` = reported total receipts - itemized - implied unitemized, and `pct_gap` = that over reported total receipts. `status` is `pass` at |pct_gap| <= 1%.
+
+Result at the 2026-11-30 snapshot: **15 of 50 pass (within 1%); 24 are within 5%; 1 (a type P filer) has no summary row; 34 do not pass**. Every miss has itemized receipts at or below the reported total; none overshoot, so double counting is not the problem. In dollars, the unexplained amount is about $596 million of $3.84 billion reported (15.5%). The ticket's 1% bar is therefore **not met** for most of the top 50 with bulk files alone.
+
+Likely reasons, not all proven:
+
+- The summary is cycle-to-date through the coverage end date and may include filings that the weekly itemized bulk files do not yet carry. Examples checked by hand: one committee reports $17.5 million from other committees in the summary, and no line for it exists in either bulk file under any role.
+- Donor-side vs recipient-side timing. One transfer of about $106 million appears on the donor's Q3 report but only $89 million is on the recipient's side.
+- Receipts that are neither contributions nor transfers (loans, offsets to operating expenses, other receipts) are in total receipts but not in `indiv` or `oth` rows we pull.
+- Refunds are not netted (reported separately by FEC), and memo rows are excluded.
+
+To close the gap: pull `/schedules/schedule_a/` from the API with `FEC_API_KEY` for the failing committees, and re-run after the Dec 3 reports.
