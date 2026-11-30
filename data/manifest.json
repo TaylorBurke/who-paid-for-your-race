@@ -1,3 +1,68 @@
 {
-  "files": {}
+  "files": {
+    "fec/2026/ccl26.zip": {
+      "url": "https://www.fec.gov/files/bulk-downloads/2026/ccl26.zip",
+      "retrieved_at": "2026-11-30T22:30:20+00:00",
+      "bytes": 91290,
+      "sha256": "6f9b597d18307f343d60f67a837bc6473811ea6cb58ad1f6c1e1d138524a55cd",
+      "license": "Public domain (U.S. government work, FEC)",
+      "notes": "FEC bulk file ccl, 2025-2026 cycle"
+    },
+    "fec/2026/cm26.zip": {
+      "url": "https://www.fec.gov/files/bulk-downloads/2026/cm26.zip",
+      "retrieved_at": "2026-11-30T22:30:19+00:00",
+      "bytes": 883960,
+      "sha256": "f181caf8ef86fb4b5cbc7f7e6c82d468fba609c64d80e2f4adeb5f3258eba73a",
+      "license": "Public domain (U.S. government work, FEC)",
+      "notes": "FEC bulk file cm, 2025-2026 cycle"
+    },
+    "fec/2026/cn26.zip": {
+      "url": "https://www.fec.gov/files/bulk-downloads/2026/cn26.zip",
+      "retrieved_at": "2026-11-30T22:30:18+00:00",
+      "bytes": 315369,
+      "sha256": "574720e4bc60ab9fede783b617dd7a5855c5ff2c70fc4417c0a4a1c52f57f40b",
+      "license": "Public domain (U.S. government work, FEC)",
+      "notes": "FEC bulk file cn, 2025-2026 cycle"
+    },
+    "fec/2026/weball26.zip": {
+      "url": "https://www.fec.gov/files/bulk-downloads/2026/weball26.zip",
+      "retrieved_at": "2026-11-30T22:30:20+00:00",
+      "bytes": 200153,
+      "sha256": "f06fb9a62145a5536f91460af07fcb173fffb7a10a818059db157eed05c28e3c",
+      "license": "Public domain (U.S. government work, FEC)",
+      "notes": "FEC bulk file weball, 2025-2026 cycle"
+    },
+    "fec/2026/webl26.zip": {
+      "url": "https://www.fec.gov/files/bulk-downloads/2026/webl26.zip",
+      "retrieved_at": "2026-11-30T22:30:21+00:00",
+      "bytes": 152093,
+      "sha256": "26abcb705d864ab831b057e21fab8a798a3dd476ef0d379885bfb23b24bd1b9e",
+      "license": "Public domain (U.S. government work, FEC)",
+      "notes": "FEC bulk file webl, 2025-2026 cycle"
+    },
+    "fec/headers/ccl_header_file.csv": {
+      "url": "https://www.fec.gov/files/bulk-downloads/data_dictionaries/ccl_header_file.csv",
+      "retrieved_at": "2026-11-30T22:30:19+00:00",
+      "bytes": 79,
+      "sha256": "9de902716f8c5086fc91cc7b26b675c49916e43c742693df939278cb7d91c633",
+      "license": "Public domain (U.S. government work, FEC)",
+      "notes": "Column names for ccl"
+    },
+    "fec/headers/cm_header_file.csv": {
+      "url": "https://www.fec.gov/files/bulk-downloads/data_dictionaries/cm_header_file.csv",
+      "retrieved_at": "2026-11-30T22:30:18+00:00",
+      "bytes": 158,
+      "sha256": "9b5bfd7764a5e07871d4b0bf31d05f9589eda262d02956718b5d2c272e76ab83",
+      "license": "Public domain (U.S. government work, FEC)",
+      "notes": "Column names for cm"
+    },
+    "fec/headers/cn_header_file.csv": {
+      "url": "https://www.fec.gov/files/bulk-downloads/data_dictionaries/cn_header_file.csv",
+      "retrieved_at": "2026-11-30T22:30:17+00:00",
+      "bytes": 180,
+      "sha256": "86fe00a87b53fb442608ff695a82f321f49e70718bc815a08a070a120412da0c",
+      "license": "Public domain (U.S. government work, FEC)",
+      "notes": "Column names for cn"
+    }
+  }
 }
