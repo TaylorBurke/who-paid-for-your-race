@@ -54,6 +54,9 @@ def main(zips: list[str]) -> None:
     ok = 0
     for z in zips:
         rows = d.filter(pl.col("zip") == z)
+        if rows.is_empty():
+            print(f"| {z} | - | not in output | - | FAIL |")
+            continue
         zcta = rows["zcta"][0]
         ours = {(r["state"], r["district"]): r["pop_share"] for r in rows.iter_rows(named=True)}
         g = zctas.loc[zcta, "geometry"]
