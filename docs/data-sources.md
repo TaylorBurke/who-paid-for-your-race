@@ -69,6 +69,8 @@ Script: `scripts/gather/20_fec_independent_expenditures.py`. Raw files go to `$W
 |---|---|---|
 | `independent_expenditure_2026.csv` | `https://www.fec.gov/files/bulk-downloads/2026/independent_expenditure_2026.csv` | Schedule E. Raw: 24/48-hour reports, later periodic reports and amendments are all kept. Dedupe in Epic 2 with `filing_id`, `amendment_ind`, `prev_filing_id`, `transaction_id`. |
 | `ElectioneeringComm_2026.csv` | `https://www.fec.gov/files/bulk-downloads/2026/ElectioneeringComm_2026.csv` | Electioneering communications. `reported_amount` is the full cost of a communication, repeated per named candidate; `amount` is the per-candidate share (`candidate_share`), so totals do not double count. |
+| [Wikipedia: 2026 House](https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections) and [Senate](https://en.wikipedia.org/wiki/2026_United_States_Senate_elections) election pages (pinned revisions) | Race-by-race 2026 results, compiled from AP and state officials; pointer only | CC BY-SA 4.0; underlying results are AP-called and state-certified public facts. See `data/manual/results_2026.md` | #9 |
+| [unitedstates/congress-legislators](https://github.com/unitedstates/congress-legislators) | Bioguide and FEC ids of current members | CC0 1.0 | #9 |
 
 **Snapshot date: 2026-11-30.** Post-general reports are due **Dec 3, 2026**, and late filings and amendments keep arriving after that, so this snapshot is incomplete. Refresh after Dec 3 with `python scripts/gather/20_fec_independent_expenditures.py --force`; every output carries a `snapshot_date` column.
 

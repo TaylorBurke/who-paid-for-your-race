@@ -79,6 +79,30 @@
       "sha256": "13b2b876c3676b440f72b1f2a51217cb48fedbd4c8eb9501e3613a32403f97b7",
       "license": "Public domain (U.S. government work, FEC)",
       "notes": "Schedule E independent expenditures, 2026 cycle, bulk file. Raw, includes 24/48-hour reports and amendments."
+    },
+    "results/legislators-current.csv": {
+      "url": "https://unitedstates.github.io/congress-legislators/legislators-current.csv",
+      "retrieved_at": "2026-11-30T22:33:47+00:00",
+      "bytes": 181149,
+      "sha256": "428f54db6f95ec9cea75942ab37815412df4baa60afa1f614f40f7cd57017bf6",
+      "license": "CC0 1.0 (unitedstates/congress-legislators)",
+      "notes": "Snapshot is the 119th Congress; used only for bioguide/FEC ids"
+    },
+    "results/wikipedia_2026_United_States_House_of_Representatives_elections_1388912725.wikitext": {
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections&oldid=1388912725&action=raw",
+      "retrieved_at": "2026-11-30T22:33:47+00:00",
+      "bytes": 458341,
+      "sha256": "dd3550ec3e3034bccdbc2dbc33b00a3799eef2afdfd34e8cd605b6153b9f7154",
+      "license": "Wikipedia text is CC BY-SA 4.0 (facts compiled from AP and state officials); used as a pointer, underlying sources cited in results_2026.md",
+      "notes": "Pinned revision 1388912725"
+    },
+    "results/wikipedia_2026_United_States_Senate_elections_1388899408.wikitext": {
+      "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_Senate_elections&oldid=1388899408&action=raw",
+      "retrieved_at": "2026-11-30T22:33:47+00:00",
+      "bytes": 282338,
+      "sha256": "4bba5f8258ea45613512bb0996d21955a9a7ae10944fa7aa9fd80db6bf4e80ff",
+      "license": "Wikipedia text is CC BY-SA 4.0 (facts compiled from AP and state officials); used as a pointer, underlying sources cited in results_2026.md",
+      "notes": "Pinned revision 1388899408"
     }
   }
 }
