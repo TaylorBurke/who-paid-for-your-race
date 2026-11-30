@@ -287,13 +287,27 @@ def build_roster(results: list[dict], legs: list[dict]) -> list[dict]:
                 "source_url": f"{senate_url} ; {sources}" if p else senate_url,
             })
             up.setdefault(st, []).append(cls)
+    # Seats whose 2026 race has no called winner: keep the seat, leave it blank.
+    races = defaultdict(list)
+    for r in results:
+        if r["office"].startswith("Senate"):
+            races[(r["office"], r["state"])].append(r)
+    for (office, st), cs in sorted(races.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+        if any(c["winner"] == "Y" for c in cs):
+            continue
+        rows.append({
+            "chamber": "Senate", "state": st, "district": "", "name": "", "party": "",
+            "bioguide_id": "", "fec_candidate_id": "", "incoming": "",
+            "next_election": "2028" if office == "Senate-special" else "2032",
+            "status": cs[0]["status"], "source_url": senate_url,
+        })
     for p in sorted((x for x in legs if x["type"] == "sen"), key=lambda x: (x["state"], x["last_name"])):
         st, cls = p["state"], p["senate_class"]
         # class 2 seats and the special-election seats are replaced by the winners above
         if cls == "2":
             continue
-        if st in special_states and cls == "3" and "3" in up.get(st, []):
-            continue
+        if st in special_states and cls == "3":
+            continue  # the special-election seat; filled above or by a placeholder below
         nxt = {"1": "2030", "3": "2028"}[cls]
         rows.append({
             "chamber": "Senate", "state": st, "district": "", "name": p["full_name"],

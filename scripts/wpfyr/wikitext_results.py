@@ -34,10 +34,10 @@ def parse_candidates(block: str) -> tuple[list[dict], str]:
     stage = "final"
     for ln in lines:
         low = ln.lower()
-        if "instant runoff" in low or "instant-runoff" in low and "small" in low:
+        if ("instant runoff" in low or "instant-runoff" in low) and "small" in low:
             cands = []  # discard first round, keep the instant-runoff round
             continue
-        if "'''runoff:'''" in low or "runoff:" in low and "small" in low:
+        if ("'''runoff:'''" in low or "runoff:" in low) and "small" in low:
             stage = "runoff_pending"
             continue
         m = CAND_RE.match(ln.strip())
