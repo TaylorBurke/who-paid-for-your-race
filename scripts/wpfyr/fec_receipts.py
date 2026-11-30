@@ -133,6 +133,69 @@ def normalise_receipts(raw: pl.DataFrame, source: str, snapshot_date: str) -> pl
     )
 
 
+def normalise_efile(rows: list[dict], snapshot_date: str) -> pl.DataFrame:
+    """OpenFEC /schedules/schedule_a/efile/ results -> the same columns as `normalise_receipts`.
+
+    Efile rows have no sub_id and no bulk-style transaction type (`line_number` is kept
+    instead, in the `line_number` column); they come from raw e-filings, ahead of FEC processing.
+    """
+    def g(r, k):
+        v = r.get(k)
+        return None if v in ("", None) else v
+
+    recs = [
+        {
+            "committee_id": g(r, "committee_id"), "amendment_ind": g(r, "amendment_indicator"),
+            "report_type": g(r, "report_type"), "election_pgi": None, "image_num": g(r, "image_number"),
+            "transaction_type": None, "line_number": g(r, "line_number"),
+            "entity_type": g(r, "entity_type"), "name": g(r, "contributor_name"),
+            "city": g(r, "contributor_city"), "state": g(r, "contributor_state"),
+            "zip": g(r, "contributor_zip"), "employer": g(r, "contributor_employer"),
+            "occupation": g(r, "contributor_occupation"),
+            "transaction_date_raw": g(r, "contribution_receipt_date"),
+            "amount": g(r, "contribution_receipt_amount"), "other_id": None,
+            "transaction_id": g(r, "transaction_id"), "filing_id": g(r, "file_number"),
+            "memo_code": g(r, "memo_code"), "memo_text": g(r, "memo_text"), "sub_id": None,
+        }
+        for r in rows
+    ]
+    if not recs:
+        return pl.DataFrame()
+    df = pl.DataFrame(recs, schema_overrides={"amount": pl.Float64, "filing_id": pl.Int64, "sub_id": pl.Int64},
+                      infer_schema_length=None, strict=False)
+    df = df.with_columns(pl.col(c).cast(pl.String) for c in df.columns
+                         if c not in ("amount", "filing_id", "sub_id"))
+    return df.with_columns(
+        pl.col("transaction_date_raw").str.slice(0, 10).str.to_date("%Y-%m-%d", strict=False).alias("transaction_date"),
+    ).with_columns(
+        (pl.col("memo_code") == "X").fill_null(False).alias("is_memo"),
+        pl.lit(False).alias("is_refund"),
+        pl.col("transaction_date").is_between(CYCLE_START, CYCLE_END).fill_null(False).alias("in_cycle"),
+        pl.lit("efile").alias("source"), pl.lit("api_efile").alias("origin"),
+        pl.lit(snapshot_date).str.to_date().alias("snapshot_date"),
+    )
+
+
+def merge_sources(bulk: pl.DataFrame, extra: pl.DataFrame) -> pl.DataFrame:
+    """Union bulk rows with API rows, keeping one row per (committee_id, transaction_id).
+
+    Within a key the row with the highest filing_id wins (an amendment supersedes the
+    original), ties go to the bulk row. Rows with no transaction_id are never merged.
+    Bulk rows get origin 'bulk'. Columns missing on either side are filled with null.
+    """
+    b = bulk.with_columns(pl.lit("bulk").alias("origin")) if "origin" not in bulk.columns else bulk
+    df = pl.concat([b, extra], how="diagonal_relaxed") if extra.width else b
+    key = ["committee_id", "transaction_id"]
+    # Step by step (not one nested expression): nested window functions are very slow here.
+    df = df.with_columns(pl.col("filing_id").fill_null(-1).alias("_f"))
+    df = df.with_columns((pl.col("_f") == pl.col("_f").max().over(key)).alias("_latest"))
+    df = df.with_columns((pl.col("_latest") & (pl.col("origin") == "bulk")).any().over(key).alias("_bulk_latest"))
+    keep = pl.col("transaction_id").is_null() | (
+        pl.col("_latest") & ((pl.col("origin") == "bulk") | ~pl.col("_bulk_latest"))
+    )
+    return df.filter(keep).drop("_f", "_latest", "_bulk_latest")
+
+
 def receipts_only(df: pl.DataFrame) -> pl.DataFrame:
     """Keep rows that are money in to the filer (OTH_RECEIPT_PREFIXES) or refunds of it
     (REFUND_TYPES, kept so they can be netted). Drops the filer's own disbursements and
@@ -178,7 +241,7 @@ def coverage(top: pl.DataFrame, receipts: pl.DataFrame, webk: pl.DataFrame, tol:
     `status` is pass when |pct_gap| <= tol. Causes of a gap are in docs/data-sources.md.
     """
     base = receipts.filter(~pl.col("is_memo") & ~pl.col("is_refund"))
-    is_cmte = (pl.col("source") == "oth") | pl.col("entity_type").is_in(COMMITTEE_ENTITIES)
+    is_cmte = (pl.col("source") == "oth") | pl.col("entity_type").is_in(COMMITTEE_ENTITIES).fill_null(False)
     sums = base.group_by("committee_id").agg(
         pl.col("amount").filter(~is_cmte).sum().alias("itemized_persons"),
         pl.col("amount").filter(is_cmte).sum().alias("itemized_committee"),

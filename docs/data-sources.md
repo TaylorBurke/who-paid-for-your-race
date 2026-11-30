@@ -144,13 +144,20 @@ What is kept and flagged:
 
 `data/processed/receipts_coverage_top50.csv` compares itemized receipts with the committee's reported total receipts (`webk`, cycle to date through `coverage_end`). The top 50 are the committees with the largest raw Schedule E totals, leaving out lines of $100 million or more. Unitemized receipts are not in any bulk file, so they are **implied**: reported individual contributions minus itemized rows from persons (individuals and organisations), floored at zero. That term closes the individual side by construction, so the test that means something is `unexplained` = reported total receipts - itemized - implied unitemized, and `pct_gap` = that over reported total receipts. `status` is `pass` at |pct_gap| <= 1%.
 
-Result at the 2026-11-30 snapshot: **15 of 50 pass (within 1%); 24 are within 5%; 1 (a type P filer) has no summary row; 34 do not pass**. Every miss has itemized receipts at or below the reported total; none overshoot, so double counting is not the problem. In dollars, the unexplained amount is about $596 million of $3.84 billion reported (15.5%). The ticket's 1% bar is therefore **not met** for most of the top 50 with bulk files alone.
+Results at the 2026-11-30 snapshot (columns `pct_gap_bulk_only` / `status_bulk_only` are the bulk-only run, `pct_gap` / `status` the final one):
 
-Likely reasons, not all proven:
+| Step | Pass at 1% | Within 5% | Unexplained |
+|---|---|---|---|
+| Bulk files only | 15 of 50 | 24 | $596M of $3.84B (15.5%) |
+| Bulk + API e-filings | **34 of 50** (68%) | 44 | $109M (2.8%) |
 
-- The summary is cycle-to-date through the coverage end date and may include filings that the weekly itemized bulk files do not yet carry. Examples checked by hand: one committee reports $17.5 million from other committees in the summary, and no line for it exists in either bulk file under any role.
-- Donor-side vs recipient-side timing. One transfer of about $106 million appears on the donor's Q3 report but only $89 million is on the recipient's side.
-- Receipts that are neither contributions nor transfers (loans, offsets to operating expenses, other receipts) are in total receipts but not in `indiv` or `oth` rows we pull.
-- Refunds are not netted (reported separately by FEC), and memo rows are excluded.
+One committee (type P, `C00853135`) has no summary row. The bulk-only misses were all shortfalls, so double counting was never the issue. They were missing lines: the summary (and the API `/committee/{id}/totals/`, which matches it to the cent for all 50) counts e-filings that the bulk itemized files do not carry yet. `scripts/gather/41_fec_api_receipts.py` pulls those from the raw e-filing endpoint `/schedules/schedule_a/efile/` (needs `FEC_API_KEY`, read only from the environment, never logged or stored; any `api_key=` in a message is redacted). Responses are cached under `$WPFYR_RAW_DIR/fec/api/`; they are not in `data/manifest.json` because that manifest records downloads, and the API is queried live. New rows go to `receipts_api_efile_2026.parquet` with `origin = api_efile`; the final table merges them with the bulk rows, one row per committee and transaction id, the newest filing winning and bulk winning a tie (`merge_sources` in `fec_receipts.py`). Bulk Parquet itself stays raw as filed.
 
-To close the gap: pull `/schedules/schedule_a/` from the API with `FEC_API_KEY` for the failing committees, and re-run after the Dec 3 reports.
+Refunds are **not** netted. The summary's `INDV_CONTRIB` is gross: one committee's gross itemized persons equal `INDV_CONTRIB` exactly while a $600k refund sat separately in `INDV_REFUNDS`.
+
+The 16 still over 1% (`status = fail` in the csv):
+
+- **Four hybrid committees (`C00495028`, `C00580068`, `C00418897`, `C00633248`) were not pulled.** Their e-filing line counts (17k to 988k) are too many for the API's hourly limit; the shortfall is $9M to $55M each. A paid bulk e-filing source or a longer run would close them. This is the largest remaining piece ($83M of $109M).
+- **Eleven are within 1% to 3%** (for example `C00848440` 1.03%, `C00892471` 1.2%, `C00835959` 3.1%). The remainder is probably receipts that are neither itemized contributions nor transfers (loans, offsets to operating expenses, other receipts) and lines we cannot see. We did not break these down further and did not force them to match.
+- `C00960997` (6.3%) fetched 999 of 1,476 lines; the rest were superseded by amendments or are memo rows. Cause not proven.
+- Unitemized receipts stay implied (see above), so the individual side matches by construction.
