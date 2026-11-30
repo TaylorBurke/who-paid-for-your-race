@@ -10,11 +10,11 @@ sync:
 # Each stage runs its scripts in order. Stubs until the tickets that fill them land.
 gather: sync
 	@echo "gather: no fetch scripts yet (scripts/gather/*.py will be run here)"
-	@for f in scripts/gather/*.py; do [ -e "$$f" ] && $(UV) run python "$$f"; done; true
+	@for f in scripts/gather/*.py; do [ ! -e "$$f" ] || $(UV) run python "$$f" || exit 1; done
 
 clean-data: sync
 	@echo "clean-data: no cleaning scripts yet (Epic 2)"
-	@for f in scripts/clean/*.py; do [ -e "$$f" ] && $(UV) run python "$$f"; done; true
+	@for f in scripts/clean/*.py; do [ ! -e "$$f" ] || $(UV) run python "$$f" || exit 1; done
 
 validate:
 	@echo "validate: no validation yet (Epic 2)"

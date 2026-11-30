@@ -99,3 +99,16 @@ def test_zip_members(tmp_path):
             pass
     out = provenance.extract_zip_member(z, "sub/b.txt", tmp_path / "out")
     assert out.read_text() == "BBB"
+
+
+def test_rel_key_rejects_dotdot_escape(tmp_path):
+    import pytest
+    from wpfyr.provenance import _rel_key
+
+    base = tmp_path / "raw"
+    base.mkdir()
+    for bad in ("fec/../../evil.bin", "..", str(base / "a" / ".." / ".." / "evil.bin"), str(tmp_path / "other.bin")):
+        with pytest.raises(ValueError):
+            _rel_key(bad, base)
+    assert _rel_key("fec/../fec/cn.zip", base) == "fec/cn.zip"
+    assert _rel_key(base / "fec" / "cn.zip", base) == "fec/cn.zip"

@@ -46,20 +46,27 @@ def _save_manifest(manifest: dict, manifest_path: Path | None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     manifest["files"] = dict(sorted(manifest["files"].items()))
     fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
-    with os.fdopen(fd, "w") as f:
-        json.dump(manifest, f, indent=2)
-        f.write("\n")
-    os.replace(tmp, path)
+    try:
+        with os.fdopen(fd, "w") as f:
+            json.dump(manifest, f, indent=2)
+            f.write("\n")
+        os.replace(tmp, path)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
 
 
 def _rel_key(dest: str | Path, base: Path) -> str:
+    root = base.resolve()
     p = Path(dest)
-    if p.is_absolute():
-        p = p.relative_to(base)  # raises ValueError if outside the raw dir
-    key = p.as_posix()
-    if key.startswith("../") or key == "..":
-        raise ValueError(f"dest {dest!r} escapes the raw dir")
-    return key
+    full = (p if p.is_absolute() else root / p).resolve()
+    try:
+        rel = full.relative_to(root)
+    except ValueError:
+        raise ValueError(f"dest {dest!r} escapes the raw dir") from None
+    if not rel.parts:
+        raise ValueError(f"dest {dest!r} is the raw dir itself")
+    return rel.as_posix()
 
 
 def download(
