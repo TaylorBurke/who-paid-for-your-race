@@ -50,4 +50,10 @@ Read [`CLAUDE.md`](CLAUDE.md) before starting. Briefly:
 
 ## License
 
-[MIT](LICENSE). Source data keeps its own terms: FEC and Census data are public domain, and secondary sources are cited with attribution.
+| What | License |
+|---|---|
+| Code (scripts, site source) | [MIT](LICENSE) |
+| Our own content: processed datasets, methodology, page text, charts | [CC BY 4.0](LICENSE-CONTENT): reuse freely, credit "Who Paid For Your Race" with a link to this repo |
+| Third-party data and content | Keeps its owner's license or terms. FEC and Census data are U.S. government works in the public domain. Secondary sources (OpenSecrets, Public Citizen, advocacy groups, news outlets) are credited wherever we use them; their terms are recorded in `data/manifest.json` |
+
+Our CC BY license covers only what we created. It does not relicense anyone else's data.

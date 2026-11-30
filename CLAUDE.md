@@ -21,7 +21,7 @@ Each epic issue repeats its row. When you find a skill that should be in this ta
 - **Nonpartisan presentation.** Treat money for and against both parties the same way: the same colors, chart types and wording. Use no adjectives about donors or groups that the data doesn't support.
 - **Every number has a source.** Record URL, retrieval date and file checksum in `data/manifest.json`. Label every estimate as an estimate and link to the methodology.
 - **No bulk messaging.** Never build features that generate letters, comments or posts for people to send to officials in bulk. Action modules link to real organizations and give talking points for people to use in their own words.
-- **Respect source terms.** Prefer FEC and Census primary data. Don't scrape sites whose terms forbid it. Attribute secondary sources.
+- **Respect source terms and licenses.** Prefer FEC and Census primary data. Don't scrape sites whose terms forbid it. Code is MIT, and our own data and content are CC BY 4.0. Third-party data keeps its own license: record it in `data/manifest.json` and credit the source wherever it is used (charts, methodology, footer).
 - **Raw data stays out of git.** Bulk downloads go in `data/raw/` (gitignored), and fetch scripts must be able to recreate them. Commit only scripts, small derived files in `data/processed/`, and the web payload in `site/data/`.
 - **API keys** (FEC, Congress.gov, LegiScan) come from environment variables. Never commit them, print them or read `.env` files into logs.
 - **Visual choices are the owner's.** For palette, type or layout options, build a local side-by-side comparison page and ask; don't pick a final design yourself.
