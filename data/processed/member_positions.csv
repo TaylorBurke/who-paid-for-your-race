@@ -1,664 +1,662 @@
-bioguide_id,name,chamber,state,district,party,amendment,disclose,bill_ids,source_urls,withdrawn_bill_ids,in_roster_120th
-B001323,Nick Begich III,House,AK,00,Republican,no_record,no_record,,,,Y
-,Jerry Carl,House,AL,01,Republican,not_in_119th,not_in_119th,,,,Y
-F000481,Shomari Figures,House,AL,02,Democratic,no_record,no_record,,,,Y
-R000575,Mike Rogers,House,AL,03,Republican,no_record,no_record,,,,Y
-A000055,Robert Aderholt,House,AL,04,Republican,no_record,no_record,,,,Y
-S001220,Dale Strong,House,AL,05,Republican,no_record,no_record,,,,Y
-P000609,Gary Palmer,House,AL,06,Republican,no_record,no_record,,,,Y
-S001185,Terri Sewell,House,AL,07,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-C001087,Rick Crawford,House,AR,01,Republican,no_record,no_record,,,,Y
-H001072,French Hill,House,AR,02,Republican,no_record,no_record,,,,Y
-W000809,Steve Womack,House,AR,03,Republican,no_record,no_record,,,,Y
-W000821,Bruce Westerman,House,AR,04,Republican,no_record,no_record,,,,Y
-R000600,"Radewagen, Aumua Amata Coleman",House,AS,00,Republican,no_record,no_record,,,,N
-,Amish Shah,House,AZ,01,Democratic,not_in_119th,not_in_119th,,,,Y
-S001183,"Schweikert, David",House,AZ,01,Republican,no_record,no_record,,,,N
-C001132,Eli Crane,House,AZ,02,Republican,no_record,no_record,,,,Y
-A000381,Yassamin Ansari,House,AZ,03,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-S001211,Greg Stanton,House,AZ,04,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-B001302,"Biggs, Andy",House,AZ,05,Republican,no_record,no_record,,,,N
-,Mark Lamb,House,AZ,05,Republican,not_in_119th,not_in_119th,,,,Y
-C001133,"Ciscomani, Juan",House,AZ,06,Republican,no_record,no_record,,,,N
-,JoAnna Mendoza,House,AZ,06,Democratic,not_in_119th,not_in_119th,,,,Y
-G000606,Adelita Grijalva,House,AZ,07,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-H001098,Abraham Hamadeh,House,AZ,08,Republican,no_record,no_record,,,,Y
-G000565,Paul Gosar,House,AZ,09,Republican,no_record,no_record,,,,Y
-G000607,"Gallagher, James",House,CA,01,Republican,no_record,no_record,,,,N
-,Mike McGuire,House,CA,01,Democratic,not_in_119th,not_in_119th,,,,Y
-H001068,Jared Huffman,House,CA,02,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-B001287,Ami Bera,House,CA,03,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-K000401,"Kiley, Kevin",House,CA,03,Independent,no_record,no_record,,,,N
-,Eric Jones,House,CA,04,Democratic,not_in_119th,not_in_119th,,,,Y
-T000460,"Thompson, Mike",House,CA,04,Democratic,cosponsor,no_record,hjres54-119;hjres122-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122,,N
-M001177,Tom McClintock,House,CA,05,Republican,no_record,no_record,,,,Y
-,Richard Pan,House,CA,06,Democratic,not_in_119th,not_in_119th,,,,Y
-M001163,Doris Matsui,House,CA,07,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-G000559,John Garamendi,House,CA,08,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-H001090,Josh Harder,House,CA,09,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-D000623,Mark DeSaulnier,House,CA,10,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-P000197,"Pelosi, Nancy",House,CA,11,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-,Scott Wiener,House,CA,11,Democratic,not_in_119th,not_in_119th,,,,Y
-S001231,Lateefah Simon,House,CA,12,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-G000605,Adam Gray,House,CA,13,Democratic,no_record,no_record,,,,Y
-W000832,Aisha Wahab,House,CA,14,Democratic,no_record,no_record,,,,Y
-M001225,Kevin Mullin,House,CA,15,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-L000607,Sam Liccardo,House,CA,16,Democratic,cosponsor,no_record,hjres54-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54,,Y
-K000389,Ro Khanna,House,CA,17,Democratic,cosponsor,cosponsor,hjres54-119;hjres191-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/191;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-L000397,Zoe Lofgren,House,CA,18,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-P000613,Jimmy Panetta,House,CA,19,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-F000480,Vince Fong,House,CA,20,Republican,no_record,no_record,,,,Y
-C001059,Jim Costa,House,CA,21,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Randy Villegas,House,CA,22,Democratic,not_in_119th,not_in_119th,,,,Y
-V000129,"Valadao, David G.",House,CA,22,Republican,no_record,no_record,,,,N
-O000019,Jay Obernolte,House,CA,23,Republican,no_record,no_record,,,,Y
-C001112,Salud Carbajal,House,CA,24,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-R000599,Raul Ruiz,House,CA,25,Democratic,no_record,no_record,,,,Y
-B001285,"Brownley, Julia",House,CA,26,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-,Jacqui Irwin,House,CA,26,Democratic,not_in_119th,not_in_119th,,,,Y
-W000830,George T. Whitesides,House,CA,27,Democratic,cosponsor,no_record,hjres121-119;hjres122-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122,,Y
-C001080,Judy Chu,House,CA,28,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-R000620,Luz Rivas,House,CA,29,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-F000483,Laura Friedman,House,CA,30,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-C001123,Gil Cisneros,House,CA,31,Democratic,no_record,no_record,,,,Y
-S000344,Brad Sherman,House,CA,32,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-A000371,Pete Aguilar,House,CA,33,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Angela Gonzales-Torres,House,CA,34,Democratic,not_in_119th,not_in_119th,,,,Y
-G000585,"Gomez, Jimmy",House,CA,34,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-T000474,Norma Torres,House,CA,35,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-L000582,Ted Lieu,House,CA,36,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-K000400,Sydney Kamlager-Dove,House,CA,37,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Hilda Solis,House,CA,38,Democratic,not_in_119th,not_in_119th,,,,Y
-T000472,Mark Takano,House,CA,39,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-C000059,Ken Calvert,House,CA,40,Republican,no_record,no_record,,,,Y
-K000397,"Kim, Young",House,CA,40,Republican,no_record,no_record,,,,N
-S001156,Linda Sánchez,House,CA,41,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-G000598,Robert Garcia,House,CA,42,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-W000187,Maxine Waters,House,CA,43,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-B001300,Nanette Barragán,House,CA,44,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-T000491,Derek Tran,House,CA,45,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-C001110,Lou Correa,House,CA,46,Democratic,no_record,no_record,,,,Y
-M001241,Dave Min,House,CA,47,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-I000056,"Issa, Darrell",House,CA,48,Republican,no_record,no_record,,,,N
-,Marni von Wilpert,House,CA,48,Democratic,not_in_119th,not_in_119th,,,,Y
-L000593,Mike Levin,House,CA,49,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-P000608,Scott Peters,House,CA,50,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-J000305,Sara Jacobs,House,CA,51,Democratic,cosponsor,no_record,hjres121-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121,,Y
-V000130,Juan Vargas,House,CA,52,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-D000197,"DeGette, Diana",House,CO,01,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-,Melat Kiros,House,CO,01,Democratic,not_in_119th,not_in_119th,,,,Y
-N000191,Joe Neguse,House,CO,02,Democratic,sponsor,cosponsor,hjres122-119;hjres54-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-H001100,Jeff Hurd,House,CO,03,Republican,no_record,no_record,,,,Y
-B000825,"Boebert, Lauren",House,CO,04,Republican,no_record,no_record,,,,N
-,Eileen Laubacher,House,CO,04,Democratic,not_in_119th,not_in_119th,,,,Y
-C001137,"Crank, Jeff",House,CO,05,Republican,no_record,no_record,,,,N
-,Jessica Killin,House,CO,05,Democratic,not_in_119th,not_in_119th,,,,Y
-C001121,Jason Crow,House,CO,06,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-P000620,Brittany Pettersen,House,CO,07,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-E000300,"Evans, Gabe",House,CO,08,Republican,no_record,no_record,,,,N
-,Manny Rutinel,House,CO,08,Democratic,not_in_119th,not_in_119th,,,,Y
-L000557,"Larson, John B.",House,CT,01,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-,Luke Bronin,House,CT,01,Democratic,not_in_119th,not_in_119th,,,,Y
-C001069,Joe Courtney,House,CT,02,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-D000216,Rosa DeLauro,House,CT,03,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-H001047,Jim Himes,House,CT,04,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-H001081,Jahana Hayes,House,CT,05,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-N000147,"Norton, Eleanor Holmes",House,DC,00,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-M001238,Sarah McBride,House,DE,00,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-P000622,Jimmy Patronis,House,FL,01,Republican,no_record,no_record,,,,Y
-,Austin Rogers,House,FL,02,Republican,not_in_119th,not_in_119th,,,,Y
-D000628,"Dunn, Neal P.",House,FL,02,Republican,no_record,no_record,,,,N
-C001039,Kat Cammack,House,FL,03,Republican,no_record,no_record,,,,Y
-B001314,Aaron Bean,House,FL,04,Republican,no_record,no_record,,,,Y
-R000609,John Rutherford,House,FL,05,Republican,no_record,no_record,,,,Y
-F000484,Randy Fine,House,FL,06,Republican,no_record,no_record,,,,Y
-M001216,"Mills, Cory",House,FL,07,Republican,no_record,no_record,,,,N
-,Ryan Elijah,House,FL,07,Republican,not_in_119th,not_in_119th,,,,Y
-H001099,Mike Haridopolos,House,FL,08,Republican,no_record,no_record,,,,Y
-S001200,Darren Soto,House,FL,09,Democratic,no_record,no_record,,,,Y
-F000476,Maxwell Frost,House,FL,10,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Joe Strada,House,FL,11,Republican,not_in_119th,not_in_119th,,,,Y
-W000806,"Webster, Daniel",House,FL,11,Republican,no_record,no_record,,,,N
-B001257,Gus Bilirakis,House,FL,12,Republican,no_record,no_record,,,,Y
-L000596,Anna Paulina Luna,House,FL,13,Republican,no_record,no_record,,,,Y
-C001066,Kathy Castor,House,FL,14,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-L000597,Laurel Lee,House,FL,15,Republican,no_record,no_record,,,,Y
-B001260,"Buchanan, Vern",House,FL,16,Republican,no_record,no_record,,,,N
-,Sydney Gruters,House,FL,16,Republican,not_in_119th,not_in_119th,,,,Y
-S001214,Greg Steube,House,FL,17,Republican,no_record,no_record,,,,Y
-F000472,Scott Franklin,House,FL,18,Republican,no_record,no_record,,,,Y
-D000032,"Donalds, Byron",House,FL,19,Republican,no_record,no_record,,,,N
-,Jim Schwartzel,House,FL,19,Republican,not_in_119th,not_in_119th,,,,Y
-W000797,Debbie Wasserman Schultz,House,FL,20,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-M001199,Brian Mast,House,FL,21,Republican,no_record,no_record,,,,Y
-,Pia Dandiya,House,FL,22,Democratic,not_in_119th,not_in_119th,,,,Y
-F000462,Lois Frankel,House,FL,23,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Oliver Gilbert,House,FL,24,Democratic,not_in_119th,not_in_119th,,,,Y
-W000808,"Wilson, Frederica S.",House,FL,24,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-M001217,Jared Moskowitz,House,FL,25,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-D000600,Mario Díaz-Balart,House,FL,26,Republican,no_record,no_record,,,,Y
-S000168,María Elvira Salazar,House,FL,27,Republican,no_record,no_record,,,,Y
-G000593,Carlos A. Gimenez,House,FL,28,Republican,no_record,no_record,,,,Y
-C001103,"Carter, Earl L. ""Buddy""",House,GA,01,Republican,no_record,no_record,,,,N
-,Jim Kingston,House,GA,01,Republican,not_in_119th,not_in_119th,,,,Y
-B000490,Sanford Bishop,House,GA,02,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-J000311,Brian Jack,House,GA,03,Republican,no_record,no_record,,,,Y
-J000288,Hank Johnson,House,GA,04,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-W000788,Nikema Williams,House,GA,05,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-M001208,Lucy McBath,House,GA,06,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-M001218,Rich McCormick,House,GA,07,Republican,no_record,no_record,,,,Y
-S001189,Austin Scott,House,GA,08,Republican,no_record,no_record,,,,Y
-C001116,Andrew Clyde,House,GA,09,Republican,no_record,no_record,,,,Y
-C001129,"Collins, Mike",House,GA,10,Republican,no_record,no_record,,,,N
-,Houston Gaines,House,GA,10,Republican,not_in_119th,not_in_119th,,,,Y
-,John Cowan,House,GA,11,Republican,not_in_119th,not_in_119th,,,,Y
-L000583,"Loudermilk, Barry",House,GA,11,Republican,no_record,no_record,,,,N
-A000372,Rick Allen,House,GA,12,Republican,no_record,no_record,,,,Y
-B001328,"Blair, Everton",House,GA,13,Democratic,no_record,no_record,,,,N
-,Jasmine Clark,House,GA,13,Democratic,not_in_119th,not_in_119th,,,,Y
-F000485,Clay Fuller,House,GA,14,Republican,no_record,no_record,,,,Y
-M001219,"Moylan, James C.",House,GU,00,Republican,no_record,no_record,,,,N
-C001055,Ed Case,House,HI,01,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-T000487,Jill Tokuda,House,HI,02,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Christina Bohannan,House,IA,01,Democratic,not_in_119th,not_in_119th,,,,Y
-M001215,"Miller-Meeks, Mariannette",House,IA,01,Republican,no_record,no_record,,,,N
-H001091,"Hinson, Ashley",House,IA,02,Republican,no_record,no_record,,,,N
-,Lindsay James,House,IA,02,Democratic,not_in_119th,not_in_119th,,,,Y
-N000193,"Nunn, Zachary",House,IA,03,Republican,no_record,no_record,,,,N
-,Sarah Trone Garriott,House,IA,03,Democratic,not_in_119th,not_in_119th,,,,Y
-,Chris McGowan,House,IA,04,Republican,not_in_119th,not_in_119th,,,,Y
-F000446,"Feenstra, Randy",House,IA,04,Republican,no_record,no_record,,,,N
-F000469,Russ Fulcher,House,ID,01,Republican,no_record,no_record,,,,Y
-S001148,Mike Simpson,House,ID,02,Republican,no_record,no_record,,,,Y
-J000309,Jonathan Jackson,House,IL,01,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Donna Miller,House,IL,02,Democratic,not_in_119th,not_in_119th,,,,Y
-K000385,"Kelly, Robin L.",House,IL,02,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-R000617,Delia Ramirez,House,IL,03,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-G000586,Patty García,House,IL,04,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-Q000023,Mike Quigley,House,IL,05,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-C001117,Sean Casten,House,IL,06,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-D000096,"Davis, Danny K.",House,IL,07,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-,La Shawn Ford,House,IL,07,Democratic,not_in_119th,not_in_119th,,,,Y
-K000391,"Krishnamoorthi, Raja",House,IL,08,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-,Melissa Bean,House,IL,08,Democratic,not_in_119th,not_in_119th,,,,Y
-,Daniel Biss,House,IL,09,Democratic,not_in_119th,not_in_119th,,,,Y
-S001145,"Schakowsky, Janice D.",House,IL,09,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-S001190,Brad Schneider,House,IL,10,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-F000454,Bill Foster,House,IL,11,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-B001295,Mike Bost,House,IL,12,Republican,no_record,no_record,,,,Y
-B001315,Nikki Budzinski,House,IL,13,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-U000040,Lauren Underwood,House,IL,14,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-M001211,Mary Miller,House,IL,15,Republican,no_record,no_record,,,,Y
-L000585,Darin LaHood,House,IL,16,Republican,no_record,no_record,,,,Y
-S001225,Eric Sorensen,House,IL,17,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-M001214,Frank J. Mrvan,House,IN,01,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-Y000067,Rudy Yakym,House,IN,02,Republican,no_record,no_record,,,,Y
-S001188,Marlin Stutzman,House,IN,03,Republican,no_record,no_record,,,,Y
-B001307,Jim Baird,House,IN,04,Republican,no_record,no_record,,,,Y
-,J. D. Ford,House,IN,05,Democratic,not_in_119th,not_in_119th,,,,Y
-S000929,"Spartz, Victoria",House,IN,05,Republican,no_record,no_record,,,,N
-S001229,Jefferson Shreve,House,IN,06,Republican,no_record,no_record,,,,Y
-C001072,André Carson,House,IN,07,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-M001233,Mark Messmer,House,IN,08,Republican,no_record,no_record,,,,Y
-H001093,Erin Houchin,House,IN,09,Republican,no_record,no_record,,,,Y
-M000871,Tracey Mann,House,KS,01,Republican,no_record,no_record,,,,Y
-S001228,Derek Schmidt,House,KS,02,Republican,no_record,no_record,,,,Y
-D000629,Sharice Davids,House,KS,03,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-E000298,Ron Estes,House,KS,04,Republican,no_record,no_record,,,,Y
-C001108,James Comer,House,KY,01,Republican,no_record,no_record,,,,Y
-G000558,Brett Guthrie,House,KY,02,Republican,no_record,no_record,,,,Y
-M001220,Morgan McGarvey,House,KY,03,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Ed Gallrein,House,KY,04,Republican,not_in_119th,not_in_119th,,,,Y
-M001184,"Massie, Thomas",House,KY,04,Republican,no_record,no_record,,,,N
-R000395,Hal Rogers,House,KY,05,Republican,no_record,no_record,,,,Y
-,Zach Dembo,House,KY,06,Democratic,not_in_119th,not_in_119th,,,,Y
-S001176,Steve Scalise,House,LA,01,Republican,no_record,no_record,,,,Y
-C001125,Troy Carter,House,LA,02,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-H001077,Clay Higgins,House,LA,03,Republican,no_record,no_record,,,,Y
-J000299,Mike Johnson,House,LA,04,Republican,no_record,no_record,,,,Y
-,,House,LA,05,,not_in_119th,not_in_119th,,,,Y
-,,House,LA,06,,not_in_119th,not_in_119th,,,,Y
-F000110,"Fields, Cleo",House,LA,06,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-N000015,Richard Neal,House,MA,01,Democratic,cosponsor,no_record,hjres54-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54,,Y
-M000312,Jim McGovern,House,MA,02,Democratic,sponsor,cosponsor,hjres119-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/119;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-T000482,Lori Trahan,House,MA,03,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-A000148,Jake Auchincloss,House,MA,04,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-C001101,Katherine Clark,House,MA,05,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Dan Koh,House,MA,06,Democratic,not_in_119th,not_in_119th,,,,Y
-M001196,"Moulton, Seth",House,MA,06,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-P000617,Ayanna Pressley,House,MA,07,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-L000562,Stephen Lynch,House,MA,08,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-K000375,Bill Keating,House,MA,09,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-H001052,Andy Harris,House,MD,01,Republican,no_record,no_record,,,,Y
-O000176,Johnny Olszewski,House,MD,02,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-E000301,Sarah Elfreth,House,MD,03,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-I000058,Glenn Ivey,House,MD,04,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Adrian Boafo,House,MD,05,Democratic,not_in_119th,not_in_119th,,,,Y
-H000874,"Hoyer, Steny H.",House,MD,05,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-M001232,April McClain Delaney,House,MD,06,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-M000687,Kweisi Mfume,House,MD,07,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-R000606,Jamie Raskin,House,MD,08,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-P000597,Chellie Pingree,House,ME,01,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-G000592,"Golden, Jared F.",House,ME,02,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-,Paul LePage,House,ME,02,Republican,not_in_119th,not_in_119th,,,,Y
-B001301,Jack Bergman,House,MI,01,Republican,no_record,no_record,,,,Y
-M001194,John Moolenaar,House,MI,02,Republican,no_record,no_record,,,,Y
-S001221,Hillary Scholten,House,MI,03,Democratic,sponsor,cosponsor,hjres221-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/221;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-H001058,"Huizenga, Bill",House,MI,04,Republican,no_record,no_record,,,,N
-,Sean McCann,House,MI,04,Democratic,not_in_119th,not_in_119th,,,,Y
-W000798,Tim Walberg,House,MI,05,Republican,no_record,no_record,,,,Y
-D000624,Debbie Dingell,House,MI,06,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-B001321,"Barrett, Tom",House,MI,07,Republican,sponsor,no_record,hjres191-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/191,,N
-,William Lawrence,House,MI,07,Democratic,not_in_119th,not_in_119th,,,,Y
-M001237,Kristen McDonald Rivet,House,MI,08,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-M001136,Lisa McClain,House,MI,09,Republican,no_record,no_record,,,,Y
-,Christina Hines,House,MI,10,Democratic,not_in_119th,not_in_119th,,,,Y
-J000307,"James, John",House,MI,10,Republican,no_record,no_record,,,,N
-,Jeremy Moss,House,MI,11,Democratic,not_in_119th,not_in_119th,,,,Y
-S001215,"Stevens, Haley M.",House,MI,11,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-T000481,Rashida Tlaib,House,MI,12,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Donavan McKinney,House,MI,13,Democratic,not_in_119th,not_in_119th,,,,Y
-T000488,"Thanedar, Shri",House,MI,13,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-,,House,MN,01,,not_in_119th,not_in_119th,,,,Y
-F000475,"Finstad, Brad",House,MN,01,Republican,no_record,no_record,,,,N
-C001119,"Craig, Angie",House,MN,02,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-,Matt Little,House,MN,02,Democratic,not_in_119th,not_in_119th,,,,Y
-M001234,Kelly Morrison,House,MN,03,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-M001143,Betty McCollum,House,MN,04,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-O000173,Ilhan Omar,House,MN,05,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-E000294,Tom Emmer,House,MN,06,Republican,no_record,no_record,,,,Y
-F000470,Michelle Fischbach,House,MN,07,Republican,no_record,no_record,,,,Y
-S001212,Pete Stauber,House,MN,08,Republican,no_record,no_record,,,,Y
-B001324,Wesley Bell,House,MO,01,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Fred Wellman,House,MO,02,Democratic,not_in_119th,not_in_119th,,,,Y
-W000812,"Wagner, Ann",House,MO,02,Republican,no_record,no_record,,,,N
-O000177,Bob Onder,House,MO,03,Republican,no_record,no_record,,,,Y
-A000379,Mark Alford,House,MO,04,Republican,no_record,no_record,,,,Y
-C001061,Emanuel Cleaver,House,MO,05,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Chris Stigall,House,MO,06,Republican,not_in_119th,not_in_119th,,,,Y
-G000546,"Graves, Sam",House,MO,06,Republican,no_record,no_record,,,,N
-B001316,Eric Burlison,House,MO,07,Republican,no_record,no_record,,,,Y
-S001195,Jason Smith,House,MO,08,Republican,no_record,no_record,,,,Y
-K000404,"King-Hinds, Kimberlyn",House,MP,00,Republican,no_record,no_record,,,,N
-K000388,Trent Kelly,House,MS,01,Republican,no_record,no_record,,,,Y
-T000193,Bennie Thompson,House,MS,02,Democratic,no_record,no_record,,,,Y
-G000591,Michael Guest,House,MS,03,Republican,no_record,no_record,,,,Y
-E000235,Mike Ezell,House,MS,04,Republican,no_record,no_record,,,,Y
-,Sam Forstag,House,MT,01,Democratic,not_in_119th,not_in_119th,,,,Y
-Z000018,"Zinke, Ryan K.",House,MT,01,Republican,no_record,no_record,,,,N
-D000634,Troy Downing,House,MT,02,Republican,no_record,no_record,,,,Y
-D000230,Don Davis,House,NC,01,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-R000305,Deborah Ross,House,NC,02,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-M001210,"Murphy, Gregory F.",House,NC,03,Republican,no_record,no_record,,,,N
-,Raymond Smith Jr.,House,NC,03,Democratic,not_in_119th,not_in_119th,,,,Y
-F000477,Valerie Foushee,House,NC,04,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Chuck Hubbard,House,NC,05,Democratic,not_in_119th,not_in_119th,,,,Y
-F000450,"Foxx, Virginia",House,NC,05,Republican,no_record,no_record,,,,N
-,Cyril Jefferson,House,NC,06,Democratic,not_in_119th,not_in_119th,,,,Y
-M001240,"McDowell, Addison P.",House,NC,06,Republican,no_record,no_record,,,,N
-R000603,David Rouzer,House,NC,07,Republican,no_record,no_record,,,,Y
-H001102,Mark Harris,House,NC,08,Republican,no_record,no_record,,,,Y
-H001067,"Hudson, Richard",House,NC,09,Republican,no_record,no_record,,,,N
-,Richard Ojeda,House,NC,09,Democratic,not_in_119th,not_in_119th,,,,Y
-H001101,Pat Harrigan,House,NC,10,Republican,no_record,no_record,,,,Y
-E000246,"Edwards, Chuck",House,NC,11,Republican,no_record,no_record,,,,N
-,Jamie Ager,House,NC,11,Democratic,not_in_119th,not_in_119th,,,,Y
-A000370,Alma Adams,House,NC,12,Democratic,cosponsor,no_record,hjres54-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54,,Y
-K000405,"Knott, Brad",House,NC,13,Republican,no_record,no_record,,,,N
-,Paul Barringer,House,NC,13,Democratic,not_in_119th,not_in_119th,,,,Y
-,LaKesha Womack,House,NC,14,Democratic,not_in_119th,not_in_119th,,,,Y
-M001236,"Moore, Tim",House,NC,14,Republican,no_record,no_record,,,,N
-F000482,Julie Fedorchak,House,ND,00,Republican,no_record,no_record,,,,Y
-F000474,Mike Flood,House,NE,01,Republican,no_record,no_record,,,,Y
-B001298,"Bacon, Don",House,NE,02,Republican,no_record,no_record,,,,N
-,Denise Powell,House,NE,02,Democratic,not_in_119th,not_in_119th,,,,Y
-S001172,Adrian Smith,House,NE,03,Republican,no_record,no_record,,,,Y
-,Stefany Shaheen,House,NH,01,Democratic,not_in_119th,not_in_119th,,,,Y
-G000604,Maggie Goodlander,House,NH,02,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-N000188,Donald Norcross,House,NJ,01,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-V000133,"Van Drew, Jefferson",House,NJ,02,Republican,no_record,no_record,,,,N
-,Zack Mullock,House,NJ,02,Democratic,not_in_119th,not_in_119th,,,,Y
-C001136,Herb Conaway,House,NJ,03,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-S000522,Chris Smith,House,NJ,04,Republican,no_record,no_record,,,,Y
-G000583,Josh Gottheimer,House,NJ,05,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-P000034,Frank Pallone,House,NJ,06,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-K000398,"Kean, Thomas H.",House,NJ,07,Republican,no_record,no_record,,,,N
-,Rebecca Bennett,House,NJ,07,Democratic,not_in_119th,not_in_119th,,,,Y
-M001226,Rob Menendez,House,NJ,08,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-P000621,Nellie Pou,House,NJ,09,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-M001229,LaMonica McIver,House,NJ,10,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-M001246,Analilia Mejia,House,NJ,11,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Adam Hamawy,House,NJ,12,Democratic,not_in_119th,not_in_119th,,,,Y
-W000822,"Watson Coleman, Bonnie",House,NJ,12,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-S001218,Melanie Stansbury,House,NM,01,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-V000136,Gabe Vasquez,House,NM,02,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-L000273,Teresa Leger Fernández,House,NM,03,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-T000468,Dina Titus,House,NV,01,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-A000369,"Amodei, Mark E.",House,NV,02,Republican,no_record,no_record,,,,N
-,Teresa Benitez-Thompson,House,NV,02,Democratic,not_in_119th,not_in_119th,,,,Y
-L000590,Susie Lee,House,NV,03,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-H001066,Steven Horsford,House,NV,04,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-L000598,Nick LaLota,House,NY,01,Republican,no_record,no_record,,,,Y
-G000597,Andrew Garbarino,House,NY,02,Republican,no_record,no_record,,,,Y
-S001201,Tom Suozzi,House,NY,03,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-G000602,Laura Gillen,House,NY,04,Democratic,no_record,no_record,,,,Y
-M001137,Gregory Meeks,House,NY,05,Democratic,no_record,no_record,,,,Y
-M001188,Grace Meng,House,NY,06,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Claire Valdez,House,NY,07,Democratic,not_in_119th,not_in_119th,,,,Y
-V000081,"Velázquez, Nydia M.",House,NY,07,Democratic,cosponsor,no_record,hjres54-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54,,N
-J000294,Hakeem Jeffries,House,NY,08,Democratic,no_record,no_record,,,,Y
-C001067,Yvette Clarke,House,NY,09,Democratic,cosponsor,no_record,hjres54-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54,,Y
-,Brad Lander,House,NY,10,Democratic,not_in_119th,not_in_119th,,,,Y
-G000599,"Goldman, Daniel S.",House,NY,10,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-M000317,Nicole Malliotakis,House,NY,11,Republican,no_record,no_record,,,,Y
-,Micah Lasher,House,NY,12,Democratic,not_in_119th,not_in_119th,,,,Y
-N000002,"Nadler, Jerrold",House,NY,12,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-,Darializa Avila Chevalier,House,NY,13,Democratic,not_in_119th,not_in_119th,,,,Y
-E000297,"Espaillat, Adriano",House,NY,13,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-O000172,Alexandria Ocasio-Cortez,House,NY,14,Democratic,cosponsor,no_record,hjres54-119;hjres122-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122,,Y
-T000486,Ritchie Torres,House,NY,15,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-L000606,George Latimer,House,NY,16,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Cait Conley,House,NY,17,Democratic,not_in_119th,not_in_119th,,,,Y
-L000599,"Lawler, Michael",House,NY,17,Republican,no_record,no_record,,,,N
-R000579,Pat Ryan,House,NY,18,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-R000622,Josh Riley,House,NY,19,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-T000469,Paul Tonko,House,NY,20,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Anthony Constantino,House,NY,21,Republican,not_in_119th,not_in_119th,,,,Y
-S001196,"Stefanik, Elise M.",House,NY,21,Republican,no_record,no_record,,,,N
-M001231,John Mannion,House,NY,22,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-L000600,Nick Langworthy,House,NY,23,Republican,no_record,no_record,,,,Y
-T000478,Claudia Tenney,House,NY,24,Republican,no_record,no_record,,,,Y
-M001206,Joseph Morelle,House,NY,25,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-K000402,Tim Kennedy,House,NY,26,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-L000601,Greg Landsman,House,OH,01,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-T000490,David Taylor,House,OH,02,Republican,no_record,no_record,,,,Y
-B001281,Joyce Beatty,House,OH,03,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-J000289,Jim Jordan,House,OH,04,Republican,no_record,no_record,,,,Y
-L000566,Bob Latta,House,OH,05,Republican,no_record,no_record,,,,Y
-R000619,Michael Rulli,House,OH,06,Republican,no_record,no_record,,,,Y
-,Brian Poindexter,House,OH,07,Democratic,not_in_119th,not_in_119th,,,,Y
-M001222,"Miller, Max L.",House,OH,07,Republican,no_record,no_record,,,,N
-D000626,Warren Davidson,House,OH,08,Republican,no_record,no_record,,,,Y
-K000009,Marcy Kaptur,House,OH,09,Democratic,cosponsor,no_record,hjres54-119;hjres121-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121,,Y
-,Kristina Knickerbocker,House,OH,10,Democratic,not_in_119th,not_in_119th,,,,Y
-T000463,"Turner, Michael R.",House,OH,10,Republican,no_record,no_record,,,,N
-B001313,Shontel Brown,House,OH,11,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-B001306,Troy Balderson,House,OH,12,Republican,no_record,no_record,,,,Y
-S001223,Emilia Sykes,House,OH,13,Democratic,cosponsor,no_record,hjres54-119;hjres121-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121,,Y
-J000295,David Joyce,House,OH,14,Republican,no_record,no_record,,,,Y
-C001126,"Carey, Mike",House,OH,15,Republican,no_record,no_record,,,,N
-,Don Leonard,House,OH,15,Democratic,not_in_119th,not_in_119th,,,,Y
-,Mark Tedford,House,OK,01,Republican,not_in_119th,not_in_119th,,,,Y
-B001317,Josh Brecheen,House,OK,02,Republican,no_record,no_record,,,,Y
-L000491,Frank Lucas,House,OK,03,Republican,no_record,no_record,,,,Y
-C001053,Tom Cole,House,OK,04,Republican,no_record,no_record,,,,Y
-B000740,Stephanie Bice,House,OK,05,Republican,no_record,no_record,,,,Y
-B001278,Suzanne Bonamici,House,OR,01,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-B000668,Cliff Bentz,House,OR,02,Republican,no_record,no_record,,,,Y
-D000635,Maxine Dexter,House,OR,03,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-H001094,Val Hoyle,House,OR,04,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-B001326,Janelle Bynum,House,OR,05,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-S001226,Andrea Salinas,House,OR,06,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Bob Harvie,House,PA,01,Democratic,not_in_119th,not_in_119th,,,,Y
-F000466,"Fitzpatrick, Brian K.",House,PA,01,Republican,no_record,no_record,,,,N
-B001296,Brendan Boyle,House,PA,02,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Chris Rabb,House,PA,03,Democratic,not_in_119th,not_in_119th,,,,Y
-E000296,"Evans, Dwight",House,PA,03,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-D000631,Madeleine Dean,House,PA,04,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-S001205,Mary Gay Scanlon,House,PA,05,Democratic,sponsor,cosponsor,hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-H001085,Chrissy Houlahan,House,PA,06,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Bob Brooks,House,PA,07,Democratic,not_in_119th,not_in_119th,,,,Y
-M001230,"Mackenzie, Ryan",House,PA,07,Republican,no_record,no_record,,,,N
-B001327,"Bresnahan, Robert P.",House,PA,08,Republican,no_record,no_record,,,,N
-,Paige Cognetti,House,PA,08,Democratic,not_in_119th,not_in_119th,,,,Y
-M001204,Dan Meuser,House,PA,09,Republican,no_record,no_record,,,,Y
-,Janelle Stelson,House,PA,10,Democratic,not_in_119th,not_in_119th,,,,Y
-P000605,"Perry, Scott",House,PA,10,Republican,no_record,no_record,,,,N
-S001199,Lloyd Smucker,House,PA,11,Republican,no_record,no_record,,,,Y
-L000602,Summer Lee,House,PA,12,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-J000302,John Joyce,House,PA,13,Republican,no_record,no_record,,,,Y
-R000610,Guy Reschenthaler,House,PA,14,Republican,no_record,no_record,,,,Y
-T000467,Glenn Thompson,House,PA,15,Republican,no_record,no_record,,,,Y
-K000376,Mike Kelly,House,PA,16,Republican,no_record,no_record,,,,Y
-D000530,Chris Deluzio,House,PA,17,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-H001103,"Hernández, Pablo Jose",House,PR,00,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-A000380,Gabe Amo,House,RI,01,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-M001223,Seth Magaziner,House,RI,02,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-M000194,"Mace, Nancy",House,SC,01,Republican,no_record,no_record,,,,N
-,Nancy Lacore,House,SC,01,Democratic,not_in_119th,not_in_119th,,,,Y
-W000795,Joe Wilson,House,SC,02,Republican,no_record,no_record,,,,Y
-B001325,Sheri Biggs,House,SC,03,Republican,no_record,no_record,,,,Y
-T000480,William Timmons,House,SC,04,Republican,no_record,no_record,,,,Y
-N000190,"Norman, Ralph",House,SC,05,Republican,no_record,no_record,,,,N
-,Wes Climer,House,SC,05,Republican,not_in_119th,not_in_119th,,,,Y
-C000537,Jim Clyburn,House,SC,06,Democratic,no_record,no_record,,,,Y
-F000478,Russell Fry,House,SC,07,Republican,no_record,no_record,,,,Y
-J000301,"Johnson, Dusty",House,SD,00,Republican,no_record,no_record,,,,N
-,Marty Jackley,House,SD,00,Republican,not_in_119th,not_in_119th,,,,Y
-H001086,Diana Harshbarger,House,TN,01,Republican,no_record,no_record,,,,Y
-B001309,Tim Burchett,House,TN,02,Republican,no_record,no_record,,,,Y
-F000459,Chuck Fleischmann,House,TN,03,Republican,no_record,no_record,,,,Y
-D000616,"DesJarlais, Scott",House,TN,04,Republican,no_record,no_record,,,,N
-,Victoria Broderick,House,TN,04,Democratic,not_in_119th,not_in_119th,,,,Y
-,Charlie Hatcher,House,TN,05,Republican,not_in_119th,not_in_119th,,,,Y
-O000175,"Ogles, Andrew",House,TN,05,Republican,no_record,no_record,,,,N
-,Johnny Garrett,House,TN,06,Republican,not_in_119th,not_in_119th,,,,Y
-R000612,"Rose, John W.",House,TN,06,Republican,no_record,no_record,,,,N
-V000139,Matt Van Epps,House,TN,07,Republican,no_record,no_record,,,,Y
-K000392,David Kustoff,House,TN,08,Republican,no_record,no_record,,,,Y
-,Brent Taylor,House,TN,09,Republican,not_in_119th,not_in_119th,,,,Y
-C001068,"Cohen, Steve",House,TN,09,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-M001224,Nathaniel Moran,House,TX,01,Republican,no_record,no_record,,,,Y
-C001120,"Crenshaw, Dan",House,TX,02,Republican,no_record,no_record,,,,N
-,Steve Toth,House,TX,02,Republican,not_in_119th,not_in_119th,,,,Y
-S001224,Keith Self,House,TX,03,Republican,no_record,no_record,,,,Y
-F000246,Pat Fallon,House,TX,04,Republican,no_record,no_record,,,,Y
-G000589,Lance Gooden,House,TX,05,Republican,no_record,no_record,,,,Y
-E000071,Jake Ellzey,House,TX,06,Republican,no_record,no_record,,,,Y
-F000468,Lizzie Fletcher,House,TX,07,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Jessica Steinmann,House,TX,08,Republican,not_in_119th,not_in_119th,,,,Y
-L000603,"Luttrell, Morgan",House,TX,08,Republican,no_record,no_record,,,,N
-G000553,"Green, Al",House,TX,09,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-,Leticia Gutierrez,House,TX,09,Democratic,not_in_119th,not_in_119th,,,,Y
-,Chris Gober,House,TX,10,Republican,not_in_119th,not_in_119th,,,,Y
-M001157,"McCaul, Michael T.",House,TX,10,Republican,no_record,no_record,,,,N
-P000048,August Pfluger,House,TX,11,Republican,no_record,no_record,,,,Y
-G000601,Craig Goldman,House,TX,12,Republican,no_record,no_record,,,,Y
-J000304,Ronny Jackson,House,TX,13,Republican,no_record,no_record,,,,Y
-W000814,Randy Weber,House,TX,14,Republican,no_record,no_record,,,,Y
-,Bobby Pulido,House,TX,15,Democratic,not_in_119th,not_in_119th,,,,Y
-D000594,"De La Cruz, Monica",House,TX,15,Republican,no_record,no_record,,,,N
-E000299,Veronica Escobar,House,TX,16,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-S000250,Pete Sessions,House,TX,17,Republican,no_record,no_record,,,,Y
-M001245,Christian Menefee,House,TX,18,Democratic,no_record,no_record,,,,Y
-A000375,"Arrington, Jodey C.",House,TX,19,Republican,no_record,no_record,,,,N
-,Tom Sell,House,TX,19,Republican,not_in_119th,not_in_119th,,,,Y
-C001091,Joaquin Castro,House,TX,20,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Mark Teixeira,House,TX,21,Republican,not_in_119th,not_in_119th,,,,Y
-R000614,"Roy, Chip",House,TX,21,Republican,no_record,no_record,,,,N
-N000026,Trever Nehls,House,TX,22,Republican,no_record,no_record,,,,Y
-,Katy Padilla Stout,House,TX,23,Democratic,not_in_119th,not_in_119th,,,,Y
-V000134,Beth Van Duyne,House,TX,24,Republican,no_record,no_record,,,,Y
-W000816,Roger Williams,House,TX,25,Republican,no_record,no_record,,,,Y
-G000603,Brandon Gill,House,TX,26,Republican,no_record,no_record,,,,Y
-C001115,Michael Cloud,House,TX,27,Republican,no_record,no_record,,,,Y
-C001063,Henry Cuellar,House,TX,28,Democratic,no_record,no_record,,,,Y
-G000587,Sylvia Garcia,House,TX,29,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-C001130,"Crockett, Jasmine",House,TX,30,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-,Frederick Haynes III,House,TX,30,Democratic,not_in_119th,not_in_119th,,,,Y
-C001051,John Carter,House,TX,31,Republican,no_record,no_record,,,,Y
-,Jace Yarbrough,House,TX,32,Republican,not_in_119th,not_in_119th,,,,Y
-J000310,"Johnson, Julie",House,TX,32,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-,Colin Allred,House,TX,33,Democratic,not_in_119th,not_in_119th,,,,Y
-V000131,"Veasey, Marc A.",House,TX,33,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-G000581,Vicente Gonzalez,House,TX,34,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Johnny Garcia,House,TX,35,Democratic,not_in_119th,not_in_119th,,,,Y
-B001291,Brian Babin,House,TX,36,Republican,no_record,no_record,,,,Y
-D000399,"Doggett, Lloyd",House,TX,37,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
-C001131,Greg Casar,House,TX,37,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-H001095,"Hunt, Wesley",House,TX,38,Republican,no_record,no_record,,,,N
-,Jon Bonck,House,TX,38,Republican,not_in_119th,not_in_119th,,,,Y
-,Ben McAdams,House,UT,01,Democratic,not_in_119th,not_in_119th,,,,Y
-M001213,Blake Moore,House,UT,02,Republican,no_record,no_record,,,,Y
-M001228,Celeste Maloy,House,UT,03,Republican,no_record,no_record,,,,Y
-K000403,Mike Kennedy,House,UT,04,Republican,no_record,no_record,,,,Y
-O000086,"Owens, Burgess",House,UT,04,Republican,no_record,no_record,,,,N
-,Shannon Taylor,House,VA,01,Democratic,not_in_119th,not_in_119th,,,,Y
-W000804,"Wittman, Robert J.",House,VA,01,Republican,no_record,no_record,,,,N
-,Elaine Luria,House,VA,02,Democratic,not_in_119th,not_in_119th,,,,Y
-K000399,"Kiggans, Jennifer A.",House,VA,02,Republican,no_record,no_record,,,,N
-S000185,Bobby Scott,House,VA,03,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-M001227,Jennifer McClellan,House,VA,04,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-M001239,John McGuire,House,VA,05,Republican,no_record,no_record,,,,Y
-C001118,Ben Cline,House,VA,06,Republican,no_record,no_record,,,,Y
-V000138,Eugene Vindman,House,VA,07,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-B001292,Don Beyer,House,VA,08,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-G000568,Morgan Griffith,House,VA,09,Republican,no_record,no_record,,,,Y
-S001230,Suhas Subramanyam,House,VA,10,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-W000831,James Walkinshaw,House,VA,11,Democratic,no_record,cosponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-P000610,"Plaskett, Stacey E.",House,VI,00,Democratic,no_record,no_record,,,,N
-B001318,Becca Balint,House,VT,00,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-D000617,Suzan DelBene,House,WA,01,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-L000560,Rick Larsen,House,WA,02,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-G000600,Marie Gluesenkamp Perez,House,WA,03,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Amanda McKinney,House,WA,04,Republican,not_in_119th,not_in_119th,,,,Y
-N000189,"Newhouse, Dan",House,WA,04,Republican,no_record,no_record,,,,N
-B001322,Michael Baumgartner,House,WA,05,Republican,no_record,no_record,,,,Y
-R000621,Emily Randall,House,WA,06,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-J000298,Pramila Jayapal,House,WA,07,Democratic,sponsor,cosponsor,hjres54-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-S001216,Kim Schrier,House,WA,08,Democratic,no_record,no_record,,,,Y
-S000510,Adam Smith,House,WA,09,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-S001159,Marilyn Strickland,House,WA,10,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Mitchell Berman,House,WI,01,Democratic,not_in_119th,not_in_119th,,,,Y
-S001213,"Steil, Bryan",House,WI,01,Republican,no_record,no_record,,,,N
-P000607,Mark Pocan,House,WI,02,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-,Rebecca Cooke,House,WI,03,Democratic,not_in_119th,not_in_119th,,,,Y
-V000135,"Van Orden, Derrick",House,WI,03,Republican,no_record,no_record,,,,N
-M001160,Gwen Moore,House,WI,04,Democratic,no_record,no_record,,,,Y
-F000471,Scott Fitzgerald,House,WI,05,Republican,no_record,no_record,,,,Y
-G000576,Glenn Grothman,House,WI,06,Republican,no_record,no_record,,,,Y
-,Michael Alfonso,House,WI,07,Republican,not_in_119th,not_in_119th,,,,Y
-T000165,"Tiffany, Thomas P.",House,WI,07,Republican,no_record,no_record,,,,N
-W000829,Tony Wied,House,WI,08,Republican,no_record,no_record,,,,Y
-M001205,Carol Miller,House,WV,01,Republican,no_record,no_record,,,,Y
-M001235,Riley Moore,House,WV,02,Republican,no_record,no_record,,,,Y
-,Chuck Gray,House,WY,00,Republican,not_in_119th,not_in_119th,,,,Y
-M001153,Lisa Murkowski,Senate,AK,,Republican,no_record,no_record,,,,Y
-,Mary Peltola,Senate,AK,,Democratic,not_in_119th,not_in_119th,,,,Y
-S001198,"Sullivan, Dan",Senate,AK,,Republican,no_record,no_record,,,,N
-M001212,Barry Moore,Senate,AL,,Republican,no_record,no_record,,,,Y
-B001319,Katie Boyd Britt,Senate,AL,,Republican,no_record,no_record,,,,Y
-T000278,"Tuberville, Tommy",Senate,AL,,Republican,no_record,no_record,,,,N
-B001236,John Boozman,Senate,AR,,Republican,no_record,no_record,,,,Y
-C001095,Tom Cotton,Senate,AR,,Republican,no_record,no_record,,,,Y
-K000377,Mark Kelly,Senate,AZ,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-G000574,Ruben Gallego,Senate,AZ,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-S001150,Adam B. Schiff,Senate,CA,,Democratic,sponsor,cosponsor,sjres78-119;sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-P000145,Alex Padilla,Senate,CA,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-H000273,John Hickenlooper,Senate,CO,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-B001267,Michael F. Bennet,Senate,CO,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-M001169,Christopher Murphy,Senate,CT,,Democratic,no_record,cosponsor,s3991-119,https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-B001277,Richard Blumenthal,Senate,CT,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-C001088,Chris Coons,Senate,DE,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-B001303,Lisa Blunt Rochester,Senate,DE,,Democratic,no_record,cosponsor,s3991-119,https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-M001244,Ashley Moody,Senate,FL,,Republican,no_record,no_record,,,,Y
-S001217,Rick Scott,Senate,FL,,Republican,no_record,no_record,,,,Y
-O000174,Jon Ossoff,Senate,GA,,Democratic,no_record,cosponsor,s3991-119,https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-W000790,Raphael G. Warnock,Senate,GA,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-S001194,Brian Schatz,Senate,HI,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-H001042,Mazie K. Hirono,Senate,HI,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-G000386,Chuck Grassley,Senate,IA,,Republican,no_record,no_record,,,,Y
-E000295,"Ernst, Joni",Senate,IA,,Republican,no_record,no_record,,,,N
-,Josh Turek,Senate,IA,,Democratic,not_in_119th,not_in_119th,,,,Y
-R000584,Jim Risch,Senate,ID,,Republican,no_record,no_record,,,,Y
-C000880,Mike Crapo,Senate,ID,,Republican,no_record,no_record,,,,Y
-D000563,"Durbin, Richard J.",Senate,IL,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,N
-,Juliana Stratton,Senate,IL,,Democratic,not_in_119th,not_in_119th,,,,Y
-D000622,Tammy Duckworth,Senate,IL,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-B001299,Jim Banks,Senate,IN,,Republican,no_record,no_record,,,,Y
-Y000064,Todd Young,Senate,IN,,Republican,no_record,no_record,,,,Y
-,Adam Hamilton,Senate,KS,,Democratic,not_in_119th,not_in_119th,,,,Y
-M000934,Jerry Moran,Senate,KS,,Republican,no_record,no_record,,,,Y
-M001198,"Marshall, Roger",Senate,KS,,Republican,no_record,no_record,,,,N
-B001282,Andy Barr,Senate,KY,,Republican,no_record,no_record,,,,Y
-M000355,"McConnell, Mitch",Senate,KY,,Republican,no_record,no_record,,,,N
-P000603,Rand Paul,Senate,KY,,Republican,no_record,no_record,,,,Y
-C001075,"Cassidy, Bill",Senate,LA,,Republican,no_record,no_record,,,,N
-K000393,John Kennedy,Senate,LA,,Republican,no_record,no_record,,,,Y
-L000595,Julia Letlow,Senate,LA,,Republican,no_record,no_record,,,,Y
-M000133,Ed Markey,Senate,MA,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-W000817,Elizabeth Warren,Senate,MA,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-A000382,Angela D. Alsobrooks,Senate,MD,,Democratic,no_record,cosponsor,s3991-119,https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-V000128,Chris Van Hollen,Senate,MD,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-K000383,"Angus S. King, Jr.",Senate,ME,,Independent,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-C001035,"Collins, Susan M.",Senate,ME,,Republican,no_record,no_record,,,,N
-,Troy Jackson,Senate,ME,,Democratic,not_in_119th,not_in_119th,,,,Y
-,Abdul El-Sayed,Senate,MI,,Democratic,not_in_119th,not_in_119th,,,,Y
-S001208,Elissa Slotkin,Senate,MI,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-P000595,"Peters, Gary C.",Senate,MI,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,N
-K000367,Amy Klobuchar,Senate,MN,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-,Peggy Flanagan,Senate,MN,,Democratic,not_in_119th,not_in_119th,,,,Y
-S001203,"Smith, Tina",Senate,MN,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,N
-S001227,Eric Schmitt,Senate,MO,,Republican,no_record,no_record,,,,Y
-H001089,Josh Hawley,Senate,MO,,Republican,no_record,no_record,,,,Y
-H001079,"Hyde-Smith, Cindy",Senate,MS,,Republican,no_record,no_record,,,,N
-W000437,Roger F. Wicker,Senate,MS,,Republican,no_record,no_record,,,,Y
-,Scott Colom,Senate,MS,,Democratic,not_in_119th,not_in_119th,,,,Y
-D000618,"Daines, Steve",Senate,MT,,Republican,no_record,no_record,,,,N
-,Kurt Alme,Senate,MT,,Republican,not_in_119th,not_in_119th,,,,Y
-S001232,Tim Sheehy,Senate,MT,,Republican,no_record,no_record,,,,Y
-,Roy Cooper,Senate,NC,,Democratic,not_in_119th,not_in_119th,,,,Y
-B001305,Ted Budd,Senate,NC,,Republican,no_record,no_record,,,,Y
-T000476,"Tillis, Thomas",Senate,NC,,Republican,no_record,no_record,,,,N
-H001061,John Hoeven,Senate,ND,,Republican,no_record,no_record,,,,Y
-C001096,Kevin Cramer,Senate,ND,,Republican,no_record,no_record,,,,Y
-F000463,Deb Fischer,Senate,NE,,Republican,no_record,no_record,,,,Y
-R000618,Pete Ricketts,Senate,NE,,Republican,no_record,no_record,,,,Y
-P000614,Chris Pappas,Senate,NH,,Democratic,no_record,sponsor,hr7802-119,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
-H001076,Margaret Wood Hassan,Senate,NH,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-S001181,"Shaheen, Jeanne",Senate,NH,,Democratic,sponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,N
-K000394,Andy Kim,Senate,NJ,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-B001288,Cory Booker,Senate,NJ,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-L000570,Ben Ray Luján,Senate,NM,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-H001046,Martin Heinrich,Senate,NM,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-C001113,Catherine Cortez Masto,Senate,NV,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-R000608,Jacky Rosen,Senate,NV,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-S000148,Charles E. Schumer,Senate,NY,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-G000555,Kirsten E. Gillibrand,Senate,NY,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-M001242,Bernie Moreno,Senate,OH,,Republican,no_record,no_record,,,,Y
-H001104,"Husted, Jon",Senate,OH,,Republican,no_record,no_record,,,,N
-,Sherrod Brown,Senate,OH,,Democratic,not_in_119th,not_in_119th,,,,Y
-A000383,"Armstrong, Alan",Senate,OK,,Republican,no_record,no_record,,,,N
-L000575,James Lankford,Senate,OK,,Republican,no_record,no_record,,,,Y
-H001082,Kevin Hern,Senate,OK,,Republican,no_record,no_record,,,,Y
-M001176,Jeff Merkley,Senate,OR,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-W000779,Ron Wyden,Senate,OR,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-M001243,David McCormick,Senate,PA,,Republican,no_record,no_record,,,,Y
-F000479,John Fetterman,Senate,PA,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-R000122,Jack Reed,Senate,RI,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-W000802,Sheldon Whitehouse,Senate,RI,,Democratic,cosponsor,sponsor,sjres43-119;sjres78-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-,Annie Andrews,Senate,SC,,Democratic,not_in_119th,not_in_119th,,,,Y
-G000608,"Graham, Darline",Senate,SC,,Republican,no_record,no_record,,,,N
-S001184,Tim Scott,Senate,SC,,Republican,no_record,no_record,,,,Y
-T000250,John Thune,Senate,SD,,Republican,no_record,no_record,,,,Y
-R000605,Mike Rounds,Senate,SD,,Republican,no_record,no_record,,,,Y
-H000601,Bill Hagerty,Senate,TN,,Republican,no_record,no_record,,,,Y
-B001243,Marsha Blackburn,Senate,TN,,Republican,no_record,no_record,,,,Y
-C001056,"Cornyn, John",Senate,TX,,Republican,no_record,no_record,,,,N
-,James Talarico,Senate,TX,,Democratic,not_in_119th,not_in_119th,,,,Y
-C001098,Ted Cruz,Senate,TX,,Republican,no_record,no_record,,,,Y
-C001114,John R. Curtis,Senate,UT,,Republican,no_record,no_record,,,,Y
-L000577,Mike Lee,Senate,UT,,Republican,no_record,no_record,,,,Y
-W000805,Mark Warner,Senate,VA,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-K000384,Tim Kaine,Senate,VA,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-S000033,Bernard Sanders,Senate,VT,,Independent,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-W000800,Peter Welch,Senate,VT,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-C000127,Maria Cantwell,Senate,WA,,Democratic,no_record,cosponsor,s3991-119,https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-M001111,Patty Murray,Senate,WA,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-J000293,Ron Johnson,Senate,WI,,Republican,no_record,no_record,,,,Y
-B001230,Tammy Baldwin,Senate,WI,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
-J000312,James C. Justice,Senate,WV,,Republican,no_record,no_record,,,,Y
-C001047,Shelley Moore Capito,Senate,WV,,Republican,no_record,no_record,,,,Y
-H001096,Harriet Hageman,Senate,WY,,Republican,no_record,no_record,,,,Y
-B001261,John Barrasso,Senate,WY,,Republican,no_record,no_record,,,,Y
-L000571,"Lummis, Cynthia M.",Senate,WY,,Republican,no_record,no_record,,,,N
+bioguide_id,name,chamber,state,district,party,amendment,disclose,bill_ids,scopes,source_urls,withdrawn_bill_ids,in_roster_120th
+B001323,Nick Begich III,House,AK,00,Republican,no_record,no_record,,,,,Y
+,Jerry Carl,House,AL,01,Republican,not_in_119th,not_in_119th,,,,,Y
+F000481,Shomari Figures,House,AL,02,Democratic,no_record,no_record,,,,,Y
+R000575,Mike Rogers,House,AL,03,Republican,no_record,no_record,,,,,Y
+A000055,Robert Aderholt,House,AL,04,Republican,no_record,no_record,,,,,Y
+S001220,Dale Strong,House,AL,05,Republican,no_record,no_record,,,,,Y
+P000609,Gary Palmer,House,AL,06,Republican,no_record,no_record,,,,,Y
+S001185,Terri Sewell,House,AL,07,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,natural_persons_only;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+C001087,Rick Crawford,House,AR,01,Republican,no_record,no_record,,,,,Y
+H001072,French Hill,House,AR,02,Republican,no_record,no_record,,,,,Y
+W000809,Steve Womack,House,AR,03,Republican,no_record,no_record,,,,,Y
+W000821,Bruce Westerman,House,AR,04,Republican,no_record,no_record,,,,,Y
+R000600,"Radewagen, Aumua Amata Coleman",House,AS,00,Republican,no_record,no_record,,,,,N
+,Amish Shah,House,AZ,01,Democratic,not_in_119th,not_in_119th,,,,,Y
+S001183,"Schweikert, David",House,AZ,01,Republican,no_record,no_record,,,,,N
+C001132,Eli Crane,House,AZ,02,Republican,no_record,no_record,,,,,Y
+A000381,Yassamin Ansari,House,AZ,03,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+S001211,Greg Stanton,House,AZ,04,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+B001302,"Biggs, Andy",House,AZ,05,Republican,no_record,no_record,,,,,N
+,Mark Lamb,House,AZ,05,Republican,not_in_119th,not_in_119th,,,,,Y
+C001133,"Ciscomani, Juan",House,AZ,06,Republican,no_record,no_record,,,,,N
+,JoAnna Mendoza,House,AZ,06,Democratic,not_in_119th,not_in_119th,,,,,Y
+G000606,Adelita Grijalva,House,AZ,07,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,natural_persons_only;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+H001098,Abraham Hamadeh,House,AZ,08,Republican,no_record,no_record,,,,,Y
+G000565,Paul Gosar,House,AZ,09,Republican,no_record,no_record,,,,,Y
+G000607,"Gallagher, James",House,CA,01,Republican,no_record,no_record,,,,,N
+,Mike McGuire,House,CA,01,Democratic,not_in_119th,not_in_119th,,,,,Y
+H001068,Jared Huffman,House,CA,02,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+B001287,Ami Bera,House,CA,03,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+K000401,"Kiley, Kevin",House,CA,03,Independent,no_record,no_record,,,,,N
+,Eric Jones,House,CA,04,Democratic,not_in_119th,not_in_119th,,,,,Y
+T000460,"Thompson, Mike",House,CA,04,Democratic,cosponsor,no_record,hjres54-119;hjres122-119,natural_persons_only;election_spending,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122,,N
+M001177,Tom McClintock,House,CA,05,Republican,no_record,no_record,,,,,Y
+,Richard Pan,House,CA,06,Democratic,not_in_119th,not_in_119th,,,,,Y
+M001163,Doris Matsui,House,CA,07,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+G000559,John Garamendi,House,CA,08,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+H001090,Josh Harder,House,CA,09,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+D000623,Mark DeSaulnier,House,CA,10,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+P000197,"Pelosi, Nancy",House,CA,11,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+,Scott Wiener,House,CA,11,Democratic,not_in_119th,not_in_119th,,,,,Y
+S001231,Lateefah Simon,House,CA,12,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+G000605,Adam Gray,House,CA,13,Democratic,no_record,no_record,,,,,Y
+W000832,Aisha Wahab,House,CA,14,Democratic,no_record,no_record,,,,,Y
+M001225,Kevin Mullin,House,CA,15,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+L000607,Sam Liccardo,House,CA,16,Democratic,cosponsor,no_record,hjres54-119,natural_persons_only,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54,,Y
+K000389,Ro Khanna,House,CA,17,Democratic,cosponsor,cosponsor,hjres54-119;hjres191-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/191;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+L000397,Zoe Lofgren,House,CA,18,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,natural_persons_only;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+P000613,Jimmy Panetta,House,CA,19,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+F000480,Vince Fong,House,CA,20,Republican,no_record,no_record,,,,,Y
+C001059,Jim Costa,House,CA,21,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Randy Villegas,House,CA,22,Democratic,not_in_119th,not_in_119th,,,,,Y
+V000129,"Valadao, David G.",House,CA,22,Republican,no_record,no_record,,,,,N
+O000019,Jay Obernolte,House,CA,23,Republican,no_record,no_record,,,,,Y
+C001112,Salud Carbajal,House,CA,24,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+R000599,Raul Ruiz,House,CA,25,Democratic,no_record,no_record,,,,,Y
+B001285,"Brownley, Julia",House,CA,26,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+,Jacqui Irwin,House,CA,26,Democratic,not_in_119th,not_in_119th,,,,,Y
+W000830,George T. Whitesides,House,CA,27,Democratic,cosponsor,no_record,hjres121-119;hjres122-119,election_spending;election_spending,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122,,Y
+C001080,Judy Chu,House,CA,28,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+R000620,Luz Rivas,House,CA,29,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+F000483,Laura Friedman,House,CA,30,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+C001123,Gil Cisneros,House,CA,31,Democratic,no_record,no_record,,,,,Y
+S000344,Brad Sherman,House,CA,32,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+A000371,Pete Aguilar,House,CA,33,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Angela Gonzales-Torres,House,CA,34,Democratic,not_in_119th,not_in_119th,,,,,Y
+G000585,"Gomez, Jimmy",House,CA,34,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+T000474,Norma Torres,House,CA,35,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+L000582,Ted Lieu,House,CA,36,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+K000400,Sydney Kamlager-Dove,House,CA,37,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Hilda Solis,House,CA,38,Democratic,not_in_119th,not_in_119th,,,,,Y
+T000472,Mark Takano,House,CA,39,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,natural_persons_only;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+C000059,Ken Calvert,House,CA,40,Republican,no_record,no_record,,,,,Y
+K000397,"Kim, Young",House,CA,40,Republican,no_record,no_record,,,,,N
+S001156,Linda Sánchez,House,CA,41,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+G000598,Robert Garcia,House,CA,42,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+W000187,Maxine Waters,House,CA,43,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+B001300,Nanette Barragán,House,CA,44,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,natural_persons_only;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+T000491,Derek Tran,House,CA,45,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+C001110,Lou Correa,House,CA,46,Democratic,no_record,no_record,,,,,Y
+M001241,Dave Min,House,CA,47,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+I000056,"Issa, Darrell",House,CA,48,Republican,no_record,no_record,,,,,N
+,Marni von Wilpert,House,CA,48,Democratic,not_in_119th,not_in_119th,,,,,Y
+L000593,Mike Levin,House,CA,49,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+P000608,Scott Peters,House,CA,50,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,natural_persons_only;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+J000305,Sara Jacobs,House,CA,51,Democratic,cosponsor,no_record,hjres121-119,election_spending,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121,,Y
+V000130,Juan Vargas,House,CA,52,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+D000197,"DeGette, Diana",House,CO,01,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+,Melat Kiros,House,CO,01,Democratic,not_in_119th,not_in_119th,,,,,Y
+N000191,Joe Neguse,House,CO,02,Democratic,sponsor,cosponsor,hjres122-119;hjres54-119;hr7802-119,election_spending;natural_persons_only;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+H001100,Jeff Hurd,House,CO,03,Republican,no_record,no_record,,,,,Y
+B000825,"Boebert, Lauren",House,CO,04,Republican,no_record,no_record,,,,,N
+,Eileen Laubacher,House,CO,04,Democratic,not_in_119th,not_in_119th,,,,,Y
+C001137,"Crank, Jeff",House,CO,05,Republican,no_record,no_record,,,,,N
+,Jessica Killin,House,CO,05,Democratic,not_in_119th,not_in_119th,,,,,Y
+C001121,Jason Crow,House,CO,06,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+P000620,Brittany Pettersen,House,CO,07,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+E000300,"Evans, Gabe",House,CO,08,Republican,no_record,no_record,,,,,N
+,Manny Rutinel,House,CO,08,Democratic,not_in_119th,not_in_119th,,,,,Y
+L000557,"Larson, John B.",House,CT,01,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+,Luke Bronin,House,CT,01,Democratic,not_in_119th,not_in_119th,,,,,Y
+C001069,Joe Courtney,House,CT,02,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+D000216,Rosa DeLauro,House,CT,03,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+H001047,Jim Himes,House,CT,04,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+H001081,Jahana Hayes,House,CT,05,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+N000147,"Norton, Eleanor Holmes",House,DC,00,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+M001238,Sarah McBride,House,DE,00,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+P000622,Jimmy Patronis,House,FL,01,Republican,no_record,no_record,,,,,Y
+,Austin Rogers,House,FL,02,Republican,not_in_119th,not_in_119th,,,,,Y
+D000628,"Dunn, Neal P.",House,FL,02,Republican,no_record,no_record,,,,,N
+C001039,Kat Cammack,House,FL,03,Republican,no_record,no_record,,,,,Y
+B001314,Aaron Bean,House,FL,04,Republican,no_record,no_record,,,,,Y
+R000609,John Rutherford,House,FL,05,Republican,no_record,no_record,,,,,Y
+F000484,Randy Fine,House,FL,06,Republican,no_record,no_record,,,,,Y
+M001216,"Mills, Cory",House,FL,07,Republican,no_record,no_record,,,,,N
+,Ryan Elijah,House,FL,07,Republican,not_in_119th,not_in_119th,,,,,Y
+H001099,Mike Haridopolos,House,FL,08,Republican,no_record,no_record,,,,,Y
+S001200,Darren Soto,House,FL,09,Democratic,no_record,no_record,,,,,Y
+F000476,Maxwell Frost,House,FL,10,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Joe Strada,House,FL,11,Republican,not_in_119th,not_in_119th,,,,,Y
+W000806,"Webster, Daniel",House,FL,11,Republican,no_record,no_record,,,,,N
+B001257,Gus Bilirakis,House,FL,12,Republican,no_record,no_record,,,,,Y
+L000596,Anna Paulina Luna,House,FL,13,Republican,no_record,no_record,,,,,Y
+C001066,Kathy Castor,House,FL,14,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+L000597,Laurel Lee,House,FL,15,Republican,no_record,no_record,,,,,Y
+B001260,"Buchanan, Vern",House,FL,16,Republican,no_record,no_record,,,,,N
+,Sydney Gruters,House,FL,16,Republican,not_in_119th,not_in_119th,,,,,Y
+S001214,Greg Steube,House,FL,17,Republican,no_record,no_record,,,,,Y
+F000472,Scott Franklin,House,FL,18,Republican,no_record,no_record,,,,,Y
+D000032,"Donalds, Byron",House,FL,19,Republican,no_record,no_record,,,,,N
+,Jim Schwartzel,House,FL,19,Republican,not_in_119th,not_in_119th,,,,,Y
+W000797,Debbie Wasserman Schultz,House,FL,20,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+M001199,Brian Mast,House,FL,21,Republican,no_record,no_record,,,,,Y
+,Pia Dandiya,House,FL,22,Democratic,not_in_119th,not_in_119th,,,,,Y
+F000462,Lois Frankel,House,FL,23,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Oliver Gilbert,House,FL,24,Democratic,not_in_119th,not_in_119th,,,,,Y
+W000808,"Wilson, Frederica S.",House,FL,24,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+M001217,Jared Moskowitz,House,FL,25,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+D000600,Mario Díaz-Balart,House,FL,26,Republican,no_record,no_record,,,,,Y
+S000168,María Elvira Salazar,House,FL,27,Republican,no_record,no_record,,,,,Y
+G000593,Carlos A. Gimenez,House,FL,28,Republican,no_record,no_record,,,,,Y
+C001103,"Carter, Earl L. ""Buddy""",House,GA,01,Republican,no_record,no_record,,,,,N
+,Jim Kingston,House,GA,01,Republican,not_in_119th,not_in_119th,,,,,Y
+B000490,Sanford Bishop,House,GA,02,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+J000311,Brian Jack,House,GA,03,Republican,no_record,no_record,,,,,Y
+J000288,Hank Johnson,House,GA,04,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+W000788,Nikema Williams,House,GA,05,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+M001208,Lucy McBath,House,GA,06,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+M001218,Rich McCormick,House,GA,07,Republican,no_record,no_record,,,,,Y
+S001189,Austin Scott,House,GA,08,Republican,no_record,no_record,,,,,Y
+C001116,Andrew Clyde,House,GA,09,Republican,no_record,no_record,,,,,Y
+C001129,"Collins, Mike",House,GA,10,Republican,no_record,no_record,,,,,N
+,Houston Gaines,House,GA,10,Republican,not_in_119th,not_in_119th,,,,,Y
+,John Cowan,House,GA,11,Republican,not_in_119th,not_in_119th,,,,,Y
+L000583,"Loudermilk, Barry",House,GA,11,Republican,no_record,no_record,,,,,N
+A000372,Rick Allen,House,GA,12,Republican,no_record,no_record,,,,,Y
+B001328,"Blair, Everton",House,GA,13,Democratic,no_record,no_record,,,,,N
+,Jasmine Clark,House,GA,13,Democratic,not_in_119th,not_in_119th,,,,,Y
+F000485,Clay Fuller,House,GA,14,Republican,no_record,no_record,,,,,Y
+M001219,"Moylan, James C.",House,GU,00,Republican,no_record,no_record,,,,,N
+C001055,Ed Case,House,HI,01,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+T000487,Jill Tokuda,House,HI,02,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,natural_persons_only;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Christina Bohannan,House,IA,01,Democratic,not_in_119th,not_in_119th,,,,,Y
+M001215,"Miller-Meeks, Mariannette",House,IA,01,Republican,no_record,no_record,,,,,N
+H001091,"Hinson, Ashley",House,IA,02,Republican,no_record,no_record,,,,,N
+,Lindsay James,House,IA,02,Democratic,not_in_119th,not_in_119th,,,,,Y
+N000193,"Nunn, Zachary",House,IA,03,Republican,no_record,no_record,,,,,N
+,Sarah Trone Garriott,House,IA,03,Democratic,not_in_119th,not_in_119th,,,,,Y
+,Chris McGowan,House,IA,04,Republican,not_in_119th,not_in_119th,,,,,Y
+F000446,"Feenstra, Randy",House,IA,04,Republican,no_record,no_record,,,,,N
+F000469,Russ Fulcher,House,ID,01,Republican,no_record,no_record,,,,,Y
+S001148,Mike Simpson,House,ID,02,Republican,no_record,no_record,,,,,Y
+J000309,Jonathan Jackson,House,IL,01,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+K000385,"Kelly, Robin L.",House,IL,02,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+R000617,Delia Ramirez,House,IL,03,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+G000586,Patty García,House,IL,04,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+Q000023,Mike Quigley,House,IL,05,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+C001117,Sean Casten,House,IL,06,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+D000096,"Davis, Danny K.",House,IL,07,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+,La Shawn Ford,House,IL,07,Democratic,not_in_119th,not_in_119th,,,,,Y
+K000391,"Krishnamoorthi, Raja",House,IL,08,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+,Melissa Bean,House,IL,08,Democratic,not_in_119th,not_in_119th,,,,,Y
+,Daniel Biss,House,IL,09,Democratic,not_in_119th,not_in_119th,,,,,Y
+S001145,"Schakowsky, Janice D.",House,IL,09,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+S001190,Brad Schneider,House,IL,10,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+F000454,Bill Foster,House,IL,11,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+B001295,Mike Bost,House,IL,12,Republican,no_record,no_record,,,,,Y
+B001315,Nikki Budzinski,House,IL,13,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+U000040,Lauren Underwood,House,IL,14,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+M001211,Mary Miller,House,IL,15,Republican,no_record,no_record,,,,,Y
+L000585,Darin LaHood,House,IL,16,Republican,no_record,no_record,,,,,Y
+S001225,Eric Sorensen,House,IL,17,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+M001214,Frank J. Mrvan,House,IN,01,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+Y000067,Rudy Yakym,House,IN,02,Republican,no_record,no_record,,,,,Y
+S001188,Marlin Stutzman,House,IN,03,Republican,no_record,no_record,,,,,Y
+B001307,Jim Baird,House,IN,04,Republican,no_record,no_record,,,,,Y
+,J. D. Ford,House,IN,05,Democratic,not_in_119th,not_in_119th,,,,,Y
+S000929,"Spartz, Victoria",House,IN,05,Republican,no_record,no_record,,,,,N
+S001229,Jefferson Shreve,House,IN,06,Republican,no_record,no_record,,,,,Y
+C001072,André Carson,House,IN,07,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+M001233,Mark Messmer,House,IN,08,Republican,no_record,no_record,,,,,Y
+H001093,Erin Houchin,House,IN,09,Republican,no_record,no_record,,,,,Y
+M000871,Tracey Mann,House,KS,01,Republican,no_record,no_record,,,,,Y
+S001228,Derek Schmidt,House,KS,02,Republican,no_record,no_record,,,,,Y
+D000629,Sharice Davids,House,KS,03,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+E000298,Ron Estes,House,KS,04,Republican,no_record,no_record,,,,,Y
+C001108,James Comer,House,KY,01,Republican,no_record,no_record,,,,,Y
+G000558,Brett Guthrie,House,KY,02,Republican,no_record,no_record,,,,,Y
+M001220,Morgan McGarvey,House,KY,03,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Ed Gallrein,House,KY,04,Republican,not_in_119th,not_in_119th,,,,,Y
+M001184,"Massie, Thomas",House,KY,04,Republican,no_record,no_record,,,,,N
+R000395,Hal Rogers,House,KY,05,Republican,no_record,no_record,,,,,Y
+,Zach Dembo,House,KY,06,Democratic,not_in_119th,not_in_119th,,,,,Y
+S001176,Steve Scalise,House,LA,01,Republican,no_record,no_record,,,,,Y
+C001125,Troy Carter,House,LA,02,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+H001077,Clay Higgins,House,LA,03,Republican,no_record,no_record,,,,,Y
+J000299,Mike Johnson,House,LA,04,Republican,no_record,no_record,,,,,Y
+,,House,LA,05,,undecided,undecided,,,,,Y
+,,House,LA,06,,undecided,undecided,,,,,Y
+F000110,"Fields, Cleo",House,LA,06,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+N000015,Richard Neal,House,MA,01,Democratic,cosponsor,no_record,hjres54-119,natural_persons_only,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54,,Y
+M000312,Jim McGovern,House,MA,02,Democratic,sponsor,cosponsor,hjres119-119;hjres121-119;hjres122-119;hr7802-119,election_spending;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/119;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+T000482,Lori Trahan,House,MA,03,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+A000148,Jake Auchincloss,House,MA,04,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+C001101,Katherine Clark,House,MA,05,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Dan Koh,House,MA,06,Democratic,not_in_119th,not_in_119th,,,,,Y
+M001196,"Moulton, Seth",House,MA,06,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+P000617,Ayanna Pressley,House,MA,07,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+L000562,Stephen Lynch,House,MA,08,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+K000375,Bill Keating,House,MA,09,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+H001052,Andy Harris,House,MD,01,Republican,no_record,no_record,,,,,Y
+O000176,Johnny Olszewski,House,MD,02,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+E000301,Sarah Elfreth,House,MD,03,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+I000058,Glenn Ivey,House,MD,04,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Adrian Boafo,House,MD,05,Democratic,not_in_119th,not_in_119th,,,,,Y
+H000874,"Hoyer, Steny H.",House,MD,05,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+M001232,April McClain Delaney,House,MD,06,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+M000687,Kweisi Mfume,House,MD,07,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+R000606,Jamie Raskin,House,MD,08,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+P000597,Chellie Pingree,House,ME,01,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+G000592,"Golden, Jared F.",House,ME,02,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+,Paul LePage,House,ME,02,Republican,not_in_119th,not_in_119th,,,,,Y
+B001301,Jack Bergman,House,MI,01,Republican,no_record,no_record,,,,,Y
+M001194,John Moolenaar,House,MI,02,Republican,no_record,no_record,,,,,Y
+S001221,Hillary Scholten,House,MI,03,Democratic,sponsor,cosponsor,hjres221-119;hjres121-119;hjres122-119;hr7802-119,election_spending;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/221;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+H001058,"Huizenga, Bill",House,MI,04,Republican,no_record,no_record,,,,,N
+,Sean McCann,House,MI,04,Democratic,not_in_119th,not_in_119th,,,,,Y
+W000798,Tim Walberg,House,MI,05,Republican,no_record,no_record,,,,,Y
+D000624,Debbie Dingell,House,MI,06,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+B001321,"Barrett, Tom",House,MI,07,Republican,sponsor,no_record,hjres191-119,election_spending,https://www.congress.gov/bill/119th-congress/house-joint-resolution/191,,N
+,William Lawrence,House,MI,07,Democratic,not_in_119th,not_in_119th,,,,,Y
+M001237,Kristen McDonald Rivet,House,MI,08,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+M001136,Lisa McClain,House,MI,09,Republican,no_record,no_record,,,,,Y
+,Christina Hines,House,MI,10,Democratic,not_in_119th,not_in_119th,,,,,Y
+J000307,"James, John",House,MI,10,Republican,no_record,no_record,,,,,N
+,Jeremy Moss,House,MI,11,Democratic,not_in_119th,not_in_119th,,,,,Y
+S001215,"Stevens, Haley M.",House,MI,11,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+T000481,Rashida Tlaib,House,MI,12,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Donavan McKinney,House,MI,13,Democratic,not_in_119th,not_in_119th,,,,,Y
+T000488,"Thanedar, Shri",House,MI,13,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+,,House,MN,01,,undecided,undecided,,,,,Y
+F000475,"Finstad, Brad",House,MN,01,Republican,no_record,no_record,,,,,N
+C001119,"Craig, Angie",House,MN,02,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+,Matt Little,House,MN,02,Democratic,not_in_119th,not_in_119th,,,,,Y
+M001234,Kelly Morrison,House,MN,03,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+M001143,Betty McCollum,House,MN,04,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+O000173,Ilhan Omar,House,MN,05,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+E000294,Tom Emmer,House,MN,06,Republican,no_record,no_record,,,,,Y
+F000470,Michelle Fischbach,House,MN,07,Republican,no_record,no_record,,,,,Y
+S001212,Pete Stauber,House,MN,08,Republican,no_record,no_record,,,,,Y
+B001324,Wesley Bell,House,MO,01,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,natural_persons_only;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Fred Wellman,House,MO,02,Democratic,not_in_119th,not_in_119th,,,,,Y
+W000812,"Wagner, Ann",House,MO,02,Republican,no_record,no_record,,,,,N
+O000177,Bob Onder,House,MO,03,Republican,no_record,no_record,,,,,Y
+A000379,Mark Alford,House,MO,04,Republican,no_record,no_record,,,,,Y
+C001061,Emanuel Cleaver,House,MO,05,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Chris Stigall,House,MO,06,Republican,not_in_119th,not_in_119th,,,,,Y
+G000546,"Graves, Sam",House,MO,06,Republican,no_record,no_record,,,,,N
+B001316,Eric Burlison,House,MO,07,Republican,no_record,no_record,,,,,Y
+S001195,Jason Smith,House,MO,08,Republican,no_record,no_record,,,,,Y
+K000404,"King-Hinds, Kimberlyn",House,MP,00,Republican,no_record,no_record,,,,,N
+K000388,Trent Kelly,House,MS,01,Republican,no_record,no_record,,,,,Y
+T000193,Bennie Thompson,House,MS,02,Democratic,no_record,no_record,,,,,Y
+G000591,Michael Guest,House,MS,03,Republican,no_record,no_record,,,,,Y
+E000235,Mike Ezell,House,MS,04,Republican,no_record,no_record,,,,,Y
+,Sam Forstag,House,MT,01,Democratic,not_in_119th,not_in_119th,,,,,Y
+Z000018,"Zinke, Ryan K.",House,MT,01,Republican,no_record,no_record,,,,,N
+D000634,Troy Downing,House,MT,02,Republican,no_record,no_record,,,,,Y
+D000230,Don Davis,House,NC,01,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+R000305,Deborah Ross,House,NC,02,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+M001210,"Murphy, Gregory F.",House,NC,03,Republican,no_record,no_record,,,,,N
+,Raymond Smith Jr.,House,NC,03,Democratic,not_in_119th,not_in_119th,,,,,Y
+F000477,Valerie Foushee,House,NC,04,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Chuck Hubbard,House,NC,05,Democratic,not_in_119th,not_in_119th,,,,,Y
+F000450,"Foxx, Virginia",House,NC,05,Republican,no_record,no_record,,,,,N
+,Cyril Jefferson,House,NC,06,Democratic,not_in_119th,not_in_119th,,,,,Y
+M001240,"McDowell, Addison P.",House,NC,06,Republican,no_record,no_record,,,,,N
+R000603,David Rouzer,House,NC,07,Republican,no_record,no_record,,,,,Y
+H001102,Mark Harris,House,NC,08,Republican,no_record,no_record,,,,,Y
+H001067,"Hudson, Richard",House,NC,09,Republican,no_record,no_record,,,,,N
+,Richard Ojeda,House,NC,09,Democratic,not_in_119th,not_in_119th,,,,,Y
+H001101,Pat Harrigan,House,NC,10,Republican,no_record,no_record,,,,,Y
+E000246,"Edwards, Chuck",House,NC,11,Republican,no_record,no_record,,,,,N
+,Jamie Ager,House,NC,11,Democratic,not_in_119th,not_in_119th,,,,,Y
+A000370,Alma Adams,House,NC,12,Democratic,cosponsor,no_record,hjres54-119,natural_persons_only,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54,,Y
+K000405,"Knott, Brad",House,NC,13,Republican,no_record,no_record,,,,,N
+,Paul Barringer,House,NC,13,Democratic,not_in_119th,not_in_119th,,,,,Y
+,LaKesha Womack,House,NC,14,Democratic,not_in_119th,not_in_119th,,,,,Y
+M001236,"Moore, Tim",House,NC,14,Republican,no_record,no_record,,,,,N
+F000482,Julie Fedorchak,House,ND,00,Republican,no_record,no_record,,,,,Y
+F000474,Mike Flood,House,NE,01,Republican,no_record,no_record,,,,,Y
+B001298,"Bacon, Don",House,NE,02,Republican,no_record,no_record,,,,,N
+,Denise Powell,House,NE,02,Democratic,not_in_119th,not_in_119th,,,,,Y
+S001172,Adrian Smith,House,NE,03,Republican,no_record,no_record,,,,,Y
+,Stefany Shaheen,House,NH,01,Democratic,not_in_119th,not_in_119th,,,,,Y
+G000604,Maggie Goodlander,House,NH,02,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+N000188,Donald Norcross,House,NJ,01,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+V000133,"Van Drew, Jefferson",House,NJ,02,Republican,no_record,no_record,,,,,N
+,Zack Mullock,House,NJ,02,Democratic,not_in_119th,not_in_119th,,,,,Y
+C001136,Herb Conaway,House,NJ,03,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+S000522,Chris Smith,House,NJ,04,Republican,no_record,no_record,,,,,Y
+G000583,Josh Gottheimer,House,NJ,05,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+P000034,Frank Pallone,House,NJ,06,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+K000398,"Kean, Thomas H.",House,NJ,07,Republican,no_record,no_record,,,,,N
+,Rebecca Bennett,House,NJ,07,Democratic,not_in_119th,not_in_119th,,,,,Y
+M001226,Rob Menendez,House,NJ,08,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+P000621,Nellie Pou,House,NJ,09,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+M001229,LaMonica McIver,House,NJ,10,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+M001246,Analilia Mejia,House,NJ,11,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Adam Hamawy,House,NJ,12,Democratic,not_in_119th,not_in_119th,,,,,Y
+W000822,"Watson Coleman, Bonnie",House,NJ,12,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+S001218,Melanie Stansbury,House,NM,01,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+V000136,Gabe Vasquez,House,NM,02,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+L000273,Teresa Leger Fernández,House,NM,03,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+T000468,Dina Titus,House,NV,01,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+A000369,"Amodei, Mark E.",House,NV,02,Republican,no_record,no_record,,,,,N
+,Teresa Benitez-Thompson,House,NV,02,Democratic,not_in_119th,not_in_119th,,,,,Y
+L000590,Susie Lee,House,NV,03,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+H001066,Steven Horsford,House,NV,04,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+L000598,Nick LaLota,House,NY,01,Republican,no_record,no_record,,,,,Y
+G000597,Andrew Garbarino,House,NY,02,Republican,no_record,no_record,,,,,Y
+S001201,Tom Suozzi,House,NY,03,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+G000602,Laura Gillen,House,NY,04,Democratic,no_record,no_record,,,,,Y
+M001137,Gregory Meeks,House,NY,05,Democratic,no_record,no_record,,,,,Y
+M001188,Grace Meng,House,NY,06,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Claire Valdez,House,NY,07,Democratic,not_in_119th,not_in_119th,,,,,Y
+V000081,"Velázquez, Nydia M.",House,NY,07,Democratic,cosponsor,no_record,hjres54-119,natural_persons_only,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54,,N
+J000294,Hakeem Jeffries,House,NY,08,Democratic,no_record,no_record,,,,,Y
+C001067,Yvette Clarke,House,NY,09,Democratic,cosponsor,no_record,hjres54-119,natural_persons_only,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54,,Y
+,Brad Lander,House,NY,10,Democratic,not_in_119th,not_in_119th,,,,,Y
+G000599,"Goldman, Daniel S.",House,NY,10,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+M000317,Nicole Malliotakis,House,NY,11,Republican,no_record,no_record,,,,,Y
+,Micah Lasher,House,NY,12,Democratic,not_in_119th,not_in_119th,,,,,Y
+N000002,"Nadler, Jerrold",House,NY,12,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+,Darializa Avila Chevalier,House,NY,13,Democratic,not_in_119th,not_in_119th,,,,,Y
+E000297,"Espaillat, Adriano",House,NY,13,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,natural_persons_only;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+O000172,Alexandria Ocasio-Cortez,House,NY,14,Democratic,cosponsor,no_record,hjres54-119;hjres122-119,natural_persons_only;election_spending,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122,,Y
+T000486,Ritchie Torres,House,NY,15,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+L000606,George Latimer,House,NY,16,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Cait Conley,House,NY,17,Democratic,not_in_119th,not_in_119th,,,,,Y
+L000599,"Lawler, Michael",House,NY,17,Republican,no_record,no_record,,,,,N
+R000579,Pat Ryan,House,NY,18,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+R000622,Josh Riley,House,NY,19,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+T000469,Paul Tonko,House,NY,20,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Anthony Constantino,House,NY,21,Republican,not_in_119th,not_in_119th,,,,,Y
+S001196,"Stefanik, Elise M.",House,NY,21,Republican,no_record,no_record,,,,,N
+M001231,John Mannion,House,NY,22,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+L000600,Nick Langworthy,House,NY,23,Republican,no_record,no_record,,,,,Y
+T000478,Claudia Tenney,House,NY,24,Republican,no_record,no_record,,,,,Y
+M001206,Joseph Morelle,House,NY,25,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+K000402,Tim Kennedy,House,NY,26,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+L000601,Greg Landsman,House,OH,01,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+T000490,David Taylor,House,OH,02,Republican,no_record,no_record,,,,,Y
+B001281,Joyce Beatty,House,OH,03,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+J000289,Jim Jordan,House,OH,04,Republican,no_record,no_record,,,,,Y
+L000566,Bob Latta,House,OH,05,Republican,no_record,no_record,,,,,Y
+R000619,Michael Rulli,House,OH,06,Republican,no_record,no_record,,,,,Y
+,Brian Poindexter,House,OH,07,Democratic,not_in_119th,not_in_119th,,,,,Y
+M001222,"Miller, Max L.",House,OH,07,Republican,no_record,no_record,,,,,N
+D000626,Warren Davidson,House,OH,08,Republican,no_record,no_record,,,,,Y
+K000009,Marcy Kaptur,House,OH,09,Democratic,cosponsor,no_record,hjres54-119;hjres121-119,natural_persons_only;election_spending,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121,,Y
+,Kristina Knickerbocker,House,OH,10,Democratic,not_in_119th,not_in_119th,,,,,Y
+T000463,"Turner, Michael R.",House,OH,10,Republican,no_record,no_record,,,,,N
+B001313,Shontel Brown,House,OH,11,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+B001306,Troy Balderson,House,OH,12,Republican,no_record,no_record,,,,,Y
+S001223,Emilia Sykes,House,OH,13,Democratic,cosponsor,no_record,hjres54-119;hjres121-119,natural_persons_only;election_spending,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121,,Y
+J000295,David Joyce,House,OH,14,Republican,no_record,no_record,,,,,Y
+C001126,"Carey, Mike",House,OH,15,Republican,no_record,no_record,,,,,N
+,Don Leonard,House,OH,15,Democratic,not_in_119th,not_in_119th,,,,,Y
+,Mark Tedford,House,OK,01,Republican,not_in_119th,not_in_119th,,,,,Y
+B001317,Josh Brecheen,House,OK,02,Republican,no_record,no_record,,,,,Y
+L000491,Frank Lucas,House,OK,03,Republican,no_record,no_record,,,,,Y
+C001053,Tom Cole,House,OK,04,Republican,no_record,no_record,,,,,Y
+B000740,Stephanie Bice,House,OK,05,Republican,no_record,no_record,,,,,Y
+B001278,Suzanne Bonamici,House,OR,01,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+B000668,Cliff Bentz,House,OR,02,Republican,no_record,no_record,,,,,Y
+D000635,Maxine Dexter,House,OR,03,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,natural_persons_only;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+H001094,Val Hoyle,House,OR,04,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+B001326,Janelle Bynum,House,OR,05,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+S001226,Andrea Salinas,House,OR,06,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Bob Harvie,House,PA,01,Democratic,not_in_119th,not_in_119th,,,,,Y
+F000466,"Fitzpatrick, Brian K.",House,PA,01,Republican,no_record,no_record,,,,,N
+B001296,Brendan Boyle,House,PA,02,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Chris Rabb,House,PA,03,Democratic,not_in_119th,not_in_119th,,,,,Y
+E000296,"Evans, Dwight",House,PA,03,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+D000631,Madeleine Dean,House,PA,04,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+S001205,Mary Gay Scanlon,House,PA,05,Democratic,sponsor,cosponsor,hjres121-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+H001085,Chrissy Houlahan,House,PA,06,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Bob Brooks,House,PA,07,Democratic,not_in_119th,not_in_119th,,,,,Y
+M001230,"Mackenzie, Ryan",House,PA,07,Republican,no_record,no_record,,,,,N
+B001327,"Bresnahan, Robert P.",House,PA,08,Republican,no_record,no_record,,,,,N
+,Paige Cognetti,House,PA,08,Democratic,not_in_119th,not_in_119th,,,,,Y
+M001204,Dan Meuser,House,PA,09,Republican,no_record,no_record,,,,,Y
+,Janelle Stelson,House,PA,10,Democratic,not_in_119th,not_in_119th,,,,,Y
+P000605,"Perry, Scott",House,PA,10,Republican,no_record,no_record,,,,,N
+S001199,Lloyd Smucker,House,PA,11,Republican,no_record,no_record,,,,,Y
+L000602,Summer Lee,House,PA,12,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+J000302,John Joyce,House,PA,13,Republican,no_record,no_record,,,,,Y
+R000610,Guy Reschenthaler,House,PA,14,Republican,no_record,no_record,,,,,Y
+T000467,Glenn Thompson,House,PA,15,Republican,no_record,no_record,,,,,Y
+K000376,Mike Kelly,House,PA,16,Republican,no_record,no_record,,,,,Y
+D000530,Chris Deluzio,House,PA,17,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+H001103,"Hernández, Pablo Jose",House,PR,00,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+A000380,Gabe Amo,House,RI,01,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+M001223,Seth Magaziner,House,RI,02,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+M000194,"Mace, Nancy",House,SC,01,Republican,no_record,no_record,,,,,N
+,Nancy Lacore,House,SC,01,Democratic,not_in_119th,not_in_119th,,,,,Y
+W000795,Joe Wilson,House,SC,02,Republican,no_record,no_record,,,,,Y
+B001325,Sheri Biggs,House,SC,03,Republican,no_record,no_record,,,,,Y
+T000480,William Timmons,House,SC,04,Republican,no_record,no_record,,,,,Y
+N000190,"Norman, Ralph",House,SC,05,Republican,no_record,no_record,,,,,N
+,Wes Climer,House,SC,05,Republican,not_in_119th,not_in_119th,,,,,Y
+C000537,Jim Clyburn,House,SC,06,Democratic,no_record,no_record,,,,,Y
+F000478,Russell Fry,House,SC,07,Republican,no_record,no_record,,,,,Y
+J000301,"Johnson, Dusty",House,SD,00,Republican,no_record,no_record,,,,,N
+,Marty Jackley,House,SD,00,Republican,not_in_119th,not_in_119th,,,,,Y
+H001086,Diana Harshbarger,House,TN,01,Republican,no_record,no_record,,,,,Y
+B001309,Tim Burchett,House,TN,02,Republican,no_record,no_record,,,,,Y
+F000459,Chuck Fleischmann,House,TN,03,Republican,no_record,no_record,,,,,Y
+D000616,"DesJarlais, Scott",House,TN,04,Republican,no_record,no_record,,,,,N
+,Victoria Broderick,House,TN,04,Democratic,not_in_119th,not_in_119th,,,,,Y
+,Charlie Hatcher,House,TN,05,Republican,not_in_119th,not_in_119th,,,,,Y
+O000175,"Ogles, Andrew",House,TN,05,Republican,no_record,no_record,,,,,N
+,Johnny Garrett,House,TN,06,Republican,not_in_119th,not_in_119th,,,,,Y
+R000612,"Rose, John W.",House,TN,06,Republican,no_record,no_record,,,,,N
+V000139,Matt Van Epps,House,TN,07,Republican,no_record,no_record,,,,,Y
+K000392,David Kustoff,House,TN,08,Republican,no_record,no_record,,,,,Y
+,Brent Taylor,House,TN,09,Republican,not_in_119th,not_in_119th,,,,,Y
+C001068,"Cohen, Steve",House,TN,09,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+M001224,Nathaniel Moran,House,TX,01,Republican,no_record,no_record,,,,,Y
+C001120,"Crenshaw, Dan",House,TX,02,Republican,no_record,no_record,,,,,N
+,Steve Toth,House,TX,02,Republican,not_in_119th,not_in_119th,,,,,Y
+S001224,Keith Self,House,TX,03,Republican,no_record,no_record,,,,,Y
+F000246,Pat Fallon,House,TX,04,Republican,no_record,no_record,,,,,Y
+G000589,Lance Gooden,House,TX,05,Republican,no_record,no_record,,,,,Y
+E000071,Jake Ellzey,House,TX,06,Republican,no_record,no_record,,,,,Y
+F000468,Lizzie Fletcher,House,TX,07,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Jessica Steinmann,House,TX,08,Republican,not_in_119th,not_in_119th,,,,,Y
+L000603,"Luttrell, Morgan",House,TX,08,Republican,no_record,no_record,,,,,N
+G000553,"Green, Al",House,TX,09,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,natural_persons_only;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+,Leticia Gutierrez,House,TX,09,Democratic,not_in_119th,not_in_119th,,,,,Y
+,Chris Gober,House,TX,10,Republican,not_in_119th,not_in_119th,,,,,Y
+M001157,"McCaul, Michael T.",House,TX,10,Republican,no_record,no_record,,,,,N
+P000048,August Pfluger,House,TX,11,Republican,no_record,no_record,,,,,Y
+G000601,Craig Goldman,House,TX,12,Republican,no_record,no_record,,,,,Y
+J000304,Ronny Jackson,House,TX,13,Republican,no_record,no_record,,,,,Y
+W000814,Randy Weber,House,TX,14,Republican,no_record,no_record,,,,,Y
+,Bobby Pulido,House,TX,15,Democratic,not_in_119th,not_in_119th,,,,,Y
+D000594,"De La Cruz, Monica",House,TX,15,Republican,no_record,no_record,,,,,N
+E000299,Veronica Escobar,House,TX,16,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+S000250,Pete Sessions,House,TX,17,Republican,no_record,no_record,,,,,Y
+M001245,Christian Menefee,House,TX,18,Democratic,no_record,no_record,,,,,Y
+A000375,"Arrington, Jodey C.",House,TX,19,Republican,no_record,no_record,,,,,N
+,Tom Sell,House,TX,19,Republican,not_in_119th,not_in_119th,,,,,Y
+C001091,Joaquin Castro,House,TX,20,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,natural_persons_only;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Mark Teixeira,House,TX,21,Republican,not_in_119th,not_in_119th,,,,,Y
+R000614,"Roy, Chip",House,TX,21,Republican,no_record,no_record,,,,,N
+N000026,Trever Nehls,House,TX,22,Republican,no_record,no_record,,,,,Y
+,Katy Padilla Stout,House,TX,23,Democratic,not_in_119th,not_in_119th,,,,,Y
+V000134,Beth Van Duyne,House,TX,24,Republican,no_record,no_record,,,,,Y
+W000816,Roger Williams,House,TX,25,Republican,no_record,no_record,,,,,Y
+G000603,Brandon Gill,House,TX,26,Republican,no_record,no_record,,,,,Y
+C001115,Michael Cloud,House,TX,27,Republican,no_record,no_record,,,,,Y
+C001063,Henry Cuellar,House,TX,28,Democratic,no_record,no_record,,,,,Y
+C001130,"Crockett, Jasmine",House,TX,30,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+,Frederick Haynes III,House,TX,30,Democratic,not_in_119th,not_in_119th,,,,,Y
+C001051,John Carter,House,TX,31,Republican,no_record,no_record,,,,,Y
+,Jace Yarbrough,House,TX,32,Republican,not_in_119th,not_in_119th,,,,,Y
+J000310,"Johnson, Julie",House,TX,32,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+,Colin Allred,House,TX,33,Democratic,not_in_119th,not_in_119th,,,,,Y
+V000131,"Veasey, Marc A.",House,TX,33,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+G000581,Vicente Gonzalez,House,TX,34,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+G000587,Johnny Garcia,House,TX,35,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+B001291,Brian Babin,House,TX,36,Republican,no_record,no_record,,,,,Y
+D000399,"Doggett, Lloyd",House,TX,37,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,N
+C001131,Greg Casar,House,TX,37,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,natural_persons_only;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+H001095,"Hunt, Wesley",House,TX,38,Republican,no_record,no_record,,,,,N
+,Jon Bonck,House,TX,38,Republican,not_in_119th,not_in_119th,,,,,Y
+,Ben McAdams,House,UT,01,Democratic,not_in_119th,not_in_119th,,,,,Y
+M001213,Blake Moore,House,UT,02,Republican,no_record,no_record,,,,,Y
+M001228,Celeste Maloy,House,UT,03,Republican,no_record,no_record,,,,,Y
+K000403,Mike Kennedy,House,UT,04,Republican,no_record,no_record,,,,,Y
+O000086,"Owens, Burgess",House,UT,04,Republican,no_record,no_record,,,,,N
+,Shannon Taylor,House,VA,01,Democratic,not_in_119th,not_in_119th,,,,,Y
+W000804,"Wittman, Robert J.",House,VA,01,Republican,no_record,no_record,,,,,N
+,Elaine Luria,House,VA,02,Democratic,not_in_119th,not_in_119th,,,,,Y
+K000399,"Kiggans, Jennifer A.",House,VA,02,Republican,no_record,no_record,,,,,N
+S000185,Bobby Scott,House,VA,03,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+M001227,Jennifer McClellan,House,VA,04,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+M001239,John McGuire,House,VA,05,Republican,no_record,no_record,,,,,Y
+C001118,Ben Cline,House,VA,06,Republican,no_record,no_record,,,,,Y
+V000138,Eugene Vindman,House,VA,07,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+B001292,Don Beyer,House,VA,08,Democratic,cosponsor,cosponsor,hjres54-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+G000568,Morgan Griffith,House,VA,09,Republican,no_record,no_record,,,,,Y
+S001230,Suhas Subramanyam,House,VA,10,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+W000831,James Walkinshaw,House,VA,11,Democratic,no_record,cosponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+P000610,"Plaskett, Stacey E.",House,VI,00,Democratic,no_record,no_record,,,,,N
+B001318,Becca Balint,House,VT,00,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+D000617,Suzan DelBene,House,WA,01,Democratic,cosponsor,cosponsor,hjres54-119;hjres121-119;hjres122-119;hr7802-119,natural_persons_only;election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+L000560,Rick Larsen,House,WA,02,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+G000600,Marie Gluesenkamp Perez,House,WA,03,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Amanda McKinney,House,WA,04,Republican,not_in_119th,not_in_119th,,,,,Y
+N000189,"Newhouse, Dan",House,WA,04,Republican,no_record,no_record,,,,,N
+B001322,Michael Baumgartner,House,WA,05,Republican,no_record,no_record,,,,,Y
+R000621,Emily Randall,House,WA,06,Democratic,cosponsor,cosponsor,hjres122-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+J000298,Pramila Jayapal,House,WA,07,Democratic,sponsor,cosponsor,hjres54-119;hr7802-119,natural_persons_only;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+S001216,Kim Schrier,House,WA,08,Democratic,no_record,no_record,,,,,Y
+S000510,Adam Smith,House,WA,09,Democratic,cosponsor,cosponsor,hjres54-119;hr7802-119,natural_persons_only;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/54;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+S001159,Marilyn Strickland,House,WA,10,Democratic,cosponsor,cosponsor,hjres121-119;hjres122-119;hr7802-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-joint-resolution/122;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Mitchell Berman,House,WI,01,Democratic,not_in_119th,not_in_119th,,,,,Y
+S001213,"Steil, Bryan",House,WI,01,Republican,no_record,no_record,,,,,N
+P000607,Mark Pocan,House,WI,02,Democratic,cosponsor,cosponsor,hjres121-119;hr7802-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/house-joint-resolution/121;https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+,Rebecca Cooke,House,WI,03,Democratic,not_in_119th,not_in_119th,,,,,Y
+V000135,"Van Orden, Derrick",House,WI,03,Republican,no_record,no_record,,,,,N
+M001160,Gwen Moore,House,WI,04,Democratic,no_record,no_record,,,,,Y
+F000471,Scott Fitzgerald,House,WI,05,Republican,no_record,no_record,,,,,Y
+G000576,Glenn Grothman,House,WI,06,Republican,no_record,no_record,,,,,Y
+,Michael Alfonso,House,WI,07,Republican,not_in_119th,not_in_119th,,,,,Y
+T000165,"Tiffany, Thomas P.",House,WI,07,Republican,no_record,no_record,,,,,N
+W000829,Tony Wied,House,WI,08,Republican,no_record,no_record,,,,,Y
+M001205,Carol Miller,House,WV,01,Republican,no_record,no_record,,,,,Y
+M001235,Riley Moore,House,WV,02,Republican,no_record,no_record,,,,,Y
+,Chuck Gray,House,WY,00,Republican,not_in_119th,not_in_119th,,,,,Y
+M001153,Lisa Murkowski,Senate,AK,,Republican,no_record,no_record,,,,,Y
+,Mary Peltola,Senate,AK,,Democratic,not_in_119th,not_in_119th,,,,,Y
+S001198,"Sullivan, Dan",Senate,AK,,Republican,no_record,no_record,,,,,N
+M001212,Barry Moore,Senate,AL,,Republican,no_record,no_record,,,,,Y
+B001319,Katie Boyd Britt,Senate,AL,,Republican,no_record,no_record,,,,,Y
+T000278,"Tuberville, Tommy",Senate,AL,,Republican,no_record,no_record,,,,,N
+B001236,John Boozman,Senate,AR,,Republican,no_record,no_record,,,,,Y
+C001095,Tom Cotton,Senate,AR,,Republican,no_record,no_record,,,,,Y
+K000377,Mark Kelly,Senate,AZ,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+G000574,Ruben Gallego,Senate,AZ,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+S001150,Adam B. Schiff,Senate,CA,,Democratic,sponsor,cosponsor,sjres78-119;sjres43-119;s3991-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+P000145,Alex Padilla,Senate,CA,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+H000273,John Hickenlooper,Senate,CO,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+B001267,Michael F. Bennet,Senate,CO,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+M001169,Christopher Murphy,Senate,CT,,Democratic,no_record,cosponsor,s3991-119,disclose,https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+B001277,Richard Blumenthal,Senate,CT,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+C001088,Chris Coons,Senate,DE,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+B001303,Lisa Blunt Rochester,Senate,DE,,Democratic,no_record,cosponsor,s3991-119,disclose,https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+M001244,Ashley Moody,Senate,FL,,Republican,no_record,no_record,,,,,Y
+S001217,Rick Scott,Senate,FL,,Republican,no_record,no_record,,,,,Y
+O000174,Jon Ossoff,Senate,GA,,Democratic,no_record,cosponsor,s3991-119,disclose,https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+W000790,Raphael G. Warnock,Senate,GA,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+S001194,Brian Schatz,Senate,HI,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+H001042,Mazie K. Hirono,Senate,HI,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+G000386,Chuck Grassley,Senate,IA,,Republican,no_record,no_record,,,,,Y
+E000295,"Ernst, Joni",Senate,IA,,Republican,no_record,no_record,,,,,N
+,Josh Turek,Senate,IA,,Democratic,not_in_119th,not_in_119th,,,,,Y
+R000584,Jim Risch,Senate,ID,,Republican,no_record,no_record,,,,,Y
+C000880,Mike Crapo,Senate,ID,,Republican,no_record,no_record,,,,,Y
+D000563,"Durbin, Richard J.",Senate,IL,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,N
+,Juliana Stratton,Senate,IL,,Democratic,not_in_119th,not_in_119th,,,,,Y
+D000622,Tammy Duckworth,Senate,IL,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+B001299,Jim Banks,Senate,IN,,Republican,no_record,no_record,,,,,Y
+Y000064,Todd Young,Senate,IN,,Republican,no_record,no_record,,,,,Y
+,Adam Hamilton,Senate,KS,,Democratic,not_in_119th,not_in_119th,,,,,Y
+M000934,Jerry Moran,Senate,KS,,Republican,no_record,no_record,,,,,Y
+M001198,"Marshall, Roger",Senate,KS,,Republican,no_record,no_record,,,,,N
+B001282,Andy Barr,Senate,KY,,Republican,no_record,no_record,,,,,Y
+M000355,"McConnell, Mitch",Senate,KY,,Republican,no_record,no_record,,,,,N
+P000603,Rand Paul,Senate,KY,,Republican,no_record,no_record,,,,,Y
+C001075,"Cassidy, Bill",Senate,LA,,Republican,no_record,no_record,,,,,N
+K000393,John Kennedy,Senate,LA,,Republican,no_record,no_record,,,,,Y
+L000595,Julia Letlow,Senate,LA,,Republican,no_record,no_record,,,,,Y
+M000133,Ed Markey,Senate,MA,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+W000817,Elizabeth Warren,Senate,MA,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+A000382,Angela D. Alsobrooks,Senate,MD,,Democratic,no_record,cosponsor,s3991-119,disclose,https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+V000128,Chris Van Hollen,Senate,MD,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+K000383,"Angus S. King, Jr.",Senate,ME,,Independent,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+C001035,"Collins, Susan M.",Senate,ME,,Republican,no_record,no_record,,,,,N
+,Troy Jackson,Senate,ME,,Democratic,not_in_119th,not_in_119th,,,,,Y
+,Abdul El-Sayed,Senate,MI,,Democratic,not_in_119th,not_in_119th,,,,,Y
+S001208,Elissa Slotkin,Senate,MI,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+P000595,"Peters, Gary C.",Senate,MI,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,N
+K000367,Amy Klobuchar,Senate,MN,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+,Peggy Flanagan,Senate,MN,,Democratic,not_in_119th,not_in_119th,,,,,Y
+S001203,"Smith, Tina",Senate,MN,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,N
+S001227,Eric Schmitt,Senate,MO,,Republican,no_record,no_record,,,,,Y
+H001089,Josh Hawley,Senate,MO,,Republican,no_record,no_record,,,,,Y
+H001079,"Hyde-Smith, Cindy",Senate,MS,,Republican,no_record,no_record,,,,,N
+W000437,Roger F. Wicker,Senate,MS,,Republican,no_record,no_record,,,,,Y
+,Scott Colom,Senate,MS,,Democratic,not_in_119th,not_in_119th,,,,,Y
+D000618,"Daines, Steve",Senate,MT,,Republican,no_record,no_record,,,,,N
+,Kurt Alme,Senate,MT,,Republican,not_in_119th,not_in_119th,,,,,Y
+S001232,Tim Sheehy,Senate,MT,,Republican,no_record,no_record,,,,,Y
+,Roy Cooper,Senate,NC,,Democratic,not_in_119th,not_in_119th,,,,,Y
+B001305,Ted Budd,Senate,NC,,Republican,no_record,no_record,,,,,Y
+T000476,"Tillis, Thomas",Senate,NC,,Republican,no_record,no_record,,,,,N
+H001061,John Hoeven,Senate,ND,,Republican,no_record,no_record,,,,,Y
+C001096,Kevin Cramer,Senate,ND,,Republican,no_record,no_record,,,,,Y
+F000463,Deb Fischer,Senate,NE,,Republican,no_record,no_record,,,,,Y
+R000618,Pete Ricketts,Senate,NE,,Republican,no_record,no_record,,,,,Y
+P000614,Chris Pappas,Senate,NH,,Democratic,no_record,sponsor,hr7802-119,disclose,https://www.congress.gov/bill/119th-congress/house-bill/7802,,Y
+H001076,Margaret Wood Hassan,Senate,NH,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+S001181,"Shaheen, Jeanne",Senate,NH,,Democratic,sponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,N
+K000394,Andy Kim,Senate,NJ,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+B001288,Cory Booker,Senate,NJ,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+L000570,Ben Ray Luján,Senate,NM,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+H001046,Martin Heinrich,Senate,NM,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+C001113,Catherine Cortez Masto,Senate,NV,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+R000608,Jacky Rosen,Senate,NV,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+S000148,Charles E. Schumer,Senate,NY,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+G000555,Kirsten E. Gillibrand,Senate,NY,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+M001242,Bernie Moreno,Senate,OH,,Republican,no_record,no_record,,,,,Y
+H001104,"Husted, Jon",Senate,OH,,Republican,no_record,no_record,,,,,N
+,Sherrod Brown,Senate,OH,,Democratic,not_in_119th,not_in_119th,,,,,Y
+A000383,"Armstrong, Alan",Senate,OK,,Republican,no_record,no_record,,,,,N
+L000575,James Lankford,Senate,OK,,Republican,no_record,no_record,,,,,Y
+H001082,Kevin Hern,Senate,OK,,Republican,no_record,no_record,,,,,Y
+M001176,Jeff Merkley,Senate,OR,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+W000779,Ron Wyden,Senate,OR,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+M001243,David McCormick,Senate,PA,,Republican,no_record,no_record,,,,,Y
+F000479,John Fetterman,Senate,PA,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+R000122,Jack Reed,Senate,RI,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+W000802,Sheldon Whitehouse,Senate,RI,,Democratic,cosponsor,sponsor,sjres43-119;sjres78-119;s3991-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+,Annie Andrews,Senate,SC,,Democratic,not_in_119th,not_in_119th,,,,,Y
+G000608,"Graham, Darline",Senate,SC,,Republican,no_record,no_record,,,,,N
+S001184,Tim Scott,Senate,SC,,Republican,no_record,no_record,,,,,Y
+T000250,John Thune,Senate,SD,,Republican,no_record,no_record,,,,,Y
+R000605,Mike Rounds,Senate,SD,,Republican,no_record,no_record,,,,,Y
+H000601,Bill Hagerty,Senate,TN,,Republican,no_record,no_record,,,,,Y
+B001243,Marsha Blackburn,Senate,TN,,Republican,no_record,no_record,,,,,Y
+C001056,"Cornyn, John",Senate,TX,,Republican,no_record,no_record,,,,,N
+,James Talarico,Senate,TX,,Democratic,not_in_119th,not_in_119th,,,,,Y
+C001098,Ted Cruz,Senate,TX,,Republican,no_record,no_record,,,,,Y
+C001114,John R. Curtis,Senate,UT,,Republican,no_record,no_record,,,,,Y
+L000577,Mike Lee,Senate,UT,,Republican,no_record,no_record,,,,,Y
+W000805,Mark Warner,Senate,VA,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+K000384,Tim Kaine,Senate,VA,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+S000033,Bernard Sanders,Senate,VT,,Independent,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+W000800,Peter Welch,Senate,VT,,Democratic,cosponsor,cosponsor,sjres43-119;sjres78-119;s3991-119,election_spending;election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+C000127,Maria Cantwell,Senate,WA,,Democratic,no_record,cosponsor,s3991-119,disclose,https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+M001111,Patty Murray,Senate,WA,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+J000293,Ron Johnson,Senate,WI,,Republican,no_record,no_record,,,,,Y
+B001230,Tammy Baldwin,Senate,WI,,Democratic,cosponsor,cosponsor,sjres43-119;s3991-119,election_spending;disclose,https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43;https://www.congress.gov/bill/119th-congress/senate-bill/3991,,Y
+J000312,James C. Justice,Senate,WV,,Republican,no_record,no_record,,,,,Y
+C001047,Shelley Moore Capito,Senate,WV,,Republican,no_record,no_record,,,,,Y
+H001096,Harriet Hageman,Senate,WY,,Republican,no_record,no_record,,,,,Y
+B001261,John Barrasso,Senate,WY,,Republican,no_record,no_record,,,,,Y
+L000571,"Lummis, Cynthia M.",Senate,WY,,Republican,no_record,no_record,,,,,N

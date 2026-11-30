@@ -33,36 +33,35 @@ OUT = REPO_ROOT / "data" / "processed"
 log = logging.getLogger("congress_positions")
 
 COSPONSOR_COLS = ["bill_id", "role", "bioguide_id", "name", "party", "state", "district",
-                  "sponsorship_date", "original_cosponsor", "withdrawn_date"]
+                  "sponsorship_date", "original_cosponsor", "withdrawn_date", "group", "scope"]
 VOTE_COLS = ["bill_id", "date", "chamber", "roll_number", "url", "action"]
 
 
-def run(client: cg.Client, bills: list[dict], roster: list[dict], out: Path, refresh: bool = False) -> list[dict]:
+def run(client: cg.Client, bills: list[dict], roster: list[dict], out: Path) -> list[dict]:
     members = [cg.normalize_member(m) for m in client.get_all("member/congress/119", "members",
                                                               {"currentMember": "true"})]
+    served = {m["bioguideId"] for m in client.get_all("member/congress/119", "members")}
     cosponsors: dict[str, list[dict]] = {}
     sponsor_rows, vote_rows = [], []
     for b in bills:
         base = f"bill/{b['congress']}/{b['type'].lower()}/{b['number']}"
-        detail = client.get(base, refresh=refresh)["bill"]
+        detail = client.get(base)["bill"]
         sp = detail["sponsors"][0]
         if sp["bioguideId"] != b["sponsor_bioguide_id"]:
             raise SystemExit(f"{b['id']}: sponsor in API ({sp['bioguideId']}) differs from congress_bills.yaml")
         cs = cg.normalize_cosponsors(client.get_all(f"{base}/cosponsors", "cosponsors"))
-        count = client.get(f"{base}/cosponsors", {"limit": 1, "offset": 0})["pagination"]
-        if count.get("countIncludingWithdrawnCosponsors", len(cs)) != len(cs):
-            log.warning("%s: list has %d cosponsors but the API counts %d with withdrawn", b["id"], len(cs),
-                        count["countIncludingWithdrawnCosponsors"])
         cosponsors[b["id"]] = cs
         sponsor_rows.append({"bill_id": b["id"], "role": "sponsor", "bioguide_id": sp["bioguideId"],
                              "name": sp["fullName"], "party": sp.get("party", ""), "state": sp.get("state", ""),
-                             "district": sp.get("district", ""), "sponsorship_date": detail["introducedDate"]})
+                             "district": sp.get("district", ""), "sponsorship_date": detail["introducedDate"], "group": b["group"],
+                             "scope": b["scope"]})
         for c in cs:
-            sponsor_rows.append({"bill_id": b["id"], "role": "cosponsor", **c})
+            sponsor_rows.append({"bill_id": b["id"], "role": "cosponsor", "group": b["group"],
+                                 "scope": b["scope"], **c})
         for v in cg.recorded_votes(client.get_all(f"{base}/actions", "actions")):
             vote_rows.append({"bill_id": b["id"], **v})
         log.info("%s: %d cosponsors, sponsor %s", b["id"], len(cs), sp["fullName"])
-    rows = cg.compute_positions(roster, members, bills, cosponsors)
+    rows = cg.compute_positions(roster, members, bills, cosponsors, served)
     cg.write_csv(out / "member_positions.csv", rows, cg.POSITION_COLUMNS)
     cg.write_csv(out / "bill_cosponsors.csv", sponsor_rows, COSPONSOR_COLS)
     cg.write_csv(out / "bill_votes.csv", vote_rows, VOTE_COLS)
@@ -77,7 +76,7 @@ def summarize(rows: list[dict]) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--refresh", action="store_true", help="re-fetch bill details even if cached")
+    ap.add_argument("--refresh", action="store_true", help="re-fetch every API call, ignoring the cache")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     import os
@@ -87,7 +86,7 @@ def main() -> int:
     bills = yaml.safe_load(BILLS.read_text())["bills"]
     with open(ROSTER, newline="") as f:
         roster = list(csv.DictReader(f))
-    rows = run(cg.Client(), bills, roster, OUT, refresh=args.refresh)
+    rows = run(cg.Client(refresh=args.refresh), bills, roster, OUT)
     summarize(rows)
     return 0
 

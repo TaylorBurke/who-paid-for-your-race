@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import re
+import logging
 import time
 import urllib.error
 import urllib.parse
@@ -20,11 +21,10 @@ from typing import Callable
 from .paths import raw_dir
 from .provenance import USER_AGENT, record
 
+log = logging.getLogger("congress")
 API = "https://api.congress.gov/v3"
 LICENSE = "Public domain (U.S. government work, Library of Congress / Congress.gov API; api.data.gov terms apply)"
 GROUPS = ("amendment", "disclose")
-BILL_TYPE_URL = {"HJRES": "house-joint-resolution", "SJRES": "senate-joint-resolution",
-                 "HR": "house-bill", "S": "senate-bill"}
 
 
 def redact(text: str) -> str:
@@ -46,43 +46,58 @@ def _cache_name(path: str, params: dict) -> str:
 
 
 def _default_fetch(url: str) -> bytes:
+    """GET with the key appended; retries 429/5xx and network errors with backoff.
+
+    `url` is key-free, so it is safe to put in error messages.
+    """
     key = os.environ["CONGRESS_API_KEY"]
     sep = "&" if "?" in url else "?"
     req = urllib.request.Request(f"{url}{sep}api_key={key}", headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            return resp.read()
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"Congress.gov HTTP {e.code} for {public_url(urllib.parse.urlsplit(url).path.removeprefix('/v3'))}") from None
-    except urllib.error.URLError as e:
-        raise RuntimeError(f"Congress.gov request failed: {redact(str(e.reason))}") from None
+    last = ""
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code}"
+            if e.code != 429 and e.code < 500:
+                break
+        except urllib.error.URLError as e:
+            last = redact(str(e.reason))
+        time.sleep(2 ** attempt)
+    raise RuntimeError(f"Congress.gov request failed ({last}) for {url}")
 
 
 class Client:
+    """Cached Congress.gov client. `refresh=True` re-fetches every call and updates the manifest."""
+
     def __init__(self, fetch: Callable[[str], bytes] | None = None, manifest_path: Path | None = None,
-                 delay: float = 0.15):
+                 delay: float = 0.15, refresh: bool = False):
         self.fetch = fetch or _default_fetch
         self.manifest_path = manifest_path
         self.delay = delay if fetch is None else 0.0
+        self.refresh = refresh
 
-    def get(self, path: str, params: dict | None = None, *, refresh: bool = False) -> dict:
+    def get(self, path: str, params: dict | None = None) -> dict:
         params = dict(params or {})
         rel = _cache_name(path, params)
         target = raw_dir() / rel
-        if target.exists() and not refresh:
-            return json.loads(target.read_text())
+        if target.exists() and not self.refresh:
+            return json.loads(target.read_bytes())
         url = public_url(path, params)
         if self.delay:
             time.sleep(self.delay)
         body = self.fetch(url)
-        data = json.loads(body)
+        data = json.loads(body)  # validate before caching
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(json.dumps(data, sort_keys=True))
+        target.write_bytes(body)  # unchanged, so the manifest sha256 matches the source bytes
         record(url, rel, license=LICENSE, notes="Congress.gov API response (key not recorded)",
                manifest_path=self.manifest_path)
         return data
 
     def get_all(self, path: str, key: str, params: dict | None = None, page: int = 250) -> list[dict]:
+        """Page until a short or empty page. The item list includes withdrawn cosponsors even
+        though pagination.count does not, so the count is not used as a stopping rule."""
         out: list[dict] = []
         offset = 0
         while True:
@@ -90,16 +105,8 @@ class Client:
             items = d.get(key) or []
             out += items
             offset += page
-            if not items or offset >= d.get("pagination", {}).get("count", 0):
+            if len(items) < page:
                 return out
-
-
-def bill_id(b: dict) -> str:
-    return f"{b['type'].lower()}{b['number']}-{b.get('congress', 119)}"
-
-
-def bill_url(congress: int, typ: str, number: int) -> str:
-    return f"https://www.congress.gov/bill/{congress}th-congress/{BILL_TYPE_URL[typ.upper()]}/{number}"
 
 
 def normalize_cosponsors(items: list[dict]) -> list[dict]:
@@ -140,37 +147,48 @@ def _surname(name: str) -> str:
 def match_119th(row: dict, members: list[dict]) -> str:
     """Bioguide id of a 119th member matching a roster row with no id, else ''.
 
-    Requires same chamber and state, and the same surname (and the same
-    district for House). Ambiguous matches return ''.
+    Requires same chamber, state and surname. For the House the same district is
+    tried first, then (districts were redrawn in some states) a unique match on
+    state and surname alone. Ambiguous matches return ''.
     """
-    if not _surname(row["name"]):
+    sn = _surname(row["name"])
+    if not sn:
         return ""
-    hits = [m for m in members
-            if m["chamber"] == row["chamber"] and m["state"] == row["state"]
-            and _surname(m["name"]) == _surname(row["name"])
-            and (row["chamber"] == "Senate" or str(m["district"]).zfill(2) == str(row["district"]).zfill(2)
-                 or m["district"] in ("", None))]
-    return hits[0]["bioguide_id"] if len(hits) == 1 else ""
+    same = [m for m in members if m["chamber"] == row["chamber"] and m["state"] == row["state"]
+            and _surname(m["name"]) == sn]
+    if row["chamber"] == "House":
+        strict = [m for m in same if str(m["district"]).zfill(2) == str(row["district"]).zfill(2)]
+        if len(strict) == 1:
+            return strict[0]["bioguide_id"]
+    return same[0]["bioguide_id"] if len(same) == 1 else ""
 
 
 def compute_positions(roster: list[dict], members_119: list[dict], bills: list[dict],
-                      cosponsors: dict[str, list[dict]]) -> list[dict]:
+                      cosponsors: dict[str, list[dict]], served_119: set[str] | None = None) -> list[dict]:
     """One row per roster member and per current 119th member.
 
     `bills` are the entries of congress_bills.yaml (id, group, sponsor_bioguide_id);
-    `cosponsors` maps bill id to normalized cosponsor rows.
+    `cosponsors` maps bill id to normalized cosponsor rows. `served_119` is the set of
+    bioguide ids of everyone who served in the 119th (including members who left); it
+    defaults to the current members.
     """
     by_id = {m["bioguide_id"]: m for m in members_119}
+    served = set(by_id) | (served_119 or set())
     people: dict[str, dict] = {}
-    new_rows: list[dict] = []
+    extra_rows: list[dict] = []  # roster rows with no bioguide id
     for r in roster:
-        bg = r.get("bioguide_id") or match_119th(r, members_119)
         base = {"name": r["name"], "chamber": r["chamber"], "state": r["state"],
                 "district": r["district"], "party": r["party"], "in_roster_120th": "Y"}
+        if not r["name"].strip():  # undecided seat (runoff or uncalled)
+            extra_rows.append({"bioguide_id": "", "_special": "undecided", **base})
+            continue
+        bg = r.get("bioguide_id") or match_119th(r, members_119)
         if bg:
             people[bg] = {"bioguide_id": bg, **base}
         else:
-            new_rows.append({"bioguide_id": "", **base})
+            log.info("no 119th match for roster row %s (%s %s %s): not_in_119th",
+                     r["name"], r["chamber"], r["state"], r["district"])
+            extra_rows.append({"bioguide_id": "", "_special": "not_in_119th", **base})
     for bg, m in by_id.items():
         if bg not in people:
             people[bg] = {"bioguide_id": bg, "name": m["name"], "chamber": m["chamber"], "state": m["state"],
@@ -186,23 +204,29 @@ def compute_positions(roster: list[dict], members_119: list[dict], bills: list[d
             for c in cosponsors.get(b["id"], []):
                 if c["bioguide_id"] == bg:
                     (wd if c["withdrawn_date"] else cos).append(b)
+        active = {b["id"] for b in sponsor + cos}
+        wd = [b for b in wd if b["id"] not in active]  # an active cosponsorship wins
         st = "sponsor" if sponsor else "cosponsor" if cos else "no_record"
         return st, sponsor + cos, wd
 
     out = []
-    for p in list(people.values()) + new_rows:
-        row = dict(p)
+    for p in list(people.values()) + extra_rows:
+        row = {k: v for k, v in p.items() if k != "_special"}
         used, withdrawn = [], []
         for g in GROUPS:
-            if not p["bioguide_id"]:
-                row[g] = "not_in_119th"
+            if p.get("_special"):
+                row[g] = p["_special"]
                 continue
             st, hit, wd = status_for(p["bioguide_id"], g)
             row[g] = st
             used += hit
             withdrawn += wd
-        uniq = list(dict.fromkeys(b["id"] for b in used))
+        if not p.get("_special") and not used and not withdrawn and p["bioguide_id"] not in served:
+            # id known but not a 119th member and no tracked-bill record in either group
+            row.update({g: "not_in_119th" for g in GROUPS})
+        uniq = {b["id"]: b for b in used}
         row["bill_ids"] = ";".join(uniq)
+        row["scopes"] = ";".join(b.get("scope", "") for b in uniq.values())
         row["source_urls"] = ";".join(dict.fromkeys(b["url"] for b in used))
         row["withdrawn_bill_ids"] = ";".join(dict.fromkeys(b["id"] for b in withdrawn))
         out.append(row)
@@ -211,7 +235,7 @@ def compute_positions(roster: list[dict], members_119: list[dict], bills: list[d
 
 
 POSITION_COLUMNS = ["bioguide_id", "name", "chamber", "state", "district", "party",
-                    "amendment", "disclose", "bill_ids", "source_urls",
+                    "amendment", "disclose", "bill_ids", "scopes", "source_urls",
                     "withdrawn_bill_ids", "in_roster_120th"]
 
 

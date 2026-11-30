@@ -56,6 +56,10 @@ def test_client_caches_and_records_without_key(tmp_path, monkeypatch):
     assert c.get_all("bill/119/hr/1/cosponsors", "items") == [{"a": 1}]
     assert c.get_all("bill/119/hr/1/cosponsors", "items") == [{"a": 1}]
     assert len(urls) == 1  # second call served from cache
+    import hashlib
+    ent = next(iter(load_manifest(mp)["files"].values()))
+    cached = next((tmp_path / "raw" / "congress").glob("*.json"))
+    assert ent["sha256"] == hashlib.sha256(cached.read_bytes()).hexdigest()  # raw bytes cached unchanged
     files = load_manifest(mp)["files"]
     assert len(files) == 1
     assert "api_key" not in json.dumps(files)
@@ -85,7 +89,10 @@ def test_recorded_votes():
 
 def test_match_119th_requires_unique_same_district_surname():
     assert cg.match_119th(row("Ann Adams"), MEMBERS) == "A1"
-    assert cg.match_119th(row("Ann Adams", district="03"), MEMBERS) == ""
+    assert cg.match_119th(row("Ann Adams", district="03"), MEMBERS) == "A1"  # redrawn district, unique surname
+    two = MEMBERS + [{**MEMBERS[0], "bioguide_id": "A2", "name": "Adams, Al", "district": "04"}]
+    assert cg.match_119th(row("Ann Adams", district="03"), two) == ""  # ambiguous
+    assert cg.match_119th(row("Ann Adams", district="02"), two) == "A1"  # strict district wins
     assert cg.match_119th(row("Bob Adams", state="TX"), MEMBERS) == ""
     assert cg.match_119th(row("Ann Adams Jr."), MEMBERS) == "A1"
     assert cg.match_119th(row(""), MEMBERS) == ""
@@ -93,7 +100,7 @@ def test_match_119th_requires_unique_same_district_surname():
 
 def test_compute_positions_statuses():
     roster = [row("Ann Adams", "A1"), row("Cy Cole", "C1", "NY", "05"), row("Dee Dunn", "D1", "NY", "06"),
-              row("Eve Eden", "E1", "NY", "07"), row("New Person", "", "CA", "01")]
+              row("Eve Eden", "R7", "OH", "01"), row("New Person", "", "CA", "01")]
     out = {r["name"]: r for r in cg.compute_positions(roster, MEMBERS, BILLS, COS)}
     a = out["Ann Adams"]  # sponsor of the amendment, cosponsor of disclose
     assert (a["amendment"], a["disclose"]) == ("sponsor", "cosponsor")
@@ -115,3 +122,72 @@ def test_write_csv_columns(tmp_path):
     cg.write_csv(p, [{"bioguide_id": "A1", "name": "n", "extra": 1}], cg.POSITION_COLUMNS)
     r = next(csv.DictReader(open(p)))
     assert list(r)[:6] == ["bioguide_id", "name", "chamber", "state", "district", "party"]
+
+
+def test_refresh_refetches_every_call_and_updates_manifest(tmp_path, monkeypatch):
+    monkeypatch.setenv("WPFYR_RAW_DIR", str(tmp_path / "raw"))
+    urls = []
+
+    def fetch(url):
+        urls.append(url)
+        return json.dumps({"items": [{"a": 1}], "pagination": {"count": 1}}).encode()
+
+    mp = tmp_path / "manifest.json"
+    cg.Client(fetch=fetch, manifest_path=mp).get_all("x/y", "items")
+    cg.Client(fetch=fetch, manifest_path=mp, refresh=True).get_all("x/y", "items")
+    assert len(urls) == 2
+
+
+def test_get_all_pages_past_count_to_include_withdrawn():
+    import tempfile, os
+    pages = {0: [{"i": 0}, {"i": 1}], 2: [{"i": 2}], }
+    seen = []
+
+    def fetch(url):
+        off = int(url.split("offset=")[1].split("&")[0])
+        seen.append(off)
+        # count (2) excludes the withdrawn third item; the item list includes it
+        return json.dumps({"items": pages.get(off, []), "pagination": {"count": 2}}).encode()
+
+    with tempfile.TemporaryDirectory() as d:
+        os.environ["WPFYR_RAW_DIR"] = d
+        try:
+            out = cg.Client(fetch=fetch, manifest_path=__import__("pathlib").Path(d) / "m.json").get_all(
+                "bill/119/hr/1/cosponsors", "items", page=2)
+        finally:
+            del os.environ["WPFYR_RAW_DIR"]
+    assert [x["i"] for x in out] == [0, 1, 2]
+
+
+def test_roster_id_not_in_119th_and_undecided_seats():
+    roster = [row("Old Hand", "O1", "NY", "01"), row("", "", "LA", "05")]
+    roster[1]["party"] = ""
+    out = {r["name"]: r for r in cg.compute_positions(roster, MEMBERS, BILLS, COS)}
+    assert out["Old Hand"]["amendment"] == "not_in_119th"
+    und = out[""]
+    assert und["amendment"] == und["disclose"] == "undecided" and und["bioguide_id"] == ""
+
+
+def test_roster_id_not_current_but_sponsor_keeps_status():
+    roster = [row("Bea Bell", "B1", "NY", "02")]
+    out = next(r for r in cg.compute_positions(roster, MEMBERS, BILLS, COS) if r["name"] == "Bea Bell")
+    assert out["disclose"] == "sponsor" and out["amendment"] == "no_record"
+
+
+def test_withdrawn_not_listed_when_active_cosponsorship_exists():
+    cos = {"hjres1-119": [{"bioguide_id": "C1", "withdrawn_date": "2026-01-02"},
+                          {"bioguide_id": "C1", "withdrawn_date": ""}], "s2-119": []}
+    out = {r["bioguide_id"]: r for r in cg.compute_positions([row("Cy", "C1")], MEMBERS, BILLS, cos)}
+    assert out["C1"]["amendment"] == "cosponsor" and out["C1"]["withdrawn_bill_ids"] == ""
+
+
+def test_scopes_carried_to_positions():
+    bills = [{**BILLS[0], "scope": "natural_persons_only"}, {**BILLS[1], "scope": "disclose"}]
+    out = {r["name"]: r for r in cg.compute_positions([row("Ann Adams", "A1")], MEMBERS, bills, COS)}
+    assert out["Ann Adams"]["scopes"] == "natural_persons_only;disclose"
+
+
+def test_served_119_but_not_current_is_not_flagged_new():
+    out = {r["name"]: r for r in cg.compute_positions([row("Old Hand", "O1", "NY", "01")], MEMBERS, BILLS, COS,
+                                                       served_119={"O1"})}
+    assert out["Old Hand"]["amendment"] == "no_record"

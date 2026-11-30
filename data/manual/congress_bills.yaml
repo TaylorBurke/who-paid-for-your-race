@@ -5,9 +5,12 @@
 # Considered and excluded: H.R. 1999 'Disclose GIFT Act' (foreign gifts to universities, not campaign
 # finance); balanced-budget, term-limit, voting-age and citizenship amendments.
 # 120th Congress bills get new numbers in January 2027: see docs/data-sources.md for the refresh plan.
+# scope: election_spending | natural_persons_only (H.J.Res. 54, owner has not decided whether it counts in the
+# amendment group, so it is labelled separately) | disclose.
 bills:
   - id: hjres54-119
     group: amendment
+    scope: natural_persons_only
     congress: 119
     type: HJRES
     number: 54
@@ -19,6 +22,7 @@ bills:
     note: "Corporate personhood: provides that Constitution rights are for natural persons only. Counted as a Citizens United response; owner may drop."
   - id: hjres119-119
     group: amendment
+    scope: election_spending
     congress: 119
     type: HJRES
     number: 119
@@ -30,6 +34,7 @@ bills:
     note: "Sept 2025 amendment setting contribution and spending limits, barring corporate political spending and requiring public financing (the Citizens Over Corporations Amendment named in actions.yaml, matched by date and content)."
   - id: hjres121-119
     group: amendment
+    scope: election_spending
     congress: 119
     type: HJRES
     number: 121
@@ -41,6 +46,7 @@ bills:
     note: "Authorizes regulation of contributions and expenditures intended to affect elections. Same title as the Senate resolution S.J.Res. 43."
   - id: hjres122-119
     group: amendment
+    scope: election_spending
     congress: 119
     type: HJRES
     number: 122
@@ -52,6 +58,7 @@ bills:
     note: "Authority for Congress and the States to regulate contributions and expenditures and to enact public financing; same title as S.J.Res. 78."
   - id: hjres191-119
     group: amendment
+    scope: election_spending
     congress: 119
     type: HJRES
     number: 191
@@ -63,6 +70,7 @@ bills:
     note: "Republican-sponsored amendment letting Congress and the States limit contributions and spending in campaigns and ballot measures."
   - id: hjres221-119
     group: amendment
+    scope: election_spending
     congress: 119
     type: HJRES
     number: 221
@@ -74,6 +82,7 @@ bills:
     note: "Gives Congress power to regulate campaign contributions for federal elections."
   - id: sjres43-119
     group: amendment
+    scope: election_spending
     congress: 119
     type: SJRES
     number: 43
@@ -85,6 +94,7 @@ bills:
     note: "Senate counterpart to H.J.Res. 121."
   - id: sjres78-119
     group: amendment
+    scope: election_spending
     congress: 119
     type: SJRES
     number: 78
@@ -96,6 +106,7 @@ bills:
     note: "Senate counterpart to H.J.Res. 122."
   - id: hr7802-119
     group: disclose
+    scope: disclose
     congress: 119
     type: HR
     number: 7802
@@ -107,6 +118,7 @@ bills:
     note: "House DISCLOSE Act of 2026."
   - id: s3991-119
     group: disclose
+    scope: disclose
     congress: 119
     type: S
     number: 3991
