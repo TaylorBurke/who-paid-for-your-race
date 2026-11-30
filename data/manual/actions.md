@@ -67,7 +67,7 @@ Notes:
 - ACLU: its national pages say it opposes limiting-amendments and "supports a comprehensive and meaningful system of public financing". We did not find the phrase "small-donor" there, so the catalog does not use it for the ACLU.
 - Positions marked `no_position` (Transparent Election Initiative, Brennan Center, Campaign Legal Center, Issue One, Represent.Us) mean we found no public statement; confirm before publishing.
 - Several organizations have no volunteer page found (`volunteer_url: null`); Transparent Election Initiative's own site could not be read.
-- Montana I-194 results were early returns when sourced; confirm final results and lawsuit status. Hawaii Act 11 is under federal challenge.
+- Montana I-194 passed Nov 3, 2026 (about two-thirds yes) and faces a federal lawsuit the state AG declined to defend; re-check litigation status before launch. Hawaii Act 11 is under federal challenge.
 - Partner outreach (asking organizations to review their links and wording) is deferred by owner.
 
 ## Terms note
