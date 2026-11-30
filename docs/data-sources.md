@@ -9,6 +9,8 @@ Raw files live in `$WPFYR_RAW_DIR` (default `data/raw/`, gitignored) and are fet
 | [FEC bulk data](https://www.fec.gov/data/browse-data/?tab=bulk-data) | Independent expenditures (Schedule E), receipts (Schedule A), candidate and committee master files | U.S. government work, public domain (manifest license string: "Public domain (U.S. government work, FEC)"). FEC bars using contributor names/addresses for solicitation or commercial purposes (52 U.S.C. 30111(a)(4)); the master files carry committee and candidate addresses, which we do not use for that | #5 (master files) |
 | [FEC API](https://api.open.fec.gov/developers/) | Same data via API; needs `FEC_API_KEY` | Same as FEC bulk data; api.data.gov terms apply | TBD |
 | [Census relationship files](https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.html) | ZCTA-to-congressional-district crosswalk, redrawn-district maps | U.S. government work, public domain | TBD |
+| Census 120th Congress block equivalency files, ZCTA-to-block relationship file, 2020 PL 94-171 block population, cartographic ZCTAs | Population-weighted ZIP crosswalk for the nine redrawn states (see below) | U.S. government work, public domain | #8 |
+| [GeoNames US postal codes](https://download.geonames.org/export/zip/) | ZIP centroids, to map ZIPs without a same-named ZCTA (PO-box-only ZIPs) to a ZCTA | CC BY 4.0, credit GeoNames wherever ZIP lookups are shown | #8 |
 | [Congress.gov API](https://api.congress.gov/) | Sponsors and cosponsors of amendment resolutions and the DISCLOSE Act; needs `CONGRESS_API_KEY` | Public domain; api.data.gov terms apply | TBD |
 | [American Promise](https://americanpromise.net/) | State resolution status | TBD, review terms before use | TBD |
 | [Free Speech For People](https://freespeechforpeople.org/state-resolutions-support-amending-constitution/) | State resolution status | TBD, review terms before use | TBD |
@@ -81,3 +83,19 @@ Gaps, to close once `FEC_API_KEY` exists (DEMO_KEY allows only about 10 requests
 - Bad filings exist in the raw file (for example amounts of $1,000,000,000 and $9,000,000,000 from spoof-named filers). They are kept in raw data. The logged totals include a column that leaves out rows of $100 million or more, for information only; even that is not cleaned. Epic 2 decides what to exclude.
 
 Outputs committed in `data/processed/`: `ie_spender_committees.csv` (distinct Schedule E spender committee ids, input to ticket #7) and `ie_raw_totals_by_office.csv`.
+
+## ZIP to district crosswalk (`data/processed/zip_district.csv`)
+
+Built by `scripts/gather/30_zip_district.py`. Columns: `zip, zcta, state, district, pop_share, method, map_vintage, zip_match`. `pop_share` is the share of the ZCTA's population in that district (a ZIP spanning two districts has two rows summing to 1). District `00` is at-large, `98` is the nonvoting delegate seat (D.C., Puerto Rico).
+
+| `method` | Where | Weight |
+|---|---|---|
+| `census_rel` | 41 states, D.C., Puerto Rico with unchanged maps | Land area of the district-ZCTA overlap from the Census 119th CD-to-ZCTA relationship file. **Area, not population**: Census 2020 relationship files carry no population counts |
+| `computed_pop` | Every ZCTA that touches one of the nine redrawn states, including the out-of-state part | 2020 block population (PL 94-171) summed over blocks, with each block's district taken from the Census 120th Congress block equivalency file |
+| `computed_area` | 55 rows for ZCTAs whose total population is zero | Block land area |
+
+Map vintages (`map_vintage`): `120th` = the 2026-election map where it changed (AL, CA, FL, LA, NC, OH, TN, TX, UT), `119th` = the 2024 map, unchanged for 2026 everywhere else. Details and sources in [district-maps-2026.md](district-maps-2026.md).
+
+**ZIP to ZCTA.** USPS ZIPs are delivery routes; ZCTAs are Census polygons approximating them. About 33.6k ZIPs share a code with a ZCTA (`zip_match = zcta_equal`). PO-box-only and unique-organization ZIPs have no ZCTA: we place the ZIP's GeoNames centroid in a ZCTA polygon (`point_in_zcta`, ~7.3k ZIPs) or, if the centroid falls in no polygon, take the nearest ZCTA within 50 km (`nearest_zcta`, 96 ZIPs). Their `pop_share` is the host ZCTA's. About 500 GeoNames ZIPs get no row (military APO/FPO, most territories, ZIPs with no ZCTA within 50 km). We chose this over the HUD-USPS crosswalk (needs a login/API token and has its own terms) and the old UDS Mapper crosswalk (site offline, license unstated). Limitation: a point-in-polygon ZIP is a best guess, and ZIPs that cover a large area with a centroid near a district line may really span more districts than shown.
+
+**Slivers.** Overlaps are not trimmed. Roughly 1.4k rows have `pop_share` under 1%, often boundary slivers; the page should consider a threshold (for example 5%) before saying "your ZIP spans 2 districts".

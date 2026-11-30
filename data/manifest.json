@@ -1,5 +1,213 @@
 {
   "files": {
+    "census/cb_2020_us_zcta520_500k.zip": {
+      "url": "https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_zcta520_500k.zip",
+      "retrieved_at": "2026-11-30T22:32:03+00:00",
+      "bytes": 66655314,
+      "sha256": "c69a4ede8aebebfc7ed3a98a9075c6aaa1b75d514a129bc5c662fd806d2f3d17",
+      "license": "Public domain (U.S. government work, Census Bureau)",
+      "notes": null
+    },
+    "census/pl94171/al2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Alabama/al2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:33:28+00:00",
+      "bytes": 23974872,
+      "sha256": "bd3fbbf22615b166869f9119aa12017b9a7b82baf0f22a9170e92a88a397cd77",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/ar2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Arkansas/ar2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:33:51+00:00",
+      "bytes": 20179961,
+      "sha256": "940ad2916676e443dfdab98c3e145fcf62ef9dcd9f10c763ccdb195f4d5f132e",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/az2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Arizona/az2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:33:49+00:00",
+      "bytes": 23082436,
+      "sha256": "56997e8b1b5175148fd3e1157ab57eee7c1722221cafebfd5d12fe2e687b2aff",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/ca2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/California/ca2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:33:53+00:00",
+      "bytes": 79627235,
+      "sha256": "e02c83c85a9a5d69ded4bf0d4c8ebe3f4bcd2d8e5911db765e9e42915ad1f753",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/co2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Colorado/co2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:33:57+00:00",
+      "bytes": 24215854,
+      "sha256": "fce76008aedd10681bf0e57fa366ca788d280264edfe91e7d80a9b33ae86ab2c",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/fl2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Florida/fl2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:33:59+00:00",
+      "bytes": 65962055,
+      "sha256": "fdcc98180f634b69c40ed1d71a63fe00fdda4cda3e35fbaa6382336501f4b0cf",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/ga2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Georgia/ga2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:34:04+00:00",
+      "bytes": 35831859,
+      "sha256": "26434588ceab435fa33a138ff999e4187c923a74732fcc488c3a0597b4adebcb",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/id2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Idaho/id2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:34:06+00:00",
+      "bytes": 10025551,
+      "sha256": "89345b6d5d12ccdec8af4039b0a6f1f5ba4cd7ca86c8f73ad6250b5713e3df47",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/ky2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Kentucky/ky2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:34:07+00:00",
+      "bytes": 22595797,
+      "sha256": "252a04b760e4da69665d5654108be2b63d55d294c1c0c608bfc7e7fcf2360ac4",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/la2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Louisiana/la2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:34:09+00:00",
+      "bytes": 23768295,
+      "sha256": "d8d9ea96195f2b848be70ef33dcb224d433d8d58025e11aaa0432c5211e5345c",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/ms2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Mississippi/ms2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:34:11+00:00",
+      "bytes": 16282867,
+      "sha256": "cb64e3465cee9623dc574605f4dfcada33eaea6833062d31f769811fd20a5f26",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/nc2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/North_Carolina/nc2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:34:15+00:00",
+      "bytes": 37553822,
+      "sha256": "04f2f250dad877d237d94f553f9cb2209594c2a021d15f9fdeedd4404db538db",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/nm2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/New_Mexico/nm2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:34:13+00:00",
+      "bytes": 15295141,
+      "sha256": "77133ba4bb2fb2c28d39993bb4cff5f1c42823c9d13b75e51e8ecf986354c259",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/nv2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Nevada/nv2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:34:12+00:00",
+      "bytes": 11597053,
+      "sha256": "ac7e792e0a1d6248ff1700159f4ec6a3a7b3330ebe10899bb4f47ab97c19952d",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/oh2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Ohio/oh2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:34:18+00:00",
+      "bytes": 51648259,
+      "sha256": "ceef338247ad2dccc267885f2879e167ab6730c7a332d3ceb5aef9d6e2338aa0",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/ok2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Oklahoma/ok2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:34:21+00:00",
+      "bytes": 24870369,
+      "sha256": "e95c99e6385f4ed3a5ea67962444a53ad7a731f26d1dd88df2efde504f101dff",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/or2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Oregon/or2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:34:23+00:00",
+      "bytes": 14707780,
+      "sha256": "f8e7fa8c331446850b1bf545e6c4aa63733373f582b11edd6b3cf31016bc4509",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/tn2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Tennessee/tn2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:34:24+00:00",
+      "bytes": 25279315,
+      "sha256": "89f843dbc717409169fef44df2682548c308c06c0d825451bf2e78340234daf2",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/tx2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Texas/tx2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:34:27+00:00",
+      "bytes": 99593751,
+      "sha256": "6fee8ca5759eb4942db25a59b8cbd3439ad4188279fccff87dac70a89ceca6ff",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/ut2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Utah/ut2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:34:33+00:00",
+      "bytes": 13713435,
+      "sha256": "4e6de13cd7b5307bfdd327446dd7107e2fdb790903f59186bb8285881531d0f0",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/va2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Virginia/va2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:34:34+00:00",
+      "bytes": 28074582,
+      "sha256": "e33c7c1ac0aa84b5fe5ba20188d2e562c5c96b1c02f59e766e18d037b23df9e8",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/pl94171/wy2020.pl.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Wyoming/wy2020.pl.zip",
+      "retrieved_at": "2026-11-30T22:34:35+00:00",
+      "bytes": 5554716,
+      "sha256": "98dd7d035942fea2758e0fcabe71efa0588a7ec7c9c33110bcde493fe8e8b942",
+      "license": "Public domain (U.S. government work, U.S. Census Bureau)",
+      "notes": "2020 Census PL 94-171 redistricting data, block population"
+    },
+    "census/tab20_cd11920_zcta520_natl.txt": {
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/cd-sld/tab20_cd11920_zcta520_natl.txt",
+      "retrieved_at": "2026-11-30T22:32:02+00:00",
+      "bytes": 6195997,
+      "sha256": "57fad59f65af5179ddd18dcfb8f72482dc0cf04fe26e2b9b2b34c51c04405f77",
+      "license": "Public domain (U.S. government work, Census Bureau)",
+      "notes": null
+    },
+    "census/tab20_zcta520_tabblock20_natl.txt": {
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_tabblock20_natl.txt",
+      "retrieved_at": "2026-11-30T22:32:14+00:00",
+      "bytes": 1057697144,
+      "sha256": "7f077624d252fc1cc5a2d1100be07cfe038ffc152bfe193561d068b4def6bbbf",
+      "license": "Public domain (U.S. government work, Census Bureau)",
+      "notes": null
+    },
+    "districts/cd120_befs.zip": {
+      "url": "https://www2.census.gov/programs-surveys/decennial/rdo/mapping-files/2027/120-congressional-district-befs/cd120.zip",
+      "retrieved_at": "2026-11-30T22:32:02+00:00",
+      "bytes": 55241385,
+      "sha256": "bc9a4fc543b8b279ce3663642a5cc4e19e32a8ef84f12371e26f754e5b8cc8a5",
+      "license": "Public domain (U.S. government work, Census Bureau)",
+      "notes": null
+    },
     "fec/2026/ccl26.zip": {
       "url": "https://www.fec.gov/files/bulk-downloads/2026/ccl26.zip",
       "retrieved_at": "2026-11-30T22:30:20+00:00",
@@ -103,6 +311,14 @@
       "sha256": "4bba5f8258ea45613512bb0996d21955a9a7ae10944fa7aa9fd80db6bf4e80ff",
       "license": "Wikipedia text is CC BY-SA 4.0 (facts compiled from AP and state officials); used as a pointer, underlying sources cited in results_2026.md",
       "notes": "Pinned revision 1388899408"
+    },
+    "zip/geonames_US.zip": {
+      "url": "https://download.geonames.org/export/zip/US.zip",
+      "retrieved_at": "2026-11-30T22:32:04+00:00",
+      "bytes": 634328,
+      "sha256": "eed15db228d5765a4ebdeecc09f6bec18dad13ba15d7564bd2aab92329368699",
+      "license": "CC BY 4.0 (GeoNames, credit required)",
+      "notes": null
     }
   }
 }
