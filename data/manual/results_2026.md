@@ -8,6 +8,8 @@ Built by `scripts/gather/results_2026.py`; validated by `scripts/wpfyr/validate_
 *projected* membership (election winners plus senators not up), not a swearing-in record.
 Refresh it after 2027-01-03.
 
+> **License of this dataset:** because `results_2026.csv` is compiled from Wikipedia tables (CC BY-SA 4.0), it is distributed under **CC BY-SA 4.0**, not the repo's default CC BY 4.0, with attribution to Wikipedia contributors (pinned revisions below). `roster_120th.csv` uses the CC0 congress-legislators data plus the same Wikipedia pages, so it is also CC BY-SA 4.0.
+
 ## Sources and terms
 
 | Source | Used for | Terms |
