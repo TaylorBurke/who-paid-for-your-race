@@ -6,7 +6,7 @@ Raw files live in `$WPFYR_RAW_DIR` (default `data/raw/`, gitignored) and are fet
 
 | Source | What we use it for | License / terms | Ticket |
 |---|---|---|---|
-| [FEC bulk data](https://www.fec.gov/data/browse-data/?tab=bulk-data) | Independent expenditures (Schedule E), receipts (Schedule A), candidate and committee master files | U.S. government work, public domain. FEC bars using contributor names/addresses for solicitation or commercial purposes (52 U.S.C. 30111(a)(4)) | TBD |
+| [FEC bulk data](https://www.fec.gov/data/browse-data/?tab=bulk-data) | Independent expenditures (Schedule E), receipts (Schedule A), candidate and committee master files | U.S. government work, public domain (manifest license string: "Public domain (U.S. government work, FEC)"). FEC bars using contributor names/addresses for solicitation or commercial purposes (52 U.S.C. 30111(a)(4)); the master files carry committee and candidate addresses, which we do not use for that | #5 (master files) |
 | [FEC API](https://api.open.fec.gov/developers/) | Same data via API; needs `FEC_API_KEY` | Same as FEC bulk data; api.data.gov terms apply | TBD |
 | [Census relationship files](https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.html) | ZCTA-to-congressional-district crosswalk, redrawn-district maps | U.S. government work, public domain | TBD |
 | [Congress.gov API](https://api.congress.gov/) | Sponsors and cosponsors of amendment resolutions and the DISCLOSE Act; needs `CONGRESS_API_KEY` | Public domain; api.data.gov terms apply | TBD |
@@ -17,3 +17,46 @@ Raw files live in `$WPFYR_RAW_DIR` (default `data/raw/`, gitignored) and are fet
 | State legislature sites / [LegiScan](https://legiscan.com/) | Corporate-powers laws and bills; needs `LEGISCAN_API_KEY` | TBD, review LegiScan API terms | TBD |
 | [OpenSecrets](https://www.opensecrets.org/) | Cross-check only, with attribution | Restrictive terms; do not bulk download or republish | TBD |
 | [Public Citizen](https://www.citizen.org/) | Cross-check only, with attribution | TBD, credit and link | TBD |
+
+## FEC master files (ticket #5)
+
+`scripts/gather/10_fec_masters.py` downloads the 2025-2026 cycle files from `https://www.fec.gov/files/bulk-downloads/2026/` (no API key), the header CSVs from `.../bulk-downloads/data_dictionaries/`, and writes typed Parquet to `$WPFYR_RAW_DIR/fec/parquet/<table>.parquet`. The zips are refreshed nightly by the FEC, so row counts drift; `data/manifest.json` records the checksum of the copy we used. 100-row samples are in `data/processed/samples/fec_<table>_sample.csv`. Parsing logic is in `scripts/wpfyr/fec_masters.py`.
+
+Files are pipe-delimited with no header row. A field-count mismatch aborts the parse. Empty fields become null, all columns are text except the `weball`/`webl` money, percent and date columns.
+
+| Table | File | Grain | Columns | Rows (2026-11-30) |
+|---|---|---|---|---|
+| `cn` | candidate master | one row per candidate ID | CAND_ID, CAND_NAME, CAND_PTY_AFFILIATION, CAND_ELECTION_YR, CAND_OFFICE_ST, CAND_OFFICE (H/S/P), CAND_OFFICE_DISTRICT, CAND_ICI (I/C/O), CAND_STATUS, CAND_PCC (principal campaign committee), CAND_ST1, CAND_ST2, CAND_CITY, CAND_ST, CAND_ZIP | 8,964 |
+| `cm` | committee master | one row per committee ID | CMTE_ID, CMTE_NM, TRES_NM, CMTE_ST1, CMTE_ST2, CMTE_CITY, CMTE_ST, CMTE_ZIP, CMTE_DSGN, CMTE_TP, CMTE_PTY_AFFILIATION, CMTE_FILING_FREQ, ORG_TP, CONNECTED_ORG_NM, CAND_ID | 21,133 |
+| `ccl` | candidate-committee linkage | one row per candidate, committee and election year | CAND_ID, CAND_ELECTION_YR, FEC_ELECTION_YR, CMTE_ID, CMTE_TP, CMTE_DSGN, LINKAGE_ID | 8,448 |
+| `weball` | candidate financial summary, all candidates | one row per candidate ID | CAND_ID, CAND_NAME, CAND_ICI, PTY_CD, CAND_PTY_AFFILIATION, TTL_RECEIPTS, TRANS_FROM_AUTH, TTL_DISB, TRANS_TO_AUTH, COH_BOP, COH_COP, CAND_CONTRIB, CAND_LOANS, OTHER_LOANS, CAND_LOAN_REPAY, OTHER_LOAN_REPAY, DEBTS_OWED_BY, TTL_INDIV_CONTRIB, CAND_OFFICE_ST, CAND_OFFICE_DISTRICT, SPEC_ELECTION, PRIM_ELECTION, RUN_ELECTION, GEN_ELECTION, GEN_ELECTION_PERCENT, OTHER_POL_CMTE_CONTRIB, POL_PTY_CONTRIB, CVG_END_DT, INDIV_REFUNDS, CMTE_REFUNDS | 4,374 |
+| `webl` | same layout, current House and Senate campaigns only (no presidential) | one row per candidate ID | as `weball` | 3,029 |
+
+Notes and caveats:
+
+- The FEC publishes header files for `cn`, `cm` and `ccl` only. The `weball`/`webl` header has no FEC file, so the 30 names are pinned in `scripts/wpfyr/fec_masters.py`, taken from the FEC candidate summary file description and checked against the data (row 1 reconciles: field 18 is individual contributions, field 28 is the coverage end date). The FEC description page lists a longer, differently ordered column set than the files contain; we follow the files.
+- Joins: `cn.CAND_ID` = `weball.CAND_ID` = `ccl.CAND_ID`; `cm.CMTE_ID` = `ccl.CMTE_ID`; `cn.CAND_PCC` is a `cm.CMTE_ID`. `cm.CAND_ID` is set only for committees tied to one candidate. IDs are unique in `cn`, `cm` and the summary files.
+- `cn` is not limited to 2026: `CAND_ELECTION_YR` ranges widely, including implausible future years from filer typos. Filter on `ccl.FEC_ELECTION_YR = 2026` or `CAND_ELECTION_YR = 2026`; `ccl.CAND_ELECTION_YR` also varies (2022 and other years appear for candidates linked in the 2026 file). `CAND_ICI`: I incumbent, C challenger, O open seat. `CAND_STATUS`: C statutory candidate, F future candidate, N not yet a statutory candidate, P prior candidate.
+- `CAND_OFFICE_DISTRICT` is `00` for at-large House seats and for Senate and presidential candidates.
+- `cm.CMTE_TP` is null for 11 committees and `CMTE_PTY_AFFILIATION` for most committees.
+- A candidate can have several committees in `ccl`; the principal campaign committee has `CMTE_DSGN = P`.
+- Candidate summary totals run from January 1 of the year before the election through `CVG_END_DT`, so they are not comparable across candidates with different coverage dates.
+
+### Committee type codes (`CMTE_TP`)
+
+Counts are from the `cm` file above. The ones this project needs:
+
+| Code | Meaning | Rows | Use here |
+|---|---|---|---|
+| `O` | Independent-expenditure-only committee ("super PAC") | 2,686 | Core outside spenders |
+| `U` | Single-candidate independent expenditure committee | 77 | Outside spenders tied to one candidate |
+| `V` | Hybrid PAC with a non-contribution account, non-qualified | 952 | Outside spenders; also give to candidates |
+| `W` | Hybrid PAC with a non-contribution account, qualified | 175 | Same as `V` |
+| `I` | Independent expenditure filer that is not a committee (individuals, groups, corporations filing Form 5 or 24/48-hour reports) | 929 | Outside spenders, no committee structure |
+| `X` | Party committee, non-qualified | 396 | Party spending; party affiliation in `CMTE_PTY_AFFILIATION` |
+| `Y` | Party committee, qualified | 234 | Same as `X` |
+| `Z` | National party non-federal account | 0 in this file | Historical |
+
+Other codes in the file: `C` communication cost filer (114), `E` electioneering communication filer (128), `H` House campaign committee (5,778), `S` Senate campaign committee (1,118), `P` presidential campaign committee (1,500), `N` PAC, non-qualified (3,734), `Q` PAC, qualified (3,301). `D` (delegate committee) and `Z` (national party non-federal account) appear in FEC's code list but not in this file. Code meanings follow the FEC committee type list; confirm one against it before relying on a rare code.
+
+Committee designation (`CMTE_DSGN`): A authorized by a candidate, B lobbyist/registrant PAC, D leadership PAC, J joint fundraiser, P principal campaign committee, U unauthorized.
