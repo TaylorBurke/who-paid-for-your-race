@@ -1,0 +1,467 @@
+# Actions catalog for the "your move" module (issue #13).
+# Research and editorial content only. Descriptions are written in our own words (CC BY 4.0).
+# Organization names and links are used for reference. Logos are NOT used without permission.
+# STATUS: draft. Owner sign-off on wording is required. Partner review of wording is deferred by owner.
+# Facts retrieved 2026-11-30 from public websites. No organization was contacted.
+# Field dictionary and decision table: see actions.md.
+
+organizations:
+  - id: american_promise
+    name: American Promise
+    url: https://americanpromise.net/
+    description: Advocacy group seeking state and federal support for the For Our Freedom Amendment, which
+      would let Congress, states and voters regulate money in elections.
+    approach:
+    - amendment
+    - organizing
+    position_on_amendment: supports
+    position_source: https://americanpromise.net/
+    volunteer_url: https://americanpromise.net/volunteer/
+    chapters_url: https://americanpromise.net/join-a-network
+    nonprofit_type: null
+    sources:
+    - https://americanpromise.net/
+    - https://americanpromise.net/volunteer/
+    - https://americanpromise.net/join-a-network
+    logo_use: do_not_use_without_permission
+  - id: transparent_election_initiative
+    name: Transparent Election Initiative
+    url: https://transparentelection.org/
+    description: Montana nonprofit behind the Montana Plan (I-194), a ballot measure limiting election spending
+      by corporations and other state-chartered entities.
+    approach:
+    - state_corporate_powers
+    - organizing
+    position_on_amendment: no_position
+    position_source: null
+    position_note: No statement on a federal amendment found. Its own site could not be read in full; owner
+      to confirm.
+    volunteer_url: null
+    nonprofit_type: null
+    sources:
+    - https://dailymontanan.com/2026/11/03/montana-favoring-initiative-seeking-to-limit-dark-money/
+    - https://issueone.org/press/issue-one-celebrates-cross-partisan-volunteer-effort-in-montana-to-advance-ballot-measure-to-fight-corporate-and-dark-money-in-elections/
+    - https://www.movetoamend.org/election_integrity_initiative
+    logo_use: do_not_use_without_permission
+  - id: free_speech_for_people
+    name: Free Speech For People
+    url: https://freespeechforpeople.org/
+    description: National nonprofit working on election law through litigation, public campaigns and proposed
+      constitutional amendments, and tracking state resolutions calling for an amendment.
+    approach:
+    - amendment
+    - litigation
+    - organizing
+    position_on_amendment: supports
+    position_source: https://freespeechforpeople.org/state-resolutions-support-amending-constitution/
+    volunteer_url: null
+    get_involved_url: https://freespeechforpeople.org/take-action/
+    nonprofit_type: 501(c)(3)
+    sources:
+    - https://freespeechforpeople.org/
+    - https://freespeechforpeople.org/state-resolutions-support-amending-constitution/
+    logo_use: do_not_use_without_permission
+  - id: public_citizen
+    name: Public Citizen
+    url: https://www.citizen.org/
+    description: Consumer advocacy nonprofit with a lobbying arm and a research foundation; campaigns for
+      an amendment overturning Citizens United and publishes super PAC research.
+    approach:
+    - amendment
+    - research
+    - organizing
+    position_on_amendment: supports
+    position_source: https://www.citizen.org/topic/money-in-politics/
+    volunteer_url: null
+    nonprofit_type: null
+    nonprofit_note: Operates as Public Citizen Inc. (lobbying) and Public Citizen Foundation (research).
+      Site did not state 501(c) types.
+    sources:
+    - https://www.citizen.org/about/
+    - https://www.citizen.org/topic/money-in-politics/
+    - https://www.citizen.org/article/millionaires-and-billionaires-fuel-2026-super-pac-spending/
+    logo_use: do_not_use_without_permission
+  - id: brennan_center
+    name: Brennan Center for Justice
+    url: https://www.brennancenter.org/
+    description: Nonpartisan law and policy institute at NYU Law that researches and litigates on money
+      in politics, including small-donor public financing.
+    approach:
+    - research
+    - litigation
+    - public_financing
+    - disclosure
+    position_on_amendment: no_position
+    position_source: null
+    position_note: Calls for reversing the Court's campaign finance rulings over the long term. No endorsement
+      of a specific amendment found. Owner to confirm.
+    volunteer_url: null
+    nonprofit_type: null
+    sources:
+    - https://www.brennancenter.org/about
+    - https://www.brennancenter.org/our-work/research-reports/establish-small-donor-public-financing
+    - https://www.brennancenter.org/topics/money-politics/campaign-finance-courts
+    logo_use: do_not_use_without_permission
+  - id: campaign_legal_center
+    name: Campaign Legal Center
+    url: https://campaignlegal.org/
+    description: Nonpartisan organization that litigates and advocates on campaign finance and elections,
+      including defending Hawaii's corporate-spending law in court.
+    approach:
+    - litigation
+    - disclosure
+    - research
+    position_on_amendment: no_position
+    position_source: null
+    position_note: A 2015 CLC backgrounder for Issue One describes the hurdles of amending the Constitution
+      and takes no stated position. Owner to confirm.
+    volunteer_url: null
+    nonprofit_type: null
+    sources:
+    - https://campaignlegal.org/update/practical-reality-citizens-united-constitutional-amendment
+    - https://campaignlegal.org/cases-actions/defending-hawaiis-law-ending-corporate-spending-elections-grassroot-institute-hawaii
+    logo_use: do_not_use_without_permission
+  - id: issue_one
+    name: Issue One
+    url: https://issueone.org/
+    description: Crosspartisan political reform group founded in 2013 that lobbies Congress and builds coalitions
+      on anti-corruption and money-in-politics legislation.
+    approach:
+    - research
+    - organizing
+    position_on_amendment: no_position
+    position_source: null
+    position_note: Its about page names no amendment among its priorities.
+    volunteer_url: null
+    get_involved_url: https://issueone.org/get-involved/
+    nonprofit_type: null
+    sources:
+    - https://issueone.org/about/
+    logo_use: do_not_use_without_permission
+  - id: common_cause
+    name: Common Cause
+    url: https://www.commoncause.org/
+    description: Membership organization that works on elections and government accountability, and joined
+      the campaign for an amendment overturning Citizens United.
+    approach:
+    - amendment
+    - disclosure
+    - organizing
+    position_on_amendment: supports
+    position_source: https://commoncause.org/issues/money-in-politics/fighting-big-money/citizens-united
+    volunteer_url: null
+    nonprofit_type: null
+    sources:
+    - https://commoncause.org/issues/money-in-politics/fighting-big-money/citizens-united
+    - https://www.schiff.senate.gov/?p=10776
+    logo_use: do_not_use_without_permission
+  - id: represent_us
+    name: Represent.Us
+    url: https://represent.us/
+    description: Nonpartisan grassroots anti-corruption organization that mobilizes volunteers and local
+      action teams to pressure elected officials.
+    approach:
+    - organizing
+    position_on_amendment: no_position
+    position_source: null
+    position_note: Its home page states no position on an amendment.
+    volunteer_url: https://represent.us/volunteer/
+    nonprofit_type: null
+    sources:
+    - https://www.represent.us/
+    - https://represent.us/volunteer/
+    logo_use: do_not_use_without_permission
+  - id: move_to_amend
+    name: Move to Amend
+    url: https://www.movetoamend.org/
+    description: Coalition of organizations and individuals calling for a constitutional amendment that
+      rights belong to human beings only and that money is not speech.
+    approach:
+    - amendment
+    - organizing
+    position_on_amendment: supports
+    position_source: https://www.movetoamend.org/about
+    volunteer_url: https://www.movetoamend.org/volunteer
+    chapters_url: https://www.movetoamend.org/groups
+    nonprofit_type: null
+    sources:
+    - https://www.movetoamend.org/about
+    - https://www.movetoamend.org/volunteer
+    - https://www.movetoamend.org/groups
+    logo_use: do_not_use_without_permission
+  - id: aclu
+    name: American Civil Liberties Union (ACLU)
+    url: https://www.aclu.org/
+    description: National civil liberties organization. Opposes constitutional amendments limiting the First
+      Amendment, supports public financing of campaigns and carefully drawn disclosure rules.
+    approach:
+    - litigation
+    - public_financing
+    - disclosure
+    position_on_amendment: opposes
+    position_source: https://www.aclu.org/other/aclu-and-citizens-united
+    position_note: 'ACLU text: it "will firmly oppose any constitutional amendment that would limit the
+      free speech clause of the First Amendment" (March 27, 2012). Its campaign finance page says it "supports
+      a comprehensive and meaningful system of public financing". The phrase "small-donor" was not found
+      on the national pages reviewed; owner should confirm before we write "small-donor".'
+    volunteer_url: null
+    nonprofit_type: null
+    sources:
+    - https://www.aclu.org/other/aclu-and-citizens-united
+    - https://www.aclu.org/issues/free-speech/campaign-finance-reform
+    - https://assets.aclu.org/live/uploads/document/campaign_finance_statement_-_3_27_12_final_0.pdf
+    logo_use: do_not_use_without_permission
+
+state_actions:
+  # Keys are <corporate_powers>|<amendment_resolution>|<initiative_available>, matching data/manual/state_status.csv.
+  # Rules in actions.md produce every entry: one primary action each, plus secondaries.
+  actions:
+    support_enacted_law:
+      id: support_enacted_law
+      title: Support your state's corporate-powers law
+      why: Your state has already limited election spending by state-chartered entities, and new laws like
+        this face court challenges and implementation questions.
+      how:
+      - Read the law and any lawsuit against it on the legislature or attorney general site.
+      - Sign up for updates from a group defending or implementing it.
+      - Tell your state legislators, in your own words, whether you want it kept and enforced.
+      org_ids:
+      - campaign_legal_center
+      - transparent_election_initiative
+      - free_speech_for_people
+      official_link_type: state_legislature_bill_tracker
+    follow_court_challenge:
+      id: follow_court_challenge
+      title: Follow your state law's court challenge
+      why: Your state passed a corporate-powers law and it is being challenged in court, so the outcome depends
+        partly on public attention and legal defense.
+      how:
+      - Find the case name and status on a legal group's case page.
+      - Subscribe to updates from the groups defending the law.
+      - Ask your state legislators and attorney general's office, in your own words, where they stand.
+      org_ids:
+      - campaign_legal_center
+      - transparent_election_initiative
+      - brennan_center
+      official_link_type: state_legislature_bill_tracker
+    volunteer_initiative:
+      id: volunteer_initiative
+      title: Volunteer for your state's ballot initiative
+      why: Your state allows citizen initiatives and a corporate-powers measure is planned, and past efforts
+        were run largely by volunteers.
+      how:
+      - Find the initiative's sponsor and its current stage.
+      - Sign up through the sponsor or a partner group.
+      - Ask what is needed locally, such as collecting signatures or turning out voters.
+      org_ids:
+      - transparent_election_initiative
+      - move_to_amend
+      - represent_us
+      official_link_type: state_election_office
+    back_pending_bill:
+      id: back_pending_bill
+      title: Ask legislators to back the pending bill
+      why: A corporate-powers bill is pending in your state, and legislators hear from few constituents on
+        bills like this.
+      how:
+      - Look up the bill number and its committee in the state bill tracker.
+      - Call or write your state senator and representative, in your own words.
+      - Ask a local group when hearings are scheduled and whether public testimony is open.
+      org_ids:
+      - transparent_election_initiative
+      - campaign_legal_center
+      - free_speech_for_people
+      official_link_type: state_legislature_bill_tracker
+    ask_corporate_powers_bill:
+      id: ask_corporate_powers_bill
+      title: Ask legislators for a corporate-powers bill
+      why: Hawaii's Act 11 limits election spending through state corporate law, and legislators in other
+        states may not know of this approach.
+      how:
+      - Find your state legislators on the state legislature website.
+      - Ask whether they will introduce or support a bill like Hawaii's Act 11.
+      - Offer to be a constituent contact for a local group working on it.
+      org_ids:
+      - transparent_election_initiative
+      - campaign_legal_center
+      - brennan_center
+      official_link_type: state_legislature_bill_tracker
+    ask_amendment_resolution:
+      id: ask_amendment_resolution
+      title: Ask legislators to pass an amendment resolution
+      why: Your state has not yet passed a resolution calling for a constitutional amendment on money in elections,
+        while many other states have.
+      how:
+      - Find your state legislators on the state legislature website.
+      - Ask whether they will sponsor or vote for a resolution.
+      - Join a group that tracks the resolution and attends hearings.
+      org_ids:
+      - american_promise
+      - free_speech_for_people
+      - move_to_amend
+      - common_cause
+      - public_citizen
+      official_link_type: state_legislature_bill_tracker
+    ask_about_initiative:
+      id: ask_about_initiative
+      title: Ask groups about a state ballot initiative
+      why: Your state's voters can put initiatives on the ballot, as Montana's voters did with I-194.
+      how:
+      - Check your state election office for the initiative process and rules.
+      - Ask a local or national group whether an initiative is planned.
+      - Sign up to volunteer if one is.
+      org_ids:
+      - transparent_election_initiative
+      - move_to_amend
+      official_link_type: state_election_office
+    check_state_status:
+      id: check_state_status
+      title: Confirm where your state stands
+      why: Our data does not yet show your state's status, so check before contacting anyone.
+      how:
+      - Search your state legislature's bill tracker for 'corporate' and 'constitutional amendment' bills.
+      - Check the state-by-state resolution list from Free Speech For People.
+      - Ask a group below to confirm.
+      org_ids:
+      - free_speech_for_people
+      - american_promise
+      official_link_type: state_legislature_bill_tracker
+    call_congress:
+      id: call_congress
+      title: Call your members of Congress
+      why: Congress has the DISCLOSE Act and amendment resolutions before it, and the 120th Congress convenes
+        Jan 3, 2027.
+      how:
+      - Find your House member and two senators with the member contact links.
+      - Call the office, or request a meeting at a district event.
+      - Use the talking points below as a guide, in your own words.
+      org_ids:
+      - common_cause
+      - public_citizen
+      - issue_one
+      - campaign_legal_center
+      official_link_type: house_member_contact
+      official_link_types:
+      - house_member_contact
+      - senate_member_contact
+    join_org:
+      id: join_org
+      title: Join a group working on this
+      why: Organized volunteers can do things one caller cannot, such as running events and tracking bills.
+      how:
+      - Pick an organization that matches your preferred approach.
+      - Use its own volunteer or local-group page.
+      - Ask what local volunteers do now.
+      org_ids:
+      - american_promise
+      - move_to_amend
+      - represent_us
+      - transparent_election_initiative
+  situations:
+    enacted|yes|yes:
+      primary_action: support_enacted_law
+      secondary_actions: [call_congress, join_org]
+    enacted|yes|no:
+      primary_action: support_enacted_law
+      secondary_actions: [call_congress, join_org]
+    enacted|no|yes:
+      primary_action: support_enacted_law
+      secondary_actions: [call_congress, join_org]
+    enacted|no|no:
+      primary_action: support_enacted_law
+      secondary_actions: [call_congress, join_org]
+    passed_challenged|yes|yes:
+      primary_action: follow_court_challenge
+      secondary_actions: [call_congress, join_org]
+    passed_challenged|yes|no:
+      primary_action: follow_court_challenge
+      secondary_actions: [call_congress, join_org]
+    passed_challenged|no|yes:
+      primary_action: follow_court_challenge
+      secondary_actions: [call_congress, join_org]
+    passed_challenged|no|no:
+      primary_action: follow_court_challenge
+      secondary_actions: [call_congress, join_org]
+    pending_bill|yes|yes:
+      primary_action: back_pending_bill
+      secondary_actions: [join_org, call_congress]
+    pending_bill|yes|no:
+      primary_action: back_pending_bill
+      secondary_actions: [join_org, call_congress]
+    pending_bill|no|yes:
+      primary_action: back_pending_bill
+      secondary_actions: [join_org, call_congress]
+    pending_bill|no|no:
+      primary_action: back_pending_bill
+      secondary_actions: [join_org, call_congress]
+    planned_initiative|yes|yes:
+      primary_action: volunteer_initiative
+      secondary_actions: [call_congress, join_org]
+    planned_initiative|yes|no:
+      primary_action: ask_corporate_powers_bill
+      secondary_actions: [call_congress]
+    planned_initiative|no|yes:
+      primary_action: volunteer_initiative
+      secondary_actions: [call_congress, join_org]
+    planned_initiative|no|no:
+      primary_action: ask_amendment_resolution
+      secondary_actions: [ask_corporate_powers_bill, call_congress]
+    none|yes|yes:
+      primary_action: ask_corporate_powers_bill
+      secondary_actions: [ask_about_initiative, call_congress]
+    none|yes|no:
+      primary_action: ask_corporate_powers_bill
+      secondary_actions: [call_congress]
+    none|no|yes:
+      primary_action: ask_amendment_resolution
+      secondary_actions: [ask_corporate_powers_bill, ask_about_initiative, call_congress]
+    none|no|no:
+      primary_action: ask_amendment_resolution
+      secondary_actions: [ask_corporate_powers_bill, call_congress]
+    unknown|yes|yes:
+      primary_action: ask_corporate_powers_bill
+      secondary_actions: [ask_about_initiative, check_state_status, call_congress]
+    unknown|yes|no:
+      primary_action: ask_corporate_powers_bill
+      secondary_actions: [check_state_status, call_congress]
+    unknown|no|yes:
+      primary_action: ask_amendment_resolution
+      secondary_actions: [ask_corporate_powers_bill, ask_about_initiative, check_state_status, call_congress]
+    unknown|no|no:
+      primary_action: ask_amendment_resolution
+      secondary_actions: [ask_corporate_powers_bill, check_state_status, call_congress]
+
+# Facts for people to adapt in their own words. No letters or templates (see CLAUDE.md).
+talking_points:
+  - id: spending_scale
+    text: Candidates and outside groups together spent close to a record $12 billion in the 2026 midterms.
+    sources:
+    - https://www.aljazeera.com/news/2026/11/3/how-us-midterms-have-cost-a-record-12bn-as-cost-of-living-soars
+  - id: donor_concentration
+    text: Public Citizen found that 515 donors gave $4.2 billion, about 73% of all super PAC money, in 2026.
+    sources:
+    - https://www.citizen.org/article/millionaires-and-billionaires-fuel-2026-super-pac-spending/
+  - id: disclose_act
+    text: Ask whether your member will cosponsor and vote for the DISCLOSE Act, reintroduced in the 119th
+      Congress as S. 3991 in March 2026, when the 120th Congress convenes Jan 3, 2027.
+    sources:
+    - https://www.congress.gov/bill/119th-congress/senate-bill/3991/all-info
+    - https://pappas.house.gov/media/press-releases/pappas-whitehouse-reintroduce-updated-disclose-act-to-end-corrupting-influence-of-dark-money-in-american-elections
+  - id: amendment_resolution
+    text: Ask whether your member will back an amendment resolution on money in elections, such as the Citizens
+      Over Corporations Amendment introduced in September 2025. People disagree on this approach, and the
+      ACLU opposes it.
+    sources:
+    - https://www.schiff.senate.gov/?p=10776
+    - https://www.aclu.org/other/aclu-and-citizens-united
+  - id: state_corporate_powers
+    text: Hawaii's Act 11 (SB 2471), effective July 1, 2027, bars entities organized under Hawaii law from
+      spending money to influence elections or ballot measures. A federal lawsuit challenges it.
+    sources:
+    - https://mauinow.com/2026/05/15/governor-signs-bill-into-law-limiting-corporate-political-spending-in-hawai%ca%bbi/
+    - https://campaignlegal.org/cases-actions/defending-hawaiis-law-ending-corporate-spending-elections-grassroot-institute-hawaii
+  - id: montana
+    text: Montana voters considered I-194 in November 2026, and early returns showed about 67% yes. Confirm
+      final results, since a lawsuit has been reported.
+    sources:
+    - https://dailymontanan.com/2026/11/03/montana-favoring-initiative-seeking-to-limit-dark-money/
