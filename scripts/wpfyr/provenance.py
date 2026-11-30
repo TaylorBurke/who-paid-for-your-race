@@ -154,3 +154,36 @@ def extract_zip_member(zip_path: str | Path, member: str, out_dir: str | Path) -
         while chunk := src.read(CHUNK):
             dst.write(chunk)
     return out
+
+
+def record(
+    url: str,
+    dest: str | Path,
+    *,
+    license: str,
+    notes: str | None = None,
+    manifest_path: Path | None = None,
+) -> Path:
+    """Record provenance for a file that something other than `download()` wrote.
+
+    Used for API responses fetched with a key: the caller passes the URL with
+    the key already removed, and this refuses a URL that still carries one.
+    """
+    if not license:
+        raise ValueError("license/terms is required for every third-party source")
+    if "api_key=" in url.lower():
+        raise ValueError("refusing to record a URL that contains an api_key")
+    base = raw_dir()
+    key = _rel_key(dest, base)
+    target = base / key
+    manifest = load_manifest(manifest_path)
+    manifest["files"][key] = {
+        "url": url,
+        "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "bytes": target.stat().st_size,
+        "sha256": sha256_file(target),
+        "license": license,
+        "notes": notes,
+    }
+    _save_manifest(manifest, manifest_path)
+    return target

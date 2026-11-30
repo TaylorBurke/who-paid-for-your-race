@@ -1,0 +1,130 @@
+# Bills tracked for the congressional-positions table (ticket #11), 119th Congress (2025-2026).
+# Found by listing every H.J.Res., S.J.Res., H.R. and S. measure via the Congress.gov API and reading
+# the title and policy area of each match (retrieved 2026-11-30). 'amendment' = constitutional amendments
+# on election spending / Citizens United; 'disclose' = DISCLOSE Act versions.
+# Considered and excluded: H.R. 1999 'Disclose GIFT Act' (foreign gifts to universities, not campaign
+# finance); balanced-budget, term-limit, voting-age and citizenship amendments.
+# 120th Congress bills get new numbers in January 2027: see docs/data-sources.md for the refresh plan.
+# scope: election_spending | natural_persons_only (H.J.Res. 54, owner has not decided whether it counts in the
+# amendment group, so it is labelled separately) | disclose.
+bills:
+  - id: hjres54-119
+    group: amendment
+    scope: natural_persons_only
+    congress: 119
+    type: HJRES
+    number: 54
+    title: "Proposing an amendment to the Constitution of the United States providing that the rights protected and extended by the Constitution are the rights of natural persons only."
+    introduced: 2025-02-12
+    sponsor: "Rep. Jayapal, Pramila [D-WA-7]"
+    sponsor_bioguide_id: J000298
+    url: https://www.congress.gov/bill/119th-congress/house-joint-resolution/54
+    note: "Corporate personhood: provides that Constitution rights are for natural persons only. Counted as a Citizens United response; owner may drop."
+  - id: hjres119-119
+    group: amendment
+    scope: election_spending
+    congress: 119
+    type: HJRES
+    number: 119
+    title: "Proposing an amendment to the Constitution of the United States to set limits on Federal campaign contributions and spending, prohibit corporate spending in the political process, require Congress to develop a system of public campaign financing for all Federal candidates who qualify for the ballot, and allow the States to set reasonable limits on campaign contributions and spending in State and local elections, and for other purposes."
+    introduced: 2025-09-10
+    sponsor: "Rep. McGovern, James P. [D-MA-2]"
+    sponsor_bioguide_id: M000312
+    url: https://www.congress.gov/bill/119th-congress/house-joint-resolution/119
+    note: "Sept 2025 amendment setting contribution and spending limits, barring corporate political spending and requiring public financing (the Citizens Over Corporations Amendment named in actions.yaml, matched by date and content)."
+  - id: hjres121-119
+    group: amendment
+    scope: election_spending
+    congress: 119
+    type: HJRES
+    number: 121
+    title: "Proposing an amendment to the Constitution of the United States relating to contributions and expenditures intended to affect elections."
+    introduced: 2025-09-11
+    sponsor: "Rep. Scanlon, Mary Gay [D-PA-5]"
+    sponsor_bioguide_id: S001205
+    url: https://www.congress.gov/bill/119th-congress/house-joint-resolution/121
+    note: "Authorizes regulation of contributions and expenditures intended to affect elections. Same title as the Senate resolution S.J.Res. 43."
+  - id: hjres122-119
+    group: amendment
+    scope: election_spending
+    congress: 119
+    type: HJRES
+    number: 122
+    title: "Proposing an amendment to the Constitution of the United States relating to the authority of Congress and the States to regulate contributions and expenditures intended to affect elections and to enact public financing systems for political campaigns."
+    introduced: 2025-09-17
+    sponsor: "Rep. Neguse, Joe [D-CO-2]"
+    sponsor_bioguide_id: N000191
+    url: https://www.congress.gov/bill/119th-congress/house-joint-resolution/122
+    note: "Authority for Congress and the States to regulate contributions and expenditures and to enact public financing; same title as S.J.Res. 78."
+  - id: hjres191-119
+    group: amendment
+    scope: election_spending
+    congress: 119
+    type: HJRES
+    number: 191
+    title: "Proposing an amendment to the Constitution of the United States to provide that Congress and the States shall have certain authority to regulate and limit contributions and spending in campaigns for elections for public office, elections for public office, and ballot initiatives and referendums."
+    introduced: 2026-06-03
+    sponsor: "Rep. Barrett, Tom [R-MI-7]"
+    sponsor_bioguide_id: B001321
+    url: https://www.congress.gov/bill/119th-congress/house-joint-resolution/191
+    note: "Republican-sponsored amendment letting Congress and the States limit contributions and spending in campaigns and ballot measures."
+  - id: hjres221-119
+    group: amendment
+    scope: election_spending
+    congress: 119
+    type: HJRES
+    number: 221
+    title: "Proposing an amendment to the Constitution of the United States giving Congress power to regulate campaign contributions for Federal elections."
+    introduced: 2026-11-02
+    sponsor: "Rep. Scholten, Hillary J. [D-MI-3]"
+    sponsor_bioguide_id: S001221
+    url: https://www.congress.gov/bill/119th-congress/house-joint-resolution/221
+    note: "Gives Congress power to regulate campaign contributions for federal elections."
+  - id: sjres43-119
+    group: amendment
+    scope: election_spending
+    congress: 119
+    type: SJRES
+    number: 43
+    title: "A joint resolution proposing an amendment to the Constitution of the United States relating to contributions and expenditures intended to affect elections."
+    introduced: 2025-03-27
+    sponsor: "Sen. Shaheen, Jeanne [D-NH]"
+    sponsor_bioguide_id: S001181
+    url: https://www.congress.gov/bill/119th-congress/senate-joint-resolution/43
+    note: "Senate counterpart to H.J.Res. 121."
+  - id: sjres78-119
+    group: amendment
+    scope: election_spending
+    congress: 119
+    type: SJRES
+    number: 78
+    title: "A joint resolution proposing an amendment to the Constitution of the United States relating to the authority of Congress and the States to regulate contributions and expenditures intended to affect elections and to enact public financing systems for political campaigns."
+    introduced: 2025-09-17
+    sponsor: "Sen. Schiff, Adam B. [D-CA]"
+    sponsor_bioguide_id: S001150
+    url: https://www.congress.gov/bill/119th-congress/senate-joint-resolution/78
+    note: "Senate counterpart to H.J.Res. 122."
+  - id: hr7802-119
+    group: disclose
+    scope: disclose
+    congress: 119
+    type: HR
+    number: 7802
+    title: "DISCLOSE Act of 2026"
+    introduced: 2026-03-04
+    sponsor: "Rep. Pappas, Chris [D-NH-1]"
+    sponsor_bioguide_id: P000614
+    url: https://www.congress.gov/bill/119th-congress/house-bill/7802
+    note: "House DISCLOSE Act of 2026."
+  - id: s3991-119
+    group: disclose
+    scope: disclose
+    congress: 119
+    type: S
+    number: 3991
+    title: "DISCLOSE Act of 2026"
+    introduced: 2026-03-04
+    sponsor: "Sen. Whitehouse, Sheldon [D-RI]"
+    sponsor_bioguide_id: W000802
+    url: https://www.congress.gov/bill/119th-congress/senate-bill/3991
+    note: "Senate DISCLOSE Act of 2026."
