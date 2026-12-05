@@ -1,0 +1,181 @@
+{
+ "meta": {
+  "schema_version": "1.0",
+  "generated_at": "2026-12-04T00:00:00Z",
+  "data_as_of": {
+   "fec_bulk": "2026-11-30",
+   "fec_api": "2026-12-04",
+   "results": "2026-11-30",
+   "state_status": "2026-11-30"
+  },
+  "sources": [
+   {
+    "id": "fec_bulk",
+    "name": "Federal Election Commission bulk data (example)",
+    "url": "https://www.fec.gov/data/browse-data/?tab=bulk-data",
+    "retrieved": "2026-11-30",
+    "license": "Public domain (U.S. government work, FEC)"
+   },
+   {
+    "id": "results_wikipedia",
+    "name": "Wikipedia election results (example)",
+    "url": "https://en.wikipedia.org/wiki/2026_United_States_elections",
+    "retrieved": "2026-11-30",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "id": "census_adults",
+    "name": "U.S. Census Bureau population estimates (example)",
+    "url": "https://www.census.gov/programs-surveys/popest.html",
+    "retrieved": "2026-11-30",
+    "license": "Public domain (U.S. government work, Census)"
+   },
+   {
+    "id": "example_news",
+    "name": "Example news source",
+    "url": "https://example.com/story",
+    "retrieved": "2026-11-30",
+    "license": "Fact cited with attribution; text not reproduced"
+   }
+  ],
+  "methods": {
+   "pro_rata_receipts@1.0": {
+    "name": "Pro rata by committee receipts",
+    "version": "1.0",
+    "methodology_url": "/methodology#donor-attribution"
+   }
+  },
+  "example": true
+ },
+ "st": "ZZ",
+ "name": "Example State",
+ "voting_members": true,
+ "status": {
+  "amendment_resolution": "legislature",
+  "amendment_resolution_year": 2012,
+  "corporate_powers": "pending_bill",
+  "corporate_powers_detail": "Example bill, not real.",
+  "initiative_statute": "direct",
+  "initiative_constitutional": "none",
+  "legislature_next_session": "2027-01",
+  "notes": null,
+  "sources": [
+   "https://example.com/state-status"
+  ],
+  "last_verified": "2026-11-30"
+ },
+ "action": {
+  "situation": "pending_bill|yes|yes",
+  "primary": "back_pending_bill",
+  "secondary": [
+   "join_group",
+   "call_congress"
+  ]
+ },
+ "senators": [
+  {
+   "name": "Example Senator A",
+   "party": "Democratic",
+   "party_group": "D",
+   "chamber": "Senate",
+   "district": null,
+   "bioguide_id": null,
+   "incoming": true,
+   "next_election": 2032,
+   "status": "elected",
+   "positions": {
+    "amendment": "no_record",
+    "disclose": "cosponsor",
+    "amendment_scopes": [],
+    "bill_ids": [
+     "s3991-119"
+    ]
+   },
+   "contact_url": null
+  },
+  {
+   "name": "Example Senator B",
+   "party": "Republican",
+   "party_group": "R",
+   "chamber": "Senate",
+   "district": null,
+   "bioguide_id": null,
+   "incoming": false,
+   "next_election": 2032,
+   "status": "continuing",
+   "positions": {
+    "amendment": "no_record",
+    "disclose": "cosponsor",
+    "amendment_scopes": [],
+    "bill_ids": [
+     "s3991-119"
+    ]
+   },
+   "contact_url": null
+  }
+ ],
+ "senate_races": [
+  "ZZ-S2"
+ ],
+ "districts": [
+  {
+   "race_id": "ZZ-01",
+   "district": "01",
+   "at_large": false,
+   "member": {
+    "name": "Example Representative 1",
+    "party": "Republican",
+    "party_group": "R",
+    "chamber": "House",
+    "district": "01",
+    "bioguide_id": null,
+    "incoming": false,
+    "next_election": 2028,
+    "status": "elected",
+    "positions": {
+     "amendment": "no_record",
+     "disclose": "cosponsor",
+     "amendment_scopes": [],
+     "bill_ids": [
+      "s3991-119"
+     ]
+    },
+    "contact_url": null
+   },
+   "outside_total": 0
+  },
+  {
+   "race_id": "ZZ-02",
+   "district": "02",
+   "at_large": false,
+   "member": null,
+   "outside_total": 800000
+  },
+  {
+   "race_id": "ZZ-03",
+   "district": "03",
+   "at_large": false,
+   "member": {
+    "name": "Example Representative 3",
+    "party": "Democratic",
+    "party_group": "D",
+    "chamber": "House",
+    "district": "03",
+    "bioguide_id": null,
+    "incoming": true,
+    "next_election": 2028,
+    "status": "elected",
+    "positions": {
+     "amendment": "no_record",
+     "disclose": "cosponsor",
+     "amendment_scopes": [],
+     "bill_ids": [
+      "s3991-119"
+     ]
+    },
+    "contact_url": null
+   },
+   "outside_total": 0
+  }
+ ]
+}

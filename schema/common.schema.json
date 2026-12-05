@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wpfyr.invalid/schema/common.schema.json",
+  "title": "Shared definitions for the page's data files",
+  "description": "See docs/data-contract.md. Money is whole US dollars. Shares are 0 to 1. Dates are ISO 8601.",
+  "$defs": {
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]+$" },
+    "date": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "datetime": { "type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$" },
+    "state": { "type": "string", "pattern": "^[A-Z]{2}$", "description": "USPS code. 50 states and DC have state files; territories appear only in ZIP shards." },
+    "district": { "type": "string", "pattern": "^[0-9]{2}$", "description": "Two digits; 00 for at-large states; 98 for places with no voting member (DC and territories), as in the Census crosswalk." },
+    "race_id": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}-([0-9]{2}|S[123])$",
+      "description": "House: <ST>-<NN> (OK-01, WY-00). Senate: <ST>-S<class> (OK-S2); the 2026 Florida and Ohio specials are FL-S3 and OH-S3."
+    },
+    "usd": { "type": "integer", "description": "Whole US dollars, rounded half away from zero. Can be negative only where noted (net refunds)." },
+    "usd_nonneg": { "type": "integer", "minimum": 0 },
+    "share": { "type": "number", "minimum": 0, "maximum": 1 },
+    "source_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "method_id": { "type": "string", "pattern": "^[a-z0-9_]+@[0-9]+(\\.[0-9]+)*$", "description": "<method name>@<version>, a key of meta.methods." },
+    "estimate_usd": {
+      "type": "object",
+      "description": "A derived dollar figure. The UI must show an 'estimate' badge linking to the method.",
+      "properties": {
+        "value": { "$ref": "#/$defs/usd" },
+        "estimate": { "const": true },
+        "method": { "$ref": "#/$defs/method_id" }
+      },
+      "required": ["value", "estimate", "method"],
+      "additionalProperties": false
+    },
+    "estimate_share": {
+      "type": "object",
+      "properties": {
+        "value": { "$ref": "#/$defs/share" },
+        "estimate": { "const": true },
+        "method": { "$ref": "#/$defs/method_id" }
+      },
+      "required": ["value", "estimate", "method"],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/source_id" },
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https://" },
+        "retrieved": { "$ref": "#/$defs/date" },
+        "license": { "type": "string", "minLength": 1 }
+      },
+      "required": ["id", "name", "url", "retrieved", "license"],
+      "additionalProperties": false
+    },
+    "method": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "methodology_url": { "type": "string", "pattern": "^(/[^/]|https://)", "description": "Site-relative path or https URL, e.g. /methodology#donor-attribution" }
+      },
+      "required": ["name", "version", "methodology_url"],
+      "additionalProperties": false
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "schema_version": { "$ref": "#/$defs/schema_version" },
+        "generated_at": { "$ref": "#/$defs/datetime" },
+        "data_as_of": {
+          "type": "object",
+          "description": "Snapshot date per input, e.g. fec_bulk, fec_api, results, state_status. Shown in the footer.",
+          "additionalProperties": { "$ref": "#/$defs/date" }
+        },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+        "methods": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/method_id" },
+          "additionalProperties": { "$ref": "#/$defs/method" }
+        },
+        "example": { "const": true, "description": "Set only on the synthetic files in schema/examples/. Never in site/data/." }
+      },
+      "required": ["schema_version", "generated_at", "data_as_of", "sources", "methods"],
+      "additionalProperties": false
+    },
+    "party": {
+      "type": ["string", "null"],
+      "description": "Party label as recorded in the results data (Democratic, Republican, Libertarian, Independent, ...). Displayed as is."
+    },
+    "party_group": {
+      "enum": ["D", "R", "other"],
+      "description": "For layout and colour slots only: Democratic (incl. DFL, Democratic-NPL) = D, Republican = R, everything else = other. D and R get the same treatment."
+    },
+    "position": {
+      "enum": ["sponsor", "cosponsor", "undecided", "no_record", "not_in_119th"],
+      "description": "From data/processed/member_positions.csv. no_record means no sponsorship found, not opposition."
+    },
+    "member": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "party": { "$ref": "#/$defs/party" },
+        "party_group": { "$ref": "#/$defs/party_group" },
+        "chamber": { "enum": ["House", "Senate"] },
+        "district": { "anyOf": [{ "$ref": "#/$defs/district" }, { "type": "null" }] },
+        "bioguide_id": { "type": ["string", "null"], "pattern": "^[A-Z][0-9]{6}$" },
+        "incoming": { "type": "boolean", "description": "True when newly elected to the 120th Congress." },
+        "next_election": { "type": ["integer", "null"] },
+        "status": { "enum": ["elected", "continuing", "pending_runoff", "uncalled"] },
+        "positions": {
+          "type": "object",
+          "properties": {
+            "amendment": { "$ref": "#/$defs/position" },
+            "disclose": { "$ref": "#/$defs/position" },
+            "amendment_scopes": {
+              "type": "array",
+              "items": { "enum": ["election_spending", "natural_persons_only"] },
+              "uniqueItems": true,
+              "description": "Scopes of the amendment bills the member sponsored or cosponsored."
+            },
+            "bill_ids": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["amendment", "disclose"],
+          "additionalProperties": false
+        },
+        "contact_url": { "type": ["string", "null"], "pattern": "^https://" }
+      },
+      "required": ["name", "party", "party_group", "chamber", "status", "positions"],
+      "additionalProperties": false
+    }
+  }
+}

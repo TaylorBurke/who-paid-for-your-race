@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wpfyr.invalid/schema/state.schema.json",
+  "title": "site/data/states/<ST>.json",
+  "description": "One file per state and DC. Loaded after a ZIP lookup: state status, the one primary action, senators, the state's 2026 Senate race(s) and its districts. Budget: 20 KB gzipped.",
+  "$defs": {
+    "amendment_resolution": {
+      "enum": ["none", "legislature", "ballot", "both"],
+      "description": "How the state has called for a constitutional amendment (state_status.csv)."
+    },
+    "corporate_powers": {
+      "enum": ["none", "pending_bill", "planned_initiative", "passed_challenged", "enacted", "unknown"],
+      "description": "Status of a state law limiting corporate election spending through corporate charters (state_status.csv, actions.md)."
+    },
+    "initiative": { "enum": ["none", "direct", "indirect", "direct_and_indirect", "indirect_currently_invalid"] }
+  },
+  "type": "object",
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/meta" },
+    "st": { "$ref": "common.schema.json#/$defs/state" },
+    "name": { "type": "string" },
+    "voting_members": {
+      "type": "boolean",
+      "description": "False for DC: it has a non-voting House delegate and no senators. The page shows a note instead of Senate races."
+    },
+    "status": {
+      "type": "object",
+      "properties": {
+        "amendment_resolution": { "$ref": "#/$defs/amendment_resolution" },
+        "amendment_resolution_year": { "type": ["integer", "null"] },
+        "corporate_powers": { "$ref": "#/$defs/corporate_powers" },
+        "corporate_powers_detail": { "type": ["string", "null"] },
+        "initiative_statute": { "$ref": "#/$defs/initiative" },
+        "initiative_constitutional": { "$ref": "#/$defs/initiative" },
+        "legislature_next_session": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "notes": { "type": ["string", "null"] },
+        "sources": { "type": "array", "items": { "type": "string", "pattern": "^https://" }, "minItems": 1 },
+        "last_verified": { "$ref": "common.schema.json#/$defs/date" }
+      },
+      "required": ["amendment_resolution", "corporate_powers", "initiative_statute", "initiative_constitutional", "sources", "last_verified"],
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "description": "Resolved from the actions.md decision table. Ids refer to national.json actions.library.",
+      "properties": {
+        "situation": { "type": "string", "pattern": "^[a-z_]+\\|(yes|no)\\|(yes|no)$" },
+        "primary": { "type": "string" },
+        "secondary": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["situation", "primary", "secondary"],
+      "additionalProperties": false
+    },
+    "senators": {
+      "type": "array",
+      "description": "The two senators of the 120th Congress (projected until it is sworn in on 2027-01-03). Empty for DC.",
+      "maxItems": 2,
+      "items": { "$ref": "common.schema.json#/$defs/member" }
+    },
+    "senate_races": {
+      "type": "array",
+      "description": "2026 Senate races in this state: zero, one, or two (a special). Each has a races/<id>.json file.",
+      "maxItems": 2,
+      "items": { "$ref": "common.schema.json#/$defs/race_id" }
+    },
+    "districts": {
+      "type": "array",
+      "description": "Every House district under the 2026 maps, with a summary for pickers and lists. Empty for DC (its delegate race is not in the results data).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "race_id": { "$ref": "common.schema.json#/$defs/race_id" },
+          "district": { "$ref": "common.schema.json#/$defs/district" },
+          "at_large": { "type": "boolean" },
+          "member": { "anyOf": [{ "$ref": "common.schema.json#/$defs/member" }, { "type": "null" }], "description": "Null while the race is uncalled or in a runoff." },
+          "outside_total": { "$ref": "common.schema.json#/$defs/usd", "description": "Independent expenditures in the race, all candidates, for sorting and the state overview." }
+        },
+        "required": ["race_id", "district", "at_large", "member", "outside_total"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["meta", "st", "name", "voting_members", "status", "action", "senators", "senate_races", "districts"],
+  "additionalProperties": false
+}

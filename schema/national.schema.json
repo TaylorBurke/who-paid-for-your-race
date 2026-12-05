@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wpfyr.invalid/schema/national.schema.json",
+  "title": "site/data/national.json",
+  "description": "Loaded on first paint: headline facts, concentration figures (the 515 section), the state status map and the action library. Budget: 50 KB gzipped.",
+  "type": "object",
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/meta" },
+    "headline": {
+      "type": "array",
+      "description": "From data/manual/headline_facts.yaml, the facts the page shows.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string", "description": "Short label for the page (our wording)." },
+          "value": { "type": "number" },
+          "unit": { "enum": ["USD", "percent", "donors", "count"] },
+          "kind": {
+            "enum": ["tally", "projection", "estimate"],
+            "description": "tally = money already reported; projection = a forecast of the full cycle; estimate = our derived figure (needs method)."
+          },
+          "method": { "$ref": "common.schema.json#/$defs/method_id" },
+          "as_of": { "$ref": "common.schema.json#/$defs/date" },
+          "source": { "$ref": "common.schema.json#/$defs/source_id" }
+        },
+        "required": ["id", "label", "value", "unit", "kind", "as_of", "source"],
+        "if": { "properties": { "kind": { "const": "estimate" } } },
+        "then": { "required": ["method"] },
+        "additionalProperties": false
+      }
+    },
+    "concentration": {
+      "type": "object",
+      "description": "Our own figures from FEC data (ticket #18). Super PAC = committee types O, U, V, W in the 2026 cycle.",
+      "properties": {
+        "super_pac_receipts": { "$ref": "common.schema.json#/$defs/usd_nonneg", "description": "Denominator: total reported receipts of all super PACs (FEC summary), not just itemized." },
+        "from_1m_donors": {
+          "type": "object",
+          "properties": {
+            "amount": { "$ref": "common.schema.json#/$defs/usd_nonneg" },
+            "share": { "$ref": "common.schema.json#/$defs/share" },
+            "donor_count": { "type": "integer", "minimum": 0 }
+          },
+          "required": ["amount", "share", "donor_count"],
+          "additionalProperties": false
+        },
+        "itemized_donor_count": { "type": "integer", "minimum": 0, "description": "Distinct resolved donors with itemized gifts to super PACs." },
+        "top_donor_shares": {
+          "type": "object",
+          "properties": {
+            "top10": { "$ref": "common.schema.json#/$defs/share" },
+            "top50": { "$ref": "common.schema.json#/$defs/share" },
+            "top100": { "$ref": "common.schema.json#/$defs/share" }
+          },
+          "required": ["top10", "top50", "top100"],
+          "additionalProperties": false
+        },
+        "single_donor_majority_pacs": { "type": "integer", "minimum": 0, "description": "Super PACs with over half of receipts from one resolved donor." },
+        "undisclosed_share": { "$ref": "common.schema.json#/$defs/estimate_share" },
+        "by_party_group": {
+          "type": "array",
+          "description": "The same figures split by the party of the candidates the money supported or opposed. One entry per party_group, always all three, same fields.",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "properties": {
+              "party_group": { "$ref": "common.schema.json#/$defs/party_group" },
+              "outside_support": { "$ref": "common.schema.json#/$defs/usd" },
+              "outside_oppose": { "$ref": "common.schema.json#/$defs/usd" },
+              "from_1m_donors_share": { "$ref": "common.schema.json#/$defs/estimate_share" },
+              "undisclosed_share": { "$ref": "common.schema.json#/$defs/estimate_share" }
+            },
+            "required": ["party_group", "outside_support", "outside_oppose", "from_1m_donors_share", "undisclosed_share"],
+            "additionalProperties": false
+          }
+        },
+        "comparison": {
+          "type": "array",
+          "description": "Published figures we compare against (e.g. Public Citizen's 515 donors). Shown as theirs, not ours.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "headline_id": { "type": "string" },
+              "note": { "type": "string", "description": "Why the numbers differ (snapshot date, definitions)." }
+            },
+            "required": ["headline_id", "note"],
+            "additionalProperties": false
+          }
+        },
+        "source": { "$ref": "common.schema.json#/$defs/source_id" }
+      },
+      "required": ["super_pac_receipts", "from_1m_donors", "itemized_donor_count", "top_donor_shares", "single_donor_majority_pacs", "undisclosed_share", "by_party_group", "source"],
+      "additionalProperties": false
+    },
+    "unit_chart": {
+      "type": "object",
+      "description": "Data for the 515 unit chart (#27). Each mark stands for mark_usd of super PAC receipts.",
+      "properties": {
+        "mark_usd": { "$ref": "common.schema.json#/$defs/usd_nonneg" },
+        "marks_total": { "type": "integer", "minimum": 1 },
+        "marks_from_1m_donors": { "type": "integer", "minimum": 0 },
+        "donors_1m": { "type": "integer", "minimum": 0 },
+        "donors_all": { "type": "integer", "minimum": 0 },
+        "us_adults": { "type": "integer", "minimum": 0, "description": "Census estimate, for the honest-scale step." },
+        "us_adults_source": { "$ref": "common.schema.json#/$defs/source_id" },
+        "text": { "type": "string", "description": "The key sentence for screen readers." }
+      },
+      "required": ["mark_usd", "marks_total", "marks_from_1m_donors", "donors_1m", "donors_all", "us_adults", "us_adults_source", "text"],
+      "additionalProperties": false
+    },
+    "states": {
+      "type": "array",
+      "description": "One row per state and DC (51) for the map (#31). Full detail is in states/<ST>.json.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "st": { "$ref": "common.schema.json#/$defs/state" },
+          "name": { "type": "string" },
+          "amendment_resolution": { "$ref": "state.schema.json#/$defs/amendment_resolution" },
+          "corporate_powers": { "$ref": "state.schema.json#/$defs/corporate_powers" },
+          "initiative": { "type": "boolean", "description": "Citizens can put a statute or amendment on the ballot (direct or indirect)." },
+          "tile": {
+            "type": "array",
+            "prefixItems": [{ "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 0 }],
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "[column, row] in the tile grid map."
+          }
+        },
+        "required": ["st", "name", "amendment_resolution", "corporate_powers", "initiative", "tile"],
+        "additionalProperties": false
+      }
+    },
+    "state_status_last_verified": { "$ref": "common.schema.json#/$defs/date" },
+    "actions": {
+      "type": "object",
+      "description": "From data/manual/actions.yaml after owner sign-off: organizations, the action library and talking points. States pick from it by id.",
+      "properties": {
+        "organizations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "url": { "type": "string", "pattern": "^https://" },
+              "description": { "type": "string" },
+              "approach": { "type": "array", "items": { "enum": ["amendment", "state_corporate_powers", "disclosure", "public_financing", "litigation", "research", "organizing"] } },
+              "position_on_amendment": { "enum": ["supports", "opposes", "no_position"] },
+              "volunteer_url": { "type": ["string", "null"], "pattern": "^https://" }
+            },
+            "required": ["id", "name", "url", "description", "approach", "position_on_amendment"],
+            "additionalProperties": false
+          }
+        },
+        "library": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "why": { "type": "string" },
+              "how": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 4 },
+              "org_ids": { "type": "array", "items": { "type": "string" } },
+              "official_link_types": { "type": "array", "items": { "enum": ["state_legislature_bill_tracker", "state_election_office", "house_member_contact", "senate_member_contact"] } }
+            },
+            "required": ["title", "why", "how", "org_ids", "official_link_types"],
+            "additionalProperties": false
+          }
+        },
+        "talking_points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "text": { "type": "string" },
+              "sources": { "type": "array", "items": { "type": "string", "pattern": "^https://" }, "minItems": 1 }
+            },
+            "required": ["id", "text", "sources"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["organizations", "library", "talking_points"],
+      "additionalProperties": false
+    },
+    "zip_shard_digits": { "const": 3, "description": "ZIP shards are keyed by the first 3 digits." }
+  },
+  "required": ["meta", "headline", "concentration", "unit_chart", "states", "state_status_last_verified", "actions", "zip_shard_digits"],
+  "additionalProperties": false
+}

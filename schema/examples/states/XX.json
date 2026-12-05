@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "schema_version": "1.0",
+  "generated_at": "2026-12-04T00:00:00Z",
+  "data_as_of": {
+   "fec_bulk": "2026-11-30",
+   "fec_api": "2026-12-04",
+   "results": "2026-11-30",
+   "state_status": "2026-11-30"
+  },
+  "sources": [
+   {
+    "id": "fec_bulk",
+    "name": "Federal Election Commission bulk data (example)",
+    "url": "https://www.fec.gov/data/browse-data/?tab=bulk-data",
+    "retrieved": "2026-11-30",
+    "license": "Public domain (U.S. government work, FEC)"
+   },
+   {
+    "id": "results_wikipedia",
+    "name": "Wikipedia election results (example)",
+    "url": "https://en.wikipedia.org/wiki/2026_United_States_elections",
+    "retrieved": "2026-11-30",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "id": "census_adults",
+    "name": "U.S. Census Bureau population estimates (example)",
+    "url": "https://www.census.gov/programs-surveys/popest.html",
+    "retrieved": "2026-11-30",
+    "license": "Public domain (U.S. government work, Census)"
+   },
+   {
+    "id": "example_news",
+    "name": "Example news source",
+    "url": "https://example.com/story",
+    "retrieved": "2026-11-30",
+    "license": "Fact cited with attribution; text not reproduced"
+   }
+  ],
+  "methods": {
+   "pro_rata_receipts@1.0": {
+    "name": "Pro rata by committee receipts",
+    "version": "1.0",
+    "methodology_url": "/methodology#donor-attribution"
+   }
+  },
+  "example": true
+ },
+ "st": "XX",
+ "name": "Example District (like DC: delegate only)",
+ "voting_members": false,
+ "status": {
+  "amendment_resolution": "none",
+  "amendment_resolution_year": 2012,
+  "corporate_powers": "none",
+  "corporate_powers_detail": "Example bill, not real.",
+  "initiative_statute": "direct",
+  "initiative_constitutional": "none",
+  "legislature_next_session": "2027-01",
+  "notes": null,
+  "sources": [
+   "https://example.com/state-status"
+  ],
+  "last_verified": "2026-11-30"
+ },
+ "action": {
+  "situation": "none|no|yes",
+  "primary": "pass_amendment_resolution",
+  "secondary": [
+   "call_congress"
+  ]
+ },
+ "senators": [],
+ "senate_races": [],
+ "districts": []
+}
