@@ -260,7 +260,8 @@ def test_merge_reports_rows_dropped_per_rule():
     st = {}
     m = merge_sources(bulk, normalise_efile(rows, "2026-11-30"), superseded_filings(allr), st)
     assert st == {"bulk_superseded": 1, "api_superseded": 1, "api_duplicate_lines": 0,
-                  "api_same_line_in_bulk": 0, "api_older_than_bulk": 1, "api_same_transaction_in_bulk": 0}
+                  "api_same_line_in_bulk": 0, "api_older_than_bulk": 1, "api_same_transaction_in_bulk": 0,
+                  "api_no_tid_filing_in_bulk": 0, "api_no_tid_kept": 0}
     assert sorted(m["amount"].to_list()) == [5.0, 6.0]
 
 
@@ -353,3 +354,178 @@ def test_redact_strips_key_from_urls():
     from wpfyr.fec_api import redact
     assert redact("u?api_key=SECRET&a=1") == "u?api_key=REDACTED&a=1"
     assert "SECRET" not in redact(RuntimeError("bad https://h/?a=1&api_key=SECRET"))
+
+
+# ---- review panel 2026-12-04 (PR #49) ----
+
+def _top(*cids):
+    return pl.DataFrame({"committee_id": list(cids), "committee_name": list(cids), "ie_amount": [1.0] * len(cids)})
+
+
+@pytest.mark.parametrize("itemized,status", [("990", "pass"), ("1010", "pass"), ("989", "fail"), ("1011", "fail")])
+def test_coverage_tolerance_boundary_is_inclusive(itemized, status):
+    recs = normalise_receipts(stream_filter(stream(row("C1", amt=itemized)), ["C1"]), "indiv", "2026-11-30")
+    c = coverage(_top("C1"), recs, parse_webk(webk_line("C1", 1000, 0).encode())).row(0, named=True)
+    assert c["status"] == status, c["pct_gap"]
+
+
+def test_coverage_implied_unitemized_floors_at_zero_and_itemized_only_gap():
+    # itemized persons (700) exceed reported individual contributions (500): implied is 0, not -200
+    recs = normalise_receipts(stream_filter(stream(row("C1", amt="700")), ["C1"]), "indiv", "2026-11-30")
+    c = coverage(_top("C1"), recs, parse_webk(webk_line("C1", 1000, 500).encode())).row(0, named=True)
+    assert c["implied_unitemized"] == 0 and c["unexplained"] == 300
+    assert c["pct_gap_itemized_only"] == pytest.approx(0.3)
+    # with a real implied term, the itemized-only gap shows what it covered
+    c = coverage(_top("C1"), recs, parse_webk(webk_line("C1", 1000, 1000).encode())).row(0, named=True)
+    assert c["implied_unitemized"] == 300 and c["status"] == "pass"
+    assert c["pct_gap_itemized_only"] == pytest.approx(0.3)
+
+
+def test_top_spenders_outlier_cutoff_boundary():
+    ie = pl.DataFrame({"committee_id": ["A", "B"], "committee_name": ["A", "B"],
+                       "amount": [100_000_000.0, 99_999_999.0]})
+    # lines of $100M or more are left out; one dollar less is kept
+    assert top_spenders(ie, 50)["committee_id"].to_list() == ["B"]
+
+
+def test_normalise_filings_marks_superseded_for_any_committee():
+    # Real shape, C00928374 on 2026-12-04: 1982850 (12P) amended by 2056808; F24s ignored.
+    from wpfyr.fec_receipts import normalise_filings, superseded_filings
+    rows = [
+        {"committee_id": "C1", "file_number": 2056808, "form_type": "F3X", "most_recent": True,
+         "amendment_chain": [1982850, 2056808], "coverage_start_date": "2026-04-01T00:00:00",
+         "coverage_end_date": "2026-06-03T00:00:00"},
+        {"committee_id": "C1", "file_number": 1982850, "form_type": "F3X", "most_recent": False,
+         "amendment_chain": [1982850], "coverage_start_date": "2026-04-01", "coverage_end_date": "2026-06-03"},
+        {"committee_id": "C1", "file_number": 2027566, "form_type": "F3X", "most_recent": True,
+         "amendment_chain": [2027566], "coverage_start_date": "2026-07-01", "coverage_end_date": "2026-09-30"},
+        {"committee_id": "C1", "file_number": 1986344, "form_type": "F24", "most_recent": True,
+         "amendment_chain": [1986344]},
+        {"committee_id": "C1", "file_number": None, "form_type": "FRQ"},
+    ]
+    f = normalise_filings(rows)
+    assert sorted(f["filing_id"].to_list()) == [1982850, 2027566, 2056808]
+    assert f.filter(pl.col("filing_id") == 2056808)["coverage_start"].item() == "2026-04-01"
+    assert superseded_filings(f).rows() == [("C1", 1982850)]
+    assert normalise_filings([]).height == 0 and superseded_filings(normalise_filings([])).height == 0
+
+
+def test_pull_decision():
+    from wpfyr.fec_receipts import pull_decision
+    assert pull_decision(None, 10) == (False, "no efile count (404 or empty answer)")
+    assert pull_decision(11, 10) == (False, "skipped: 11 efile lines (> 10)")
+    assert pull_decision(10, 10) == (True, None)
+
+
+def test_merge_api_rows_without_transaction_id():
+    from wpfyr.fec_receipts import merge_sources, normalise_efile
+    bulk = bulk_df([("C1", "T1", 10, 1, 500)])
+    rows = [efile_row("C1", None, 10, 500.0), efile_row("C1", None, 30, 70.0, start="2026-04-01", end="2026-04-30")]
+    st = {}
+    m = merge_sources(bulk, normalise_efile(rows, "2026-12-04"), None, st)
+    assert sorted(m["amount"].to_list()) == [70.0, 500.0]
+    assert st["api_no_tid_filing_in_bulk"] == 1 and st["api_no_tid_kept"] == 1
+
+
+def test_amended_bulk_filings_accepts_timestamp_coverage():
+    from wpfyr.fec_receipts import amended_bulk_filings, normalise_efile
+    bulk = bulk_df([("C1", "T1", 10, 1, 750_000)])
+    rows = [efile_row("C1", "T1", 20, 750_000.0, start="2026-01-01T00:00:00", end="2026-03-31T00:00:00")]
+    assert amended_bulk_filings(bulk, normalise_efile(rows, "2026-12-04")).rows() == [("C1", 10)]
+
+
+def test_load_receipts_without_api_file(tmp_path):
+    from wpfyr.fec_receipts import RECEIPT_FILES, load_receipts
+    b = bulk_df([("C1", "T1", 10, 1, 5), ("C1", "T2", 11, 2, 7)])
+    b.write_parquet(tmp_path / RECEIPT_FILES["individual"])
+    b.head(0).write_parquet(tmp_path / RECEIPT_FILES["committee"])
+    out = load_receipts(tmp_path)
+    assert out.height == 2 and set(out["origin"]) == {"bulk"}
+    pl.DataFrame({"committee_id": ["C1"], "filing_id": [10]}).write_parquet(tmp_path / RECEIPT_FILES["superseded"])
+    assert load_receipts(tmp_path)["amount"].to_list() == [7.0]
+
+
+class _Resp:
+    def __init__(self, body):
+        self.body = body
+    def read(self):
+        return self.body
+    def __enter__(self):
+        return self
+    def __exit__(self, *a):
+        return False
+
+
+def _api(tmp_path, monkeypatch, answers):
+    """FecApi with urlopen replaced by a script of answers (bytes, or an int HTTP code)."""
+    import urllib.error
+    from wpfyr import fec_api
+    monkeypatch.setenv("WPFYR_RAW_DIR", str(tmp_path))
+    monkeypatch.setattr(fec_api.time, "sleep", lambda s: None)
+    calls = []
+
+    def fake(req, timeout=None):
+        calls.append(req.full_url)
+        a = answers.pop(0)
+        if isinstance(a, int):
+            raise urllib.error.HTTPError(req.full_url, a, "x", {}, None)
+        return _Resp(a)
+    monkeypatch.setattr(fec_api.urllib.request, "urlopen", fake)
+    return fec_api.FecApi(key="SECRETKEY", min_interval=0), calls
+
+
+def test_api_get_retries_429_5xx_and_non_json(tmp_path, monkeypatch):
+    api, calls = _api(tmp_path, monkeypatch, [429, 503, b"<html>maintenance</html>", b'{"results": [1]}'])
+    assert api.get("/x", {"a": 1}) == {"results": [1]} and len(calls) == 4
+    assert api.get("/x", {"a": 1}) == {"results": [1]} and len(calls) == 4  # cached now
+
+
+def test_api_get_gives_up_and_redacts_key(tmp_path, monkeypatch):
+    api, _ = _api(tmp_path, monkeypatch, [500, 500, 500, 500])
+    with pytest.raises(RuntimeError) as e:
+        api.get("/x")
+    assert "SECRETKEY" not in str(e.value) and "REDACTED" in str(e.value)
+    api, _ = _api(tmp_path, monkeypatch, [b"nope"] * 4)
+    with pytest.raises(RuntimeError, match="non-JSON") as e:
+        api.get("/y")
+    assert "SECRETKEY" not in str(e.value)
+
+
+def test_api_get_404_is_empty_and_not_cached(tmp_path, monkeypatch):
+    from wpfyr.fec_api import cache_path
+    api, calls = _api(tmp_path, monkeypatch, [404, b'{"results": [2]}'])
+    assert api.get("/x") == {"results": [], "pagination": {}}
+    assert not cache_path("/x", {}).exists()
+    assert api.get("/x") == {"results": [2]} and len(calls) == 2
+
+
+def test_api_get_use_cache_false_refetches_and_does_not_store(tmp_path, monkeypatch):
+    from wpfyr.fec_api import cache_path
+    api, calls = _api(tmp_path, monkeypatch, [b'{"v": 1}', b'{"v": 2}'])
+    assert api.get("/x") == {"v": 1}
+    assert api.get("/x", use_cache=False) == {"v": 2} and len(calls) == 2
+    assert not cache_path("/x", {}).exists()
+
+
+def test_api_needs_key(monkeypatch):
+    from wpfyr.fec_api import FecApi
+    monkeypatch.delenv("FEC_API_KEY", raising=False)
+    with pytest.raises(RuntimeError, match="FEC_API_KEY"):
+        FecApi()
+
+
+def test_superseded_original_kept_when_its_replacement_is_not_in_the_data():
+    from wpfyr.fec_receipts import normalise_filings, replaced_in_data, superseded_filings
+    f = normalise_filings([
+        {"committee_id": "C1", "file_number": 20, "form_type": "F3X", "most_recent": True, "amendment_chain": [10, 20],
+         "coverage_start_date": "2026-04-01", "coverage_end_date": "2026-06-30"},
+        {"committee_id": "C1", "file_number": 10, "form_type": "F3X", "most_recent": False, "amendment_chain": [10],
+         "coverage_start_date": "2026-04-01", "coverage_end_date": "2026-06-30"},
+    ])
+    sup = superseded_filings(f)
+    only_original = pl.DataFrame({"committee_id": ["C1"], "filing_id": [10]})
+    drop, kept = replaced_in_data(sup, f, only_original)
+    assert drop.height == 0 and kept.rows() == [("C1", 10)]
+    both = pl.DataFrame({"committee_id": ["C1", "C1"], "filing_id": [10, 20]})
+    drop, kept = replaced_in_data(sup, f, both)
+    assert drop.rows() == [("C1", 10)] and kept.height == 0

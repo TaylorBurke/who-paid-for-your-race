@@ -69,8 +69,16 @@ class FecApi:
                 self._last = time.monotonic()
                 self.live_calls += 1
                 with urllib.request.urlopen(req, timeout=90) as resp:
-                    data = json.loads(resp.read())
+                    body = resp.read()
+                data = json.loads(body)
+                if not isinstance(data, dict):
+                    raise ValueError("not a JSON object")
                 break
+            except ValueError:  # 200 with a non-JSON body (a proxy or maintenance page)
+                if attempt < 3:
+                    time.sleep(10 * (attempt + 1))
+                    continue
+                raise RuntimeError(f"non-JSON answer for {redact(url)}") from None
             except urllib.error.HTTPError as e:
                 if e.code == 404:  # unknown committee/cycle: an empty answer, not cached
                     return {"results": [], "pagination": {}}

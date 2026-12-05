@@ -192,6 +192,60 @@ def normalise_efile(
     return df
 
 
+REPORT_FORMS = ("F3", "F3X", "F3P")  # reports that carry Schedule A receipts
+
+
+def normalise_filings(rows: list[dict]) -> pl.DataFrame:
+    """OpenFEC /committee/{id}/filings/ results -> the columns `superseded_filings` reads.
+
+    One row per report filing (forms F3, F3X, F3P; 24/48-hour notices and letters are
+    left out). `report_type` holds the form type, so filings of one report share it
+    whatever their amendment indicator. This covers every top-50 committee, not only the
+    ones whose e-filed lines were pulled.
+    """
+    recs = [{
+        "committee_id": r.get("committee_id"), "filing_id": r.get("file_number"),
+        "filing_most_recent": bool(r.get("most_recent", True)),
+        "amendment_chain": [int(x) for x in (r.get("amendment_chain") or [])],
+        "report_type": r.get("form_type"),
+        "coverage_start": (r.get("coverage_start_date") or "")[:10] or None,
+        "coverage_end": (r.get("coverage_end_date") or "")[:10] or None,
+    } for r in rows if r.get("form_type") in REPORT_FORMS and r.get("file_number") is not None]
+    schema = {"committee_id": pl.String, "filing_id": pl.Int64, "filing_most_recent": pl.Boolean,
+              "amendment_chain": pl.List(pl.Int64), "report_type": pl.String,
+              "coverage_start": pl.String, "coverage_end": pl.String}
+    return pl.DataFrame(recs, schema=schema)
+
+
+def replaced_in_data(sup: pl.DataFrame, filings: pl.DataFrame, present: pl.DataFrame) -> tuple[pl.DataFrame, pl.DataFrame]:
+    """Split superseded filings (from `normalise_filings`) into those safe to drop and those to keep.
+
+    A superseded filing is dropped only when another filing of the same report (same
+    committee, form and coverage period) is in our data (`present`: committee_id,
+    filing_id of bulk or API rows). Otherwise the original is the only copy of those lines
+    we have (the amendment came after the bulk snapshot and was not pulled), so it is kept.
+    Seen 2026-12-04: dropping VoteVets' amended originals without their amendments took it
+    from 27% to 55% short. Returns (drop, kept).
+    """
+    keys = ["committee_id", "filing_id"]
+    report = ["committee_id", "report_type", "coverage_start", "coverage_end"]
+    f = filings.select(*keys, "report_type", "coverage_start", "coverage_end").unique(keys)
+    s = sup.select(keys).join(f, on=keys, how="left")
+    sib = f.join(present.select(keys).unique(), on=keys, how="semi").select(*report, pl.col("filing_id").alias("_sib"))
+    hit = (s.drop_nulls(report).join(sib, on=report)
+           .filter(pl.col("_sib") != pl.col("filing_id")).select(keys).unique())
+    return s.join(hit, on=keys, how="semi").select(keys), s.join(hit, on=keys, how="anti").select(keys)
+
+
+def pull_decision(lines: int | None, max_rows: int) -> tuple[bool, str | None]:
+    """Whether to pull a committee's e-filed lines, and the note for the coverage csv."""
+    if lines is None:
+        return False, "no efile count (404 or empty answer)"
+    if lines > max_rows:
+        return False, f"skipped: {lines} efile lines (> {max_rows})"
+    return True, None
+
+
 def superseded_filings(efile_all: pl.DataFrame) -> pl.DataFrame:
     """(committee_id, filing_id) pairs that a newer filing replaced, from unfiltered efile rows.
 
@@ -250,8 +304,8 @@ def amended_bulk_filings(bulk: pl.DataFrame, extra: pl.DataFrame) -> pl.DataFram
     line = ["committee_id", "transaction_id", "amount", "transaction_date"]
     amend = (
         extra.filter(pl.col("report_type").str.ends_with("A") & pl.col("transaction_id").is_not_null())
-        .with_columns(pl.col("coverage_start").str.to_date(strict=False).alias("_cs"),
-                      pl.col("coverage_end").str.to_date(strict=False).alias("_ce"))
+        .with_columns(pl.col("coverage_start").str.slice(0, 10).str.to_date("%Y-%m-%d", strict=False).alias("_cs"),
+                      pl.col("coverage_end").str.slice(0, 10).str.to_date("%Y-%m-%d", strict=False).alias("_ce"))
         .drop_nulls(["_cs", "_ce"])
     )
     if amend.is_empty():
@@ -287,7 +341,8 @@ def merge_sources(
       - an API row is dropped when bulk has the same (committee_id, transaction_id) in a
         newer filing: bulk already carries a later version of that report;
       - an API row is dropped when surviving bulk rows have the same transaction (committee,
-        transaction id, amount and date), whatever the filing.
+        transaction id, amount and date), whatever the filing;
+      - an API row with no transaction id is dropped when bulk carries its filing.
     API rows are assumed already filtered to the latest filings (`normalise_efile`).
     Bulk rows get origin 'bulk'. If `stats` is given, it is filled with the number of rows
     each rule dropped, so a run can show them.
@@ -329,7 +384,14 @@ def merge_sources(
     n = api_t.height
     api_t = api_t.join(b.filter(pl.col("transaction_id").is_not_null()).select(line).unique(), on=line, how="anti")
     st["api_same_transaction_in_bulk"] = n - api_t.height
-    api = pl.concat([api_t, api.filter(~has_tid)], how="diagonal_relaxed")
+    # Rows with no transaction id cannot be matched line by line: drop those of a filing bulk
+    # already carries (bulk has the whole filing), keep the rest and count them.
+    no_tid = api.filter(~has_tid)
+    n = no_tid.height
+    no_tid = no_tid.join(b.select("committee_id", "filing_id").unique(), on=["committee_id", "filing_id"], how="anti")
+    st["api_no_tid_filing_in_bulk"] = n - no_tid.height
+    st["api_no_tid_kept"] = no_tid.height
+    api = pl.concat([api_t, no_tid], how="diagonal_relaxed")
     return pl.concat([b, api], how="diagonal_relaxed")
 
 
@@ -393,14 +455,17 @@ def coverage(top: pl.DataFrame, receipts: pl.DataFrame, webk: pl.DataFrame, tol:
     """Per committee: itemized receipts + implied unitemized vs reported total receipts.
 
     Itemized = non-memo, non-refund rows. `itemized_persons` are `indiv` rows from
-    individuals and organisations (entity_type not in COMMITTEE_ENTITIES); the FEC summary
-    counts both as "individual contributions". `itemized_committee` is `oth` rows plus
-    `indiv` rows whose donor is a committee entity. Unitemized receipts are not published
-    in bulk files, so they are *implied*: reported individual contributions minus
-    itemized persons, floored at zero. That term closes the individual gap by
-    construction, so the real test is `unexplained` = reported total receipts -
-    itemized(all) - implied unitemized; `pct_gap` = unexplained / total.
-    `status` is pass when |pct_gap| <= tol. Causes of a gap are in docs/data-sources.md.
+    individuals and organisations (entity_type not in COMMITTEE_ENTITIES).
+    `itemized_committee` is `oth` rows plus `indiv` rows whose donor is a committee entity.
+    Unitemized receipts are not published in bulk files, so they are *implied*: reported
+    individual contributions (webk INDV_CONTRIB) minus itemized persons, floored at zero.
+    That term can also absorb itemized individual lines we are missing, and INDV_CONTRIB
+    does not reliably include organisations (MAGA Inc. reports 0 against $430M itemized),
+    so `pct_gap_itemized_only` = (total - itemized) / total is reported beside it: the gap
+    with no implied term, an upper bound.
+    The test is `unexplained` = reported total receipts - itemized(all) - implied
+    unitemized; `pct_gap` = unexplained / total; `status` is pass when |pct_gap| <= tol.
+    Causes of a gap are in docs/data-sources.md.
     """
     base = receipts.filter(~pl.col("is_memo") & ~pl.col("is_refund"))
     is_cmte = (pl.col("source") == "oth") | pl.col("entity_type").is_in(COMMITTEE_ENTITIES).fill_null(False)
@@ -430,7 +495,10 @@ def coverage(top: pl.DataFrame, receipts: pl.DataFrame, webk: pl.DataFrame, tol:
         )
         .with_columns(
             pl.when(pl.col("reported_total_receipts").abs() > 0)
-            .then(pl.col("unexplained") / pl.col("reported_total_receipts")).alias("pct_gap")
+            .then(pl.col("unexplained") / pl.col("reported_total_receipts")).alias("pct_gap"),
+            pl.when(pl.col("reported_total_receipts").abs() > 0)
+            .then((pl.col("reported_total_receipts") - pl.col("itemized_persons") - pl.col("itemized_committee"))
+                  / pl.col("reported_total_receipts")).alias("pct_gap_itemized_only"),
         )
         .with_columns(
             pl.when(pl.col("reported_total_receipts").is_null()).then(pl.lit("no_summary_row"))

@@ -682,7 +682,7 @@
     },
     "fec/parquet/receipts_api_efile_2026.parquet": {
       "url": "https://api.open.fec.gov/v1/schedules/schedule_a/efile/?min_date=2025-01-01&committee_id=<per committee>",
-      "retrieved_at": "2026-12-05T01:34:15+00:00",
+      "retrieved_at": "2026-12-05T02:12:37+00:00",
       "bytes": 215467,
       "sha256": "240171a8178344724727a0d624161dcfa43a1223f75b941aa9fc0b426b3556c1",
       "license": "Public domain (U.S. government work, FEC)",
@@ -690,11 +690,11 @@
     },
     "fec/parquet/receipts_superseded_filings_2026.parquet": {
       "url": "https://api.open.fec.gov/v1/schedules/schedule_a/efile/?min_date=2025-01-01&committee_id=<per committee>",
-      "retrieved_at": "2026-12-05T01:34:15+00:00",
-      "bytes": 1196,
-      "sha256": "22688f94c1db54a905b4a2eceb5b7fb85907a9f52f545fae980853561093dc93",
+      "retrieved_at": "2026-12-05T02:12:37+00:00",
+      "bytes": 1651,
+      "sha256": "c43548de36ef204146ef32e44251a2bc79bbb416dbba98d9553cd61062d78f2a",
       "license": "Public domain (U.S. government work, FEC)",
-      "notes": "OpenFEC /schedules/schedule_a/efile/ (raw e-filed lines), queried 2026-12-04, for 31 of the 34 top-50 committees that missed the 1% check on bulk data alone (the rest were skipped for size or had no lines; see efile_note in receipts_coverage_top50.csv). (committee_id, filing_id) of filings an amendment replaced; load_receipts drops their bulk rows."
+      "notes": "OpenFEC /schedules/schedule_a/efile/ (raw e-filed lines), queried 2026-12-04, for 31 of the 34 top-50 committees that missed the 1% check on bulk data alone (the rest were skipped for size or had no lines; see efile_note in receipts_coverage_top50.csv). (committee_id, filing_id) of filings an amendment replaced, from every top-50 committee's /committee/{id}/filings/ list plus the e-filed lines; load_receipts drops their bulk rows."
     },
     "results/legislators-current.csv": {
       "url": "https://unitedstates.github.io/congress-legislators/legislators-current.csv",
