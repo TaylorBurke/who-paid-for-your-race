@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import tempfile
 import zipfile
 from contextlib import contextmanager
@@ -127,6 +128,34 @@ def download(
     }
     _save_manifest(manifest, manifest_path)
     return target
+
+
+def record_file(
+    path: str | Path, url: str, *, license: str, notes: str | None = None,
+    manifest_path: Path | None = None,
+) -> None:
+    """Record a file we built from a live API (not downloadable as one file) in the manifest.
+
+    `path` is under the raw dir. `url` must not carry credentials. Size, SHA-256 and the
+    retrieval time are taken now.
+    """
+    if not license:
+        raise ValueError("license/terms is required for every third-party source")
+    if re.search(r"api_key=", url, re.I):
+        raise ValueError("url must not contain an api_key")
+    base = raw_dir()
+    key = _rel_key(path, base)
+    target = base / key
+    manifest = load_manifest(manifest_path)
+    manifest["files"][key] = {
+        "url": url,
+        "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "bytes": target.stat().st_size,
+        "sha256": sha256_file(target),
+        "license": license,
+        "notes": notes,
+    }
+    _save_manifest(manifest, manifest_path)
 
 
 @contextmanager

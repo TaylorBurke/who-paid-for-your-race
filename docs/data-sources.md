@@ -119,3 +119,62 @@ Map vintages (`map_vintage`): `120th` = the 2026-election map where it changed (
 2. Make the roster the swearing-in list: fill in `bioguide_id` for the new members (the Congress.gov member list for the 120th gives them) and change `members_119` to `member/congress/120`.
 3. Expect empty cosponsor lists at first (bills are introduced over weeks); show `no_record` as "none yet" until the lists fill in. Re-run weekly through February, then monthly. Run with `--refresh` so cached bill details are re-fetched.
 4. Update `data/manual/actions.yaml` references to S. 3991 and the September 2025 amendment.
+
+## Receipts: who funded the outside spenders (ticket #7)
+
+Script: `scripts/gather/40_fec_receipts.py` (helpers in `scripts/wpfyr/fec_receipts.py`). Raw zips go to `$WPFYR_RAW_DIR/fec/2026/`, Parquet to `$WPFYR_RAW_DIR/fec/parquet/`. Snapshot date **2026-11-30**; refresh after the Dec 3 post-general reports with `--force`.
+
+| File | Source | Used for |
+|---|---|---|
+| `indiv26.zip` (`itcont.txt`, 2.7 GB zipped) | `https://www.fec.gov/files/bulk-downloads/2026/indiv26.zip` | Itemized receipts from individuals, organisations and committee-type donors, as reported by the filing committee |
+| `oth26.zip` (`itoth.txt`) | `https://www.fec.gov/files/bulk-downloads/2026/oth26.zip` | Committee-to-committee transactions, as reported by the filing committee |
+| `webk26.zip` | `https://www.fec.gov/files/bulk-downloads/2026/webk26.zip` | PAC and party summary totals (receipts, individual and committee contributions, coverage end date). No FEC header file exists; the 27-column layout is pinned in `fec_receipts.py` |
+
+Both big files are streamed out of the zip and filtered to the 962 Schedule E spender committees in `data/processed/ie_spender_committees.csv` by the first field (`CMTE_ID`, the *filing* committee) before parsing. Nothing is extracted. Outputs: `receipts_individual_2026.parquet`, `receipts_committee_2026.parquet`, `receipts_summary_2026.parquet`.
+
+What is kept and flagged:
+
+- Raw rows, as filed. Amendments and memo entries are not removed; `amendment_ind`, `filing_id`, `sub_id`, `transaction_id` and `memo_code` are kept so Epic 2 can dedupe. `is_memo` is true for memo code `X` (already counted in another line), `is_refund` for refund types (20Y, 22Y, 22Z, ...), and `in_cycle` for a transaction date in 2025-2026.
+- Only money in or refunds of it. Rows that are the committee's own disbursements (24-series types) and conduit pass-throughs (24T, 24I) are dropped, because the recipient's own filing already carries them. Receipts seen only from the donor side (the other committee filed it, the spender did not) are not in this table.
+- Donor fields for entity resolution: name, city, state, zip, employer, occupation, date, amount, transaction type, entity type, memo code and text, `other_id` (the donor committee id for committee donors), image number.
+
+**Legal note.** Federal law (52 U.S.C. 30111(a)(4)) bars using individual contributor names and addresses taken from FEC reports to solicit contributions or for commercial purposes. The individual-level Parquet stays in the raw dir and is not committed. The published page must never present a list of individual donors that could be used for solicitation: show committee-level and aggregated figures, and name individuals only where the project's methodology allows it.
+
+### Coverage check (top 50 outside spenders)
+
+`data/processed/receipts_coverage_top50.csv` compares itemized receipts with the committee's reported total receipts (`webk`, cycle to date through `coverage_end`). The top 50 are the committees with the largest raw Schedule E totals, leaving out lines of $100 million or more. Unitemized receipts are not in any bulk file, so they are **implied**: reported individual contributions (`INDV_CONTRIB`) minus itemized rows from persons (individuals and organisations), floored at zero. The test is `unexplained` = reported total receipts - itemized - implied unitemized, and `pct_gap` = that over reported total receipts. `status` is `pass` at |pct_gap| <= 1%.
+
+**The implied term is a weak spot.** It closes the individual side by construction, so it can also absorb itemized individual lines we are missing. And `INDV_CONTRIB` does not reliably include organisations: MAGA Inc. reports $0 there against $430M of itemized receipts, most of it from organisations. So the csv also has `pct_gap_itemized_only` = (total - itemized) / total, the gap with no implied term at all, an upper bound.
+
+Results: bulk files and summary as of **2026-11-30**, API queried **2026-12-04**. In the csv, `pct_gap_bulk_only` and `status_bulk_only` are the bulk-only run, and `pct_gap` and `status` the final one.
+
+| Step | Pass at 1% | Within 5% | Unexplained |
+|---|---|---|---|
+| Bulk files only | 15 of 50 | 24 | $596M of $3.84B (15.5%) |
+| Bulk + API e-filings | **34 of 50** (68%) | 44 | $106M (2.8%) |
+| Same, with no implied term (`pct_gap_itemized_only`) | 28 of 50 | | |
+
+Six of the 34 pass only because of the implied term (itemized-only gap): `C00879510` America PAC (49.5%, $107M implied), `C00871368` Project 218 (37.7%), `C00573733` Security Is Strength PAC (20.8%), `C00894709` Pine Tree Results PAC (13.9%), `C00953588` Civic Renewal Fund (9.3%) and `C00811166` The Sentinel Action Fund (8.1%). Their receipts may really be small unitemized gifts, or itemized lines we are missing; this check cannot tell which. Treat donor shares for those six with care.
+
+No committee is over-counted by more than 0.14%. The only negative gap is `C00744920` (CFFE PAC, −0.14%, −$33.5k), inside the 1% band. No transaction (committee, transaction id, amount, date) appears in both the bulk and the API rows.
+
+One committee (type P, `C00853135`) has no summary row. The bulk-only misses were all shortfalls: lines missing because the summary counts e-filings that the bulk itemized files do not carry yet. `scripts/gather/41_fec_api_receipts.py` pulls those from the raw e-filing endpoint `/schedules/schedule_a/efile/` for committees that fail on bulk alone and have at most 25,000 lines (`--max-rows`; about 250 pages at 3.8 s a call, inside the API's hourly limit). It needs `FEC_API_KEY`, read only from the environment and never logged or stored; any `api_key=` in a message is redacted. Responses are cached per day under `$WPFYR_RAW_DIR/fec/api/` (`--refresh` bypasses the cache); totals and line counts are never cached.
+
+**How bulk and API rows are merged** (`merge_sources` in `fec_receipts.py`). Transaction ids repeat across a committee's reports, so bulk rows are never deduplicated against each other (their `sub_id` is unique). The rules are:
+
+1. **Superseded filings are dropped from both sources.** A filing is superseded when the API marks it as not the latest, when a later filing's amendment chain names it, or when a newer filing of the same report exists. The flags come from two places: every top-50 committee's filings list (`/committee/{id}/filings/`, forms F3, F3X and F3P), and the e-filed lines of the committees we pull. **A superseded original is dropped only when a filing of the same report is in our data** (`replaced_in_data`). When the amendment came after the bulk snapshot and was not pulled, the original is the only copy of those lines and stays in. Dropping them anyway took VoteVets from 27% to 55% short. On the 2026-12-04 run, the filings lists marked 115 filings superseded. Of the 90 whose replacement is in bulk, none had rows left in bulk (the FEC had already removed them), and 11 originals (2,165 bulk rows) stay in for lack of a replacement. Same report means same committee, form and coverage period. The API's own flags are not always consistent: on 2026-11-30, Club for Growth Action's May 2026 report had two filings (1999931 and 2004933) that both said "most recent", with chains naming only themselves. Counting both double-counted a $4.8M transfer and pushed the committee to -7.4%. The same-period rule fixes it, giving +1.7% on the same inputs, and no other committee changed.
+2. **An API row is dropped when bulk has the same line of the same filing** (committee, transaction id, filing id). Bulk wins.
+3. **A bulk filing is dropped when a newer API amendment replaced it but its chain does not say so.** That is, an API filing whose form is an amendment (report type ending in A) repeats at least one of the bulk filing's lines exactly (transaction id, amount and date), and its coverage period holds all of that filing's dates. Seen on the 2026-12-04 run: Jobs and Democracy PAC (`C00928374`) amended its April–June reports after the bulk snapshot. Counting the original and the amendment gave −21%; with the rule it is 0.0%. Six bulk filings matched; five were already superseded by chains.
+4. **Safety nets.** An API row is dropped when bulk has the same transaction id in a newer filing, or when surviving bulk rows have the same transaction (id, amount and date). An API row with no transaction id is dropped when bulk carries its filing, and the rest are counted. On the 2026-12-04 run all of these dropped 0 rows, and no API row lacked a transaction id. The run prints how many rows each rule dropped.
+5. **API rows count only from filings whose coverage ends on or before the committee's bulk summary coverage end.** Itemized rows and the reported total then cover the same period, even when the API is queried after new reports are filed.
+
+The merged API rows go to `receipts_api_efile_2026.parquet` (`origin = api_efile`), and the superseded `(committee_id, filing_id)` pairs to `receipts_superseded_filings_2026.parquet`. Both are recorded in `data/manifest.json` with checksums. **Read receipts with `wpfyr.fec_receipts.load_receipts`, never by concatenating the Parquet files.** The bulk Parquet stays raw as filed and still contains superseded filings; `load_receipts` drops them. Bulk and API snapshots differ, so the csv has `snapshot_date_bulk` and `snapshot_date_api`.
+
+Refunds are **not** netted. The summary's `INDV_CONTRIB` is gross: one committee's gross itemized persons equal `INDV_CONTRIB` exactly while a $600k refund sat separately in `INDV_REFUNDS`.
+
+The 15 still over 1% (`status = fail` in the csv):
+
+- **Three hybrid committees were not pulled:** `C00495028` HMP (18.8%, $55.4M), `C00418897` VoteVets (27.0%, $12.8M) and `C00580068` Progressive Turnout Project (11.2%, $5.7M). Their e-filing line counts (655k to 1.97M) are far beyond an API run. A bulk e-filing source would close them. They hold $74M of the $106M unexplained.
+- **Two were pulled in full and are still short:** `C00633248` 314 Action Fund (21.6%, $5.6M, 23,136 lines) and `C00960997` Ready for the Fight (6.2%, $0.7M, 7,132 lines; its line count grew from 1,476 on 2026-11-30). Cause not proven: possibly lines in reports outside the summary period, or receipts that are not contributions.
+- **Ten are 1% to 3.1% short** (for example `C00848440` 1.03%, `C00892471` MAGA Inc. 1.2%, `C00487470` Club for Growth Action 1.75%, `C00835959` Fairshake 3.1%). The remainder is probably receipts that are neither itemized contributions nor transfers (loans, offsets to operating expenses, other receipts), plus lines we cannot see. We did not break these down further and did not force them to match.
+- Unitemized receipts stay implied (see above), so the individual side matches by construction; `pct_gap_itemized_only` shows how much rests on that.
