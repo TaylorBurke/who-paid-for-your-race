@@ -22,6 +22,9 @@ from wpfyr.paths import REPO_ROOT
 SCHEMA_DIR = REPO_ROOT / "schema"
 # Gzipped byte budgets per file kind (ticket #14). States share the race budget.
 BUDGETS = {"national": 50_000, "state": 20_000, "race": 20_000, "zip": 30_000}
+DONOR_FLOOR = 10_000          # named donors need an estimated $10k+ behind the race (owner, 2026-12-04)
+INCOMPLETE_ABOVE = 0.10       # estimate_incomplete when unexplained + not_analysed exceed this
+NO_VOTING_MEMBER = "98"       # Census district code for DC and the territories
 SCHEMAS = {"national": "national.schema.json", "state": "state.schema.json",
            "race": "race.schema.json", "zip": "zip.schema.json"}
 
@@ -84,10 +87,26 @@ def _meta_checks(name: str, doc: dict, allow_example: bool) -> list[str]:
     return errs
 
 
+def race_id_parts(rid: str) -> tuple[str, str, str]:
+    """'OK-01' -> ('OK', 'House', '01'); 'OH-S3' -> ('OH', 'Senate', '3')."""
+    st, rest = rid.split("-", 1)
+    return (st, "Senate", rest[1:]) if rest.startswith("S") else (st, "House", rest)
+
+
 def _race_checks(name: str, stem: str, doc: dict) -> list[str]:
     errs = []
-    if doc["race"]["id"] != stem:
-        errs.append(f"{name}: race.id {doc['race']['id']} does not match the file name")
+    race = doc["race"]
+    if race["id"] != stem:
+        errs.append(f"{name}: race.id {race['id']} does not match the file name")
+    st, chamber, rest = race_id_parts(race["id"])
+    if race["st"] != st or race["chamber"] != chamber:
+        errs.append(f"{name}: st/chamber {race['st']}/{race['chamber']} disagree with race id {race['id']}")
+    if chamber == "House" and (race["district"] != rest or race["seat_class"] is not None):
+        errs.append(f"{name}: a House race needs district {rest} and seat_class null")
+    if chamber == "Senate" and (race["district"] is not None or str(race["seat_class"]) != rest):
+        errs.append(f"{name}: a Senate race needs district null and seat_class {rest}")
+    if race["at_large"] != (race["district"] == "00"):
+        errs.append(f"{name}: at_large must be true exactly for district 00")
     keys = [c["key"] for c in doc["candidates"]]
     if len(keys) != len(set(keys)):
         errs.append(f"{name}: candidate keys are not unique")
@@ -104,9 +123,41 @@ def _race_checks(name: str, stem: str, doc: dict) -> list[str]:
         for link in db["flow"]["links"]:
             if link["from"] not in ids or link["to"] not in ids:
                 errs.append(f"{name}: flow link {link['from']}->{link['to']} uses an unknown node")
-    has_money = any(doc["totals"][k] for k in ("independent_expenditures", "electioneering", "party_coordinated"))
+        for d in db["top"]:
+            if d["amount"]["value"] < DONOR_FLOOR:
+                errs.append(f"{name}: named donor under the ${DONOR_FLOOR:,} floor")
+        gap = db["breakdown"]["unexplained"]["value"] + db["breakdown"]["not_analysed"]["value"]
+        if (gap > INCOMPLETE_ABOVE) != ("estimate_incomplete" in doc["flags"]):
+            errs.append(f"{name}: estimate_incomplete flag disagrees with the breakdown "
+                        f"(unexplained + not_analysed = {gap:.2f})")
+    elif "estimate_incomplete" in doc["flags"]:
+        errs.append(f"{name}: estimate_incomplete set without donors_behind")
+    t = doc["totals"]
+    has_money = any(t[k] for k in ("independent_expenditures", "electioneering", "party_coordinated"))
     if has_money == ("no_outside_spending" in doc["flags"]):
         errs.append(f"{name}: no_outside_spending flag disagrees with totals")
+    has_base = bool(t["independent_expenditures"] or t["electioneering"])
+    if has_base != (db is not None):
+        errs.append(f"{name}: donors_behind must be null exactly when independent expenditures and "
+                    "electioneering are both zero")
+    return errs
+
+
+def _zip_checks(name: str, stem: str, doc: dict) -> list[str]:
+    errs = []
+    if doc["prefix"] != stem:
+        errs.append(f"{name}: prefix {doc['prefix']} does not match the file name")
+    for z, entries in doc["zips"].items():
+        if not z.startswith(doc["prefix"]):
+            errs.append(f"{name}: ZIP {z} is not under prefix {doc['prefix']}")
+        shares = [e["share"] for e in entries]
+        if shares != sorted(shares, reverse=True):
+            errs.append(f"{name}: ZIP {z} districts are not sorted by share, largest first")
+        if abs(sum(shares) - 1) > 0.02:
+            errs.append(f"{name}: ZIP {z} shares sum to {sum(shares):.3f}, not 1")
+        for e in entries:
+            if e.get("territory") and e["d"] != NO_VOTING_MEMBER:
+                errs.append(f"{name}: ZIP {z}: territory entries use district {NO_VOTING_MEMBER}")
     return errs
 
 
@@ -149,9 +200,7 @@ def validate_dir(root: str | Path, allow_example: bool = False) -> list[str]:
         if kind == "race":
             errs += _race_checks(name, path.stem, doc)
         elif kind == "zip":
-            if doc["prefix"] != path.stem:
-                errs.append(f"{name}: prefix {doc['prefix']} does not match the file name")
-            errs += [f"{name}: ZIP {z} is not under prefix {doc['prefix']}" for z in doc["zips"] if not z.startswith(doc["prefix"])]
+            errs += _zip_checks(name, path.stem, doc)
         elif kind == "state" and doc["st"] != path.stem:
             errs.append(f"{name}: st {doc['st']} does not match the file name")
         docs[kind][path.stem] = doc
@@ -163,6 +212,30 @@ def validate_dir(root: str | Path, allow_example: bool = False) -> list[str]:
         for rid in doc["senate_races"] + [d["race_id"] for d in doc["districts"]]:
             if rid not in present["race"]:
                 errs.append(f"states/{st}.json: race {rid} has no races/{rid}.json")
+        for rid in doc["senate_races"]:
+            if race_id_parts(rid)[:2] != (st, "Senate"):
+                errs.append(f"states/{st}.json: senate_races has {rid}, not a {st} Senate race")
+        for d in doc["districts"]:
+            if race_id_parts(d["race_id"]) != (st, "House", d["district"]):
+                errs.append(f"states/{st}.json: district {d['district']} has race id {d['race_id']}")
+        if not doc["voting_members"] and (doc["senators"] or doc["senate_races"] or doc["districts"]):
+            errs.append(f"states/{st}.json: voting_members is false but it lists members or races")
+    # Every ZIP must resolve: to a race file for a voting state, to 98 for one without members.
+    if docs["state"]:
+        for prefix, zdoc in docs["zip"].items():
+            for z, entries in zdoc["zips"].items():
+                for e in entries:
+                    sdoc = docs["state"].get(e["st"])
+                    if e.get("territory"):
+                        continue
+                    if sdoc is None:
+                        errs.append(f"zip/{prefix}.json: ZIP {z} points at {e['st']}, which has no state file")
+                    elif not sdoc["voting_members"]:
+                        if e["d"] != NO_VOTING_MEMBER:
+                            errs.append(f"zip/{prefix}.json: ZIP {z} in {e['st']} (no voting member) "
+                                        f"must use district {NO_VOTING_MEMBER}")
+                    elif f"{e['st']}-{e['d']}" not in present["race"]:
+                        errs.append(f"zip/{prefix}.json: ZIP {z} points at {e['st']}-{e['d']}, which has no race file")
         if nat:
             for a in [doc["action"]["primary"], *doc["action"]["secondary"]]:
                 if a not in library:

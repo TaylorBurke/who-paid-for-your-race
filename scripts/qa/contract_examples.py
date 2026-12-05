@@ -130,10 +130,12 @@ def worst_case_senate() -> dict:
                  "text": "Example: five donors gave through six outside groups; one nonprofit that does not disclose "
                          "its donors passed an estimated $2 million to one group."},
     }
-    return race("ZZ-S2", "Senate", None, seat_class=2, candidates=cands, spenders=spenders, donors=donors)
+    # unexplained + not_analysed = 0.13, over 0.10, so the card must say the estimate is incomplete
+    return race("ZZ-S2", "Senate", None, seat_class=2, flags=["estimate_incomplete"], candidates=cands,
+                spenders=spenders, donors=donors)
 
 
-def main() -> None:
+def main(out: Path = OUT) -> None:
     files = {}
     files["races/ZZ-S2.json"] = worst_case_senate()
     files["races/ZZ-01.json"] = race(
@@ -209,8 +211,8 @@ def main() -> None:
                  "99902": [{"st": "ZZ", "d": "02", "share": 0.712}, {"st": "ZZ", "d": "03", "share": 0.281},
                            {"st": "ZZ", "d": "01", "share": 0.007}],
                  "99903": [{"st": "YY", "d": "00", "share": 1.0}],
-                 "99904": [{"st": "XX", "d": "00", "share": 1.0}],
-                 "99905": [{"st": "PR", "d": "00", "share": 1.0, "territory": True}]},
+                 "99904": [{"st": "XX", "d": "98", "share": 1.0}],
+                 "99905": [{"st": "PR", "d": "98", "share": 1.0, "territory": True}]},
     }
 
     library = {
@@ -262,10 +264,10 @@ def main() -> None:
     }
 
     for rel, doc in files.items():
-        p = OUT / rel
+        p = out / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
-    print(f"wrote {len(files)} files to {OUT}")
+    print(f"wrote {len(files)} files to {out}")
 
 
 if __name__ == "__main__":

@@ -150,7 +150,7 @@
               "description": { "type": "string" },
               "approach": { "type": "array", "items": { "enum": ["amendment", "state_corporate_powers", "disclosure", "public_financing", "litigation", "research", "organizing"] } },
               "position_on_amendment": { "enum": ["supports", "opposes", "no_position"] },
-              "volunteer_url": { "type": ["string", "null"] }
+              "volunteer_url": { "type": ["string", "null"], "pattern": "^https://" }
             },
             "required": ["id", "name", "url", "description", "approach", "position_on_amendment"],
             "additionalProperties": false

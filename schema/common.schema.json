@@ -6,9 +6,9 @@
   "$defs": {
     "schema_version": { "type": "string", "pattern": "^1\\.[0-9]+$" },
     "date": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
-    "datetime": { "type": "string", "format": "date-time" },
+    "datetime": { "type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$" },
     "state": { "type": "string", "pattern": "^[A-Z]{2}$", "description": "USPS code. 50 states and DC have state files; territories appear only in ZIP shards." },
-    "district": { "type": "string", "pattern": "^[0-9]{2}$", "description": "Two digits; 00 for at-large states and DC's delegate seat." },
+    "district": { "type": "string", "pattern": "^[0-9]{2}$", "description": "Two digits; 00 for at-large states; 98 for places with no voting member (DC and territories), as in the Census crosswalk." },
     "race_id": {
       "type": "string",
       "pattern": "^[A-Z]{2}-([0-9]{2}|S[123])$",
@@ -57,7 +57,7 @@
       "properties": {
         "name": { "type": "string" },
         "version": { "type": "string" },
-        "methodology_url": { "type": "string", "description": "Anchor on the methodology page, e.g. /methodology#donor-attribution" }
+        "methodology_url": { "type": "string", "pattern": "^(/[^/]|https://)", "description": "Site-relative path or https URL, e.g. /methodology#donor-attribution" }
       },
       "required": ["name", "version", "methodology_url"],
       "additionalProperties": false

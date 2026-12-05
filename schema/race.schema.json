@@ -47,7 +47,7 @@
     "flags": {
       "type": "array",
       "uniqueItems": true,
-      "description": "Conditions the card must handle explicitly. no_outside_spending: no IE, EC or coordinated spending reported (say so, it is a finding). uncontested: one candidate on the ballot. estimate_incomplete: over 10% of the outside money could not be attributed (see donors_behind.breakdown).",
+      "description": "Conditions the card must handle explicitly. no_outside_spending: no IE, EC or coordinated spending reported (say so, it is a finding). uncontested: one candidate on the ballot. estimate_incomplete: set exactly when unexplained + not_analysed in donors_behind.breakdown exceed 0.10.",
       "items": { "enum": ["no_outside_spending", "uncontested", "runoff_pending", "uncalled", "no_vote_counts", "estimate_incomplete"] }
     },
     "candidates": {
@@ -166,7 +166,7 @@
           "from_1m_donors_share": { "$ref": "common.schema.json#/$defs/estimate_share" },
           "top": {
             "type": "array",
-            "description": "At most 5 donors, each with an estimated $10,000 or more behind this race. Owner decision 2026-12-04: name as filed, type and state only; no street, ZIP, employer or occupation.",
+            "description": "At most 5 donors, each with an estimated $10,000 or more behind this race (the floor is checked by contract.py). Owner decision 2026-12-04: name as filed, type and state only; no street, ZIP, employer or occupation.",
             "maxItems": 5,
             "items": {
               "type": "object",
@@ -222,7 +222,7 @@
         "required": ["method", "base", "breakdown", "from_1m_donors_share", "top", "flow"],
         "additionalProperties": false
       }],
-      "description": "Null when the race has no outside spending."
+      "description": "Null exactly when the race has no independent expenditures or electioneering (the base would be zero)."
     }
   },
   "required": ["meta", "race", "flags", "candidates", "totals", "spenders", "donors_behind"],

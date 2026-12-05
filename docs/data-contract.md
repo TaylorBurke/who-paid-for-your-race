@@ -32,7 +32,7 @@ The budgets have a lot of headroom. The real `national.json` will be bigger (51 
 | Thing | Format | Examples |
 |---|---|---|
 | State | USPS code | `OK`, `DC` |
-| House district | two digits; `00` for at-large and DC | `01`, `00` |
+| House district | two digits; `00` for at-large states; `98` for DC and the territories (no voting member; the Census crosswalk's code) | `01`, `00`, `98` |
 | Race id | House `<ST>-<NN>`; Senate `<ST>-S<class>` | `OK-01`, `WY-00`, `OK-S2`, `OH-S3` (special) |
 | Candidate key | FEC candidate id, or `x-<slug>` when there is none | `H6OK01123`, `x-jane-doe` |
 | Committee | FEC committee id | `C00571703` |
@@ -69,6 +69,8 @@ The budgets have a lot of headroom. The real `national.json` will be bigger (51 
   - No street, ZIP, employer or occupation.
   - At most 5 per race, and only donors with an estimated $10,000 or more behind that race.
   - Individual-level receipts stay out of git (see `docs/data-sources.md`).
+  - Federal law (52 U.S.C. 30111(a)(4)) bars using contributor names from FEC reports to solicit contributions or for commercial purposes. The page must say so wherever donor names appear (#29, #38).
+  - `make validate` enforces the 5-donor cap and the $10,000 floor, and rejects any extra donor fields.
 
 ## `national.json`
 
@@ -91,8 +93,10 @@ The budgets have a lot of headroom. The real `national.json` will be bigger (51 
 
 Each ZIP's districts are sorted by `share`, largest first, and rounded to 3 decimals, with a floor of 0.001.
 - **Slivers are kept.** About 1.4k overlaps are under 1%. The page picks a display threshold (for example 5%) before saying "your ZIP spans 2 districts".
-- **DC** appears as `{"st": "DC", "d": "00"}`.
-- **Territories** (PR, GU and so on) carry `"territory": true`, and the page shows a friendly out-of-scope message.
+- **Order and sums:** the validator checks that each ZIP's districts are sorted by share and that its shares sum to 1 (±0.02 after rounding).
+- **DC** appears as `{"st": "DC", "d": "98"}`, the crosswalk's code for no voting member. The page reads `voting_members: false` from `states/DC.json`.
+- **Territories** (PR, GU and so on) carry `"territory": true` and district `98`, and the page shows a friendly out-of-scope message.
+- **Every ZIP resolves:** each entry for a voting state must point at an existing `races/<ST>-<NN>.json`.
 - **Unknown ZIPs:** a ZIP missing from its shard is unknown to the crosswalk, and the page says so. 40,993 ZIPs are covered; 7,384 span more than one district.
 
 ## `states/<ST>.json`
@@ -124,7 +128,7 @@ Each ZIP's districts are sorted by `share`, largest first, and rounded to 3 deci
 | `candidates[]` | `key`, `name`, `party`, `party_group`, `incumbent`, `winner`, `advances_to_runoff`, `vote_pct` (as printed), `votes` (Senate only), `outside` (`independent_expenditures` {support, oppose}, `electioneering`, `party_coordinated`) and `own_committee` (receipts, disbursements, coverage end, source; for scale). |
 | `totals` | Race totals by category, `spender_count`, `source`. |
 | `spenders[]` | Top 10 by independent expenditures in this race: committee id, name, FEC type code, `total`, `by_candidate[]` {key, support, oppose}, and `undisclosed_share` (estimate; null when receipts were not analysed). |
-| `donors_behind` | Null when the race has no outside spending. Otherwise the #17 estimate, described below. |
+| `donors_behind` | Null exactly when independent expenditures and electioneering are both zero (party coordinated money alone gets no donor estimate). Otherwise the #17 estimate, described below. |
 
 The `flags[]` values:
 - `no_outside_spending`: say so; it is a finding.
@@ -132,7 +136,7 @@ The `flags[]` values:
 - `runoff_pending`.
 - `uncalled`.
 - `no_vote_counts`: House rows have percentages only.
-- `estimate_incomplete`: over 10% of the outside money could not be attributed.
+- `estimate_incomplete`: set exactly when `unexplained` + `not_analysed` in the breakdown exceed 0.10.
 
 ### `donors_behind`, the estimate
 
@@ -162,12 +166,13 @@ Donor `type` takes `individual`, `corporation`, `llc`, `union`, `trade_associati
 | Case | Handling |
 |---|---|
 | No outside spending | `flags` has `no_outside_spending`, `totals` are 0, `donors_behind` is null (example `ZZ-01`) |
+| Party coordinated money only | No `no_outside_spending` flag, `donors_behind` null |
 | Uncontested | One candidate, `vote_pct` null, `uncontested` flag (example `ZZ-03`) |
 | Runoff pending (Louisiana, Dec 12) | `status: runoff`, `runoff_date`, finalists have `advances_to_runoff` and `winner: null`, district `member` null (example `ZZ-02`) |
 | At-large state | District `00`, `at_large: true` (example `YY-00`) |
 | Two Senate races | Two ids in `senate_races` (FL, OH) |
-| DC | `voting_members: false`, no senators, no districts; ZIPs map to `DC-00` (example state `XX`) |
-| Territories | Only in ZIP shards, with `territory: true` |
+| DC | `voting_members: false`, no senators, no districts; ZIPs map to `DC` district `98` (example state `XX`) |
+| Territories | Only in ZIP shards, with `territory: true` and district `98` |
 | Spending we could not attribute | `donors_behind.breakdown` buckets plus `estimate_incomplete` |
 
 ## Checks (`make validate`)
@@ -176,7 +181,11 @@ Donor `type` takes `individual`, `corporation`, `llc`, `union`, `trade_associati
 - a file does not match its schema (unknown fields are errors, so the shape cannot drift silently);
 - a file is over its gzipped budget;
 - a cited source id or method id is not in the file's `meta`;
+- a URL field is not `https://` (or, for `methodology_url`, a site-relative path), or `generated_at` is not an ISO date-time;
 - a race id or state code does not match its file name, or a ZIP is under the wrong shard;
+- a race's `st`, `chamber`, `district`, `seat_class` or `at_large` disagree with its id, or a state lists a race of another state or chamber;
+- `donors_behind` is null when there is spending (or set when there is none), a named donor is under $10,000, or `estimate_incomplete` disagrees with the breakdown;
+- a ZIP's districts are unsorted or their shares do not sum to 1, a ZIP points at a missing state or race file, or a place with no voting member is not district `98`;
 - a spender points at a candidate key not in the file, or a flow link points at an unknown node;
 - the `donors_behind.breakdown` shares do not sum to 1 (±0.01);
 - the `no_outside_spending` flag disagrees with the totals;
