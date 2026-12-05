@@ -1,0 +1,209 @@
+{
+ "meta": {
+  "schema_version": "1.0",
+  "generated_at": "2026-12-04T00:00:00Z",
+  "data_as_of": {
+   "fec_bulk": "2026-11-30",
+   "fec_api": "2026-12-04",
+   "results": "2026-11-30",
+   "state_status": "2026-11-30"
+  },
+  "sources": [
+   {
+    "id": "fec_bulk",
+    "name": "Federal Election Commission bulk data (example)",
+    "url": "https://www.fec.gov/data/browse-data/?tab=bulk-data",
+    "retrieved": "2026-11-30",
+    "license": "Public domain (U.S. government work, FEC)"
+   },
+   {
+    "id": "results_wikipedia",
+    "name": "Wikipedia election results (example)",
+    "url": "https://en.wikipedia.org/wiki/2026_United_States_elections",
+    "retrieved": "2026-11-30",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "id": "census_adults",
+    "name": "U.S. Census Bureau population estimates (example)",
+    "url": "https://www.census.gov/programs-surveys/popest.html",
+    "retrieved": "2026-11-30",
+    "license": "Public domain (U.S. government work, Census)"
+   },
+   {
+    "id": "example_news",
+    "name": "Example news source",
+    "url": "https://example.com/story",
+    "retrieved": "2026-11-30",
+    "license": "Fact cited with attribution; text not reproduced"
+   }
+  ],
+  "methods": {
+   "pro_rata_receipts@1.0": {
+    "name": "Pro rata by committee receipts",
+    "version": "1.0",
+    "methodology_url": "/methodology#donor-attribution"
+   }
+  },
+  "example": true
+ },
+ "race": {
+  "id": "ZZ-02",
+  "chamber": "House",
+  "st": "ZZ",
+  "district": "02",
+  "seat_class": null,
+  "special": false,
+  "at_large": false,
+  "status": "runoff",
+  "runoff_date": "2026-12-12",
+  "results_as_of": "2026-11-30",
+  "results_source": "results_wikipedia"
+ },
+ "flags": [
+  "runoff_pending",
+  "no_vote_counts",
+  "estimate_incomplete"
+ ],
+ "candidates": [
+  {
+   "key": "x-example-candidate-1",
+   "name": "Example Candidate 1",
+   "party": "Democratic",
+   "party_group": "D",
+   "incumbent": false,
+   "winner": null,
+   "vote_pct": 44.0,
+   "votes": null,
+   "outside": {
+    "independent_expenditures": {
+     "support": 500000,
+     "oppose": 0
+    },
+    "electioneering": 0,
+    "party_coordinated": 0
+   },
+   "own_committee": {
+    "receipts": 2500001,
+    "disbursements": 2400001,
+    "coverage_end": "2026-11-23",
+    "source": "fec_bulk"
+   },
+   "advances_to_runoff": true
+  },
+  {
+   "key": "x-example-candidate-2",
+   "name": "Example Candidate 2",
+   "party": "Republican",
+   "party_group": "R",
+   "incumbent": false,
+   "winner": null,
+   "vote_pct": 41.0,
+   "votes": null,
+   "outside": {
+    "independent_expenditures": {
+     "support": 0,
+     "oppose": 300000
+    },
+    "electioneering": 0,
+    "party_coordinated": 0
+   },
+   "own_committee": {
+    "receipts": 2500002,
+    "disbursements": 2400002,
+    "coverage_end": "2026-11-23",
+    "source": "fec_bulk"
+   },
+   "advances_to_runoff": true
+  },
+  {
+   "key": "x-example-candidate-3",
+   "name": "Example Candidate 3",
+   "party": "Independent",
+   "party_group": "other",
+   "incumbent": false,
+   "winner": false,
+   "vote_pct": 15.0,
+   "votes": null,
+   "outside": {
+    "independent_expenditures": {
+     "support": 0,
+     "oppose": 0
+    },
+    "electioneering": 0,
+    "party_coordinated": 0
+   },
+   "own_committee": null
+  }
+ ],
+ "totals": {
+  "independent_expenditures": 800000,
+  "electioneering": 0,
+  "party_coordinated": 0,
+  "spender_count": 1,
+  "source": "fec_bulk"
+ },
+ "spenders": [
+  {
+   "committee_id": "C99900010",
+   "name": "Example Outside Group",
+   "committee_type": "O",
+   "total": 800000,
+   "by_candidate": [
+    {
+     "key": "x-example-candidate-1",
+     "support": 500000,
+     "oppose": 0
+    },
+    {
+     "key": "x-example-candidate-2",
+     "support": 0,
+     "oppose": 300000
+    }
+   ],
+   "undisclosed_share": null
+  }
+ ],
+ "donors_behind": {
+  "method": "pro_rata_receipts@1.0",
+  "base": 800000,
+  "breakdown": {
+   "itemized_donors": {
+    "value": 0.0,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   },
+   "unitemized": {
+    "value": 0.0,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   },
+   "undisclosed": {
+    "value": 0.0,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   },
+   "unexplained": {
+    "value": 0.0,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   },
+   "not_analysed": {
+    "value": 1.0,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   }
+  },
+  "from_1m_donors_share": {
+   "value": 0.0,
+   "estimate": true,
+   "method": "pro_rata_receipts@1.0"
+  },
+  "top": [],
+  "flow": {
+   "nodes": [],
+   "links": [],
+   "text": "Example: the group's receipts were not analysed."
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wpfyr.invalid/schema/zip.schema.json",
+  "title": "site/data/zip/<first 3 digits>.json",
+  "description": "ZIP to congressional districts under the 2026 maps (#19), sharded by the ZIP's first 3 digits so a lookup downloads one small file. Budget: 30 KB gzipped.",
+  "type": "object",
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/meta" },
+    "prefix": { "type": "string", "pattern": "^[0-9]{3}$" },
+    "zips": {
+      "type": "object",
+      "description": "Every ZIP in the shard. A ZIP that is missing is unknown to the crosswalk; the UI says so.",
+      "propertyNames": { "pattern": "^[0-9]{5}$" },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "description": "Districts sorted by pop_share, largest first. Overlaps under 1% are kept; the UI decides a display threshold.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "st": { "$ref": "common.schema.json#/$defs/state" },
+            "d": { "$ref": "common.schema.json#/$defs/district" },
+            "share": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "Share of the ZIP's population in this district, 3 decimals." },
+            "territory": { "const": true, "description": "Present for PR, GU, VI, AS, MP: out of scope, the UI shows a friendly message." }
+          },
+          "required": ["st", "d", "share"],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "required": ["meta", "prefix", "zips"],
+  "additionalProperties": false
+}

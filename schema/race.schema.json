@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wpfyr.invalid/schema/race.schema.json",
+  "title": "site/data/races/<race_id>.json",
+  "description": "One race card (#29, #30): a 2026 House or Senate general election. Same shape for both chambers. Budget: 20 KB gzipped.",
+  "$defs": {
+    "candidate_key": {
+      "type": "string",
+      "pattern": "^([HS][0-9][A-Z0-9]{2}[0-9]{5}|x-[a-z0-9-]+)$",
+      "description": "FEC candidate id when known, otherwise x-<slug of the name>. Unique within the file."
+    },
+    "donor_type": {
+      "enum": ["individual", "corporation", "llc", "union", "trade_association", "nonprofit_501c4", "nonprofit_501c6", "other_nonprofit", "pac", "party", "unknown"],
+      "description": "Ticket #16 classification."
+    },
+    "split": {
+      "type": "object",
+      "properties": {
+        "support": { "$ref": "common.schema.json#/$defs/usd" },
+        "oppose": { "$ref": "common.schema.json#/$defs/usd" }
+      },
+      "required": ["support", "oppose"],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/meta" },
+    "race": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/race_id" },
+        "chamber": { "enum": ["House", "Senate"] },
+        "st": { "$ref": "common.schema.json#/$defs/state" },
+        "district": { "anyOf": [{ "$ref": "common.schema.json#/$defs/district" }, { "type": "null" }] },
+        "seat_class": { "enum": [1, 2, 3, null] },
+        "special": { "type": "boolean" },
+        "at_large": { "type": "boolean" },
+        "status": { "enum": ["called", "runoff", "uncalled"], "description": "From results_2026.csv. called means the source reports a winner; it is not certification." },
+        "runoff_date": { "anyOf": [{ "$ref": "common.schema.json#/$defs/date" }, { "type": "null" }] },
+        "results_as_of": { "$ref": "common.schema.json#/$defs/date" },
+        "results_source": { "$ref": "common.schema.json#/$defs/source_id" }
+      },
+      "required": ["id", "chamber", "st", "district", "seat_class", "special", "at_large", "status", "runoff_date", "results_as_of", "results_source"],
+      "additionalProperties": false
+    },
+    "flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Conditions the card must handle explicitly. no_outside_spending: no IE, EC or coordinated spending reported (say so, it is a finding). uncontested: one candidate on the ballot. estimate_incomplete: over 10% of the outside money could not be attributed (see donors_behind.breakdown).",
+      "items": { "enum": ["no_outside_spending", "uncontested", "runoff_pending", "uncalled", "no_vote_counts", "estimate_incomplete"] }
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": { "$ref": "#/$defs/candidate_key" },
+          "name": { "type": "string" },
+          "party": { "$ref": "common.schema.json#/$defs/party" },
+          "party_group": { "$ref": "common.schema.json#/$defs/party_group" },
+          "incumbent": { "type": ["boolean", "null"], "description": "Null when unknown." },
+          "winner": { "type": ["boolean", "null"], "description": "Null while the race is uncalled or in a runoff." },
+          "advances_to_runoff": { "type": "boolean" },
+          "vote_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100, "description": "As printed in the source. Null for uncontested races and New York House rows." },
+          "votes": { "type": ["integer", "null"], "minimum": 0, "description": "Senate only; null for House." },
+          "outside": {
+            "type": "object",
+            "description": "Money spent by others about this candidate. The three categories are never added together in the data; the UI may show a sum only if it labels it.",
+            "properties": {
+              "independent_expenditures": { "$ref": "#/$defs/split" },
+              "electioneering": { "$ref": "common.schema.json#/$defs/usd", "description": "Electioneering communications naming this candidate, per-candidate share. No support/oppose in the filings." },
+              "party_coordinated": { "$ref": "common.schema.json#/$defs/usd" }
+            },
+            "required": ["independent_expenditures", "electioneering", "party_coordinated"],
+            "additionalProperties": false
+          },
+          "own_committee": {
+            "anyOf": [
+              {
+                "type": "object",
+                "description": "The candidate's principal campaign committee, cycle to date, for scale.",
+                "properties": {
+                  "receipts": { "$ref": "common.schema.json#/$defs/usd" },
+                  "disbursements": { "$ref": "common.schema.json#/$defs/usd" },
+                  "coverage_end": { "$ref": "common.schema.json#/$defs/date" },
+                  "source": { "$ref": "common.schema.json#/$defs/source_id" }
+                },
+                "required": ["receipts", "disbursements", "coverage_end", "source"],
+                "additionalProperties": false
+              },
+              { "type": "null" }
+            ]
+          }
+        },
+        "required": ["key", "name", "party", "party_group", "incumbent", "winner", "vote_pct", "votes", "outside", "own_committee"],
+        "additionalProperties": false
+      }
+    },
+    "totals": {
+      "type": "object",
+      "properties": {
+        "independent_expenditures": { "$ref": "common.schema.json#/$defs/usd" },
+        "electioneering": { "$ref": "common.schema.json#/$defs/usd" },
+        "party_coordinated": { "$ref": "common.schema.json#/$defs/usd" },
+        "spender_count": { "type": "integer", "minimum": 0 },
+        "source": { "$ref": "common.schema.json#/$defs/source_id" }
+      },
+      "required": ["independent_expenditures", "electioneering", "party_coordinated", "spender_count", "source"],
+      "additionalProperties": false
+    },
+    "spenders": {
+      "type": "array",
+      "description": "Top outside spenders in this race by independent expenditures, at most 10; the rest are in totals only.",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "properties": {
+          "committee_id": { "type": "string", "pattern": "^C[0-9]{8}$" },
+          "name": { "type": "string" },
+          "committee_type": { "type": "string", "pattern": "^[A-Z]$", "description": "FEC committee type code (O = super PAC, V/W = hybrid PAC, ...)." },
+          "total": { "$ref": "common.schema.json#/$defs/usd" },
+          "by_candidate": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": { "$ref": "#/$defs/candidate_key" },
+                "support": { "$ref": "common.schema.json#/$defs/usd" },
+                "oppose": { "$ref": "common.schema.json#/$defs/usd" }
+              },
+              "required": ["key", "support", "oppose"],
+              "additionalProperties": false
+            }
+          },
+          "undisclosed_share": {
+            "anyOf": [{ "$ref": "common.schema.json#/$defs/estimate_share" }, { "type": "null" }],
+            "description": "Share of the committee's receipts from donors that do not disclose their own funders. Null when receipts were not analysed."
+          }
+        },
+        "required": ["committee_id", "name", "committee_type", "total", "by_candidate", "undisclosed_share"],
+        "additionalProperties": false
+      }
+    },
+    "donors_behind": {
+      "anyOf": [{ "type": "null" }, {
+        "type": "object",
+        "description": "Estimated donor money behind the outside spending in this race (#17). Denominator: the race's independent expenditures plus electioneering. Each committee's spending is split by its donors' shares of that committee's total reported receipts, so money that is not itemized stays in its own bucket.",
+        "properties": {
+          "method": { "$ref": "common.schema.json#/$defs/method_id" },
+          "base": { "$ref": "common.schema.json#/$defs/usd", "description": "The denominator in dollars." },
+          "breakdown": {
+            "type": "object",
+            "description": "Shares of base. Sum to 1 within rounding.",
+            "properties": {
+              "itemized_donors": { "$ref": "common.schema.json#/$defs/estimate_share" },
+              "unitemized": { "$ref": "common.schema.json#/$defs/estimate_share", "description": "Gifts under the itemization threshold ($200 a year)." },
+              "undisclosed": { "$ref": "common.schema.json#/$defs/estimate_share", "description": "Through donors that do not disclose their funders (pass-throughs). Shown as 'unknown source'." },
+              "unexplained": { "$ref": "common.schema.json#/$defs/estimate_share", "description": "Reported receipts we could not match to itemized lines (the receipts coverage gap)." },
+              "not_analysed": { "$ref": "common.schema.json#/$defs/estimate_share", "description": "Spending by committees whose receipts we did not pull." }
+            },
+            "required": ["itemized_donors", "unitemized", "undisclosed", "unexplained", "not_analysed"],
+            "additionalProperties": false
+          },
+          "from_1m_donors_share": { "$ref": "common.schema.json#/$defs/estimate_share" },
+          "top": {
+            "type": "array",
+            "description": "At most 5 donors, each with an estimated $10,000 or more behind this race. Owner decision 2026-12-04: name as filed, type and state only; no street, ZIP, employer or occupation.",
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "type": { "$ref": "#/$defs/donor_type" },
+                "state": { "anyOf": [{ "$ref": "common.schema.json#/$defs/state" }, { "type": "null" }] },
+                "discloses_donors": { "type": ["boolean", "null"], "description": "False for pass-through organisations that do not disclose their own funders; null for individuals." },
+                "amount": { "$ref": "common.schema.json#/$defs/estimate_usd" },
+                "via": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^C[0-9]{8}$" }, "description": "Committees the money went through." }
+              },
+              "required": ["name", "type", "state", "discloses_donors", "amount", "via"],
+              "additionalProperties": false
+            }
+          },
+          "flow": {
+            "type": "object",
+            "description": "For the dark money flow (#30): capped node list, the rest grouped as 'other'.",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "maxItems": 16,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "label": { "type": "string" },
+                    "kind": { "enum": ["donor", "pass_through", "committee", "ads", "unknown_source", "other"] }
+                  },
+                  "required": ["id", "label", "kind"],
+                  "additionalProperties": false
+                }
+              },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "from": { "type": "string" },
+                    "to": { "type": "string" },
+                    "amount": { "$ref": "common.schema.json#/$defs/estimate_usd" }
+                  },
+                  "required": ["from", "to", "amount"],
+                  "additionalProperties": false
+                }
+              },
+              "text": { "type": "string", "description": "Text alternative describing the flow." }
+            },
+            "required": ["nodes", "links", "text"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["method", "base", "breakdown", "from_1m_donors_share", "top", "flow"],
+        "additionalProperties": false
+      }],
+      "description": "Null when the race has no outside spending."
+    }
+  },
+  "required": ["meta", "race", "flags", "candidates", "totals", "spenders", "donors_behind"],
+  "additionalProperties": false
+}

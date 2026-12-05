@@ -1,0 +1,99 @@
+{
+ "meta": {
+  "schema_version": "1.0",
+  "generated_at": "2026-12-04T00:00:00Z",
+  "data_as_of": {
+   "fec_bulk": "2026-11-30",
+   "fec_api": "2026-12-04",
+   "results": "2026-11-30",
+   "state_status": "2026-11-30"
+  },
+  "sources": [
+   {
+    "id": "fec_bulk",
+    "name": "Federal Election Commission bulk data (example)",
+    "url": "https://www.fec.gov/data/browse-data/?tab=bulk-data",
+    "retrieved": "2026-11-30",
+    "license": "Public domain (U.S. government work, FEC)"
+   },
+   {
+    "id": "results_wikipedia",
+    "name": "Wikipedia election results (example)",
+    "url": "https://en.wikipedia.org/wiki/2026_United_States_elections",
+    "retrieved": "2026-11-30",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "id": "census_adults",
+    "name": "U.S. Census Bureau population estimates (example)",
+    "url": "https://www.census.gov/programs-surveys/popest.html",
+    "retrieved": "2026-11-30",
+    "license": "Public domain (U.S. government work, Census)"
+   },
+   {
+    "id": "example_news",
+    "name": "Example news source",
+    "url": "https://example.com/story",
+    "retrieved": "2026-11-30",
+    "license": "Fact cited with attribution; text not reproduced"
+   }
+  ],
+  "methods": {
+   "pro_rata_receipts@1.0": {
+    "name": "Pro rata by committee receipts",
+    "version": "1.0",
+    "methodology_url": "/methodology#donor-attribution"
+   }
+  },
+  "example": true
+ },
+ "prefix": "999",
+ "zips": {
+  "99901": [
+   {
+    "st": "ZZ",
+    "d": "01",
+    "share": 1.0
+   }
+  ],
+  "99902": [
+   {
+    "st": "ZZ",
+    "d": "02",
+    "share": 0.712
+   },
+   {
+    "st": "ZZ",
+    "d": "03",
+    "share": 0.281
+   },
+   {
+    "st": "ZZ",
+    "d": "01",
+    "share": 0.007
+   }
+  ],
+  "99903": [
+   {
+    "st": "YY",
+    "d": "00",
+    "share": 1.0
+   }
+  ],
+  "99904": [
+   {
+    "st": "XX",
+    "d": "00",
+    "share": 1.0
+   }
+  ],
+  "99905": [
+   {
+    "st": "PR",
+    "d": "00",
+    "share": 1.0,
+    "territory": true
+   }
+  ]
+ }
+}

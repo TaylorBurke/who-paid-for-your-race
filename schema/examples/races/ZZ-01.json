@@ -1,0 +1,126 @@
+{
+ "meta": {
+  "schema_version": "1.0",
+  "generated_at": "2026-12-04T00:00:00Z",
+  "data_as_of": {
+   "fec_bulk": "2026-11-30",
+   "fec_api": "2026-12-04",
+   "results": "2026-11-30",
+   "state_status": "2026-11-30"
+  },
+  "sources": [
+   {
+    "id": "fec_bulk",
+    "name": "Federal Election Commission bulk data (example)",
+    "url": "https://www.fec.gov/data/browse-data/?tab=bulk-data",
+    "retrieved": "2026-11-30",
+    "license": "Public domain (U.S. government work, FEC)"
+   },
+   {
+    "id": "results_wikipedia",
+    "name": "Wikipedia election results (example)",
+    "url": "https://en.wikipedia.org/wiki/2026_United_States_elections",
+    "retrieved": "2026-11-30",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "id": "census_adults",
+    "name": "U.S. Census Bureau population estimates (example)",
+    "url": "https://www.census.gov/programs-surveys/popest.html",
+    "retrieved": "2026-11-30",
+    "license": "Public domain (U.S. government work, Census)"
+   },
+   {
+    "id": "example_news",
+    "name": "Example news source",
+    "url": "https://example.com/story",
+    "retrieved": "2026-11-30",
+    "license": "Fact cited with attribution; text not reproduced"
+   }
+  ],
+  "methods": {
+   "pro_rata_receipts@1.0": {
+    "name": "Pro rata by committee receipts",
+    "version": "1.0",
+    "methodology_url": "/methodology#donor-attribution"
+   }
+  },
+  "example": true
+ },
+ "race": {
+  "id": "ZZ-01",
+  "chamber": "House",
+  "st": "ZZ",
+  "district": "01",
+  "seat_class": null,
+  "special": false,
+  "at_large": false,
+  "status": "called",
+  "runoff_date": null,
+  "results_as_of": "2026-11-30",
+  "results_source": "results_wikipedia"
+ },
+ "flags": [
+  "no_outside_spending",
+  "no_vote_counts"
+ ],
+ "candidates": [
+  {
+   "key": "x-example-candidate-1",
+   "name": "Example Candidate 1",
+   "party": "Republican",
+   "party_group": "R",
+   "incumbent": true,
+   "winner": true,
+   "vote_pct": 61.2,
+   "votes": null,
+   "outside": {
+    "independent_expenditures": {
+     "support": 0,
+     "oppose": 0
+    },
+    "electioneering": 0,
+    "party_coordinated": 0
+   },
+   "own_committee": {
+    "receipts": 2500001,
+    "disbursements": 2400001,
+    "coverage_end": "2026-11-23",
+    "source": "fec_bulk"
+   }
+  },
+  {
+   "key": "x-example-candidate-2",
+   "name": "Example Candidate 2",
+   "party": "Democratic",
+   "party_group": "D",
+   "incumbent": false,
+   "winner": false,
+   "vote_pct": 38.8,
+   "votes": null,
+   "outside": {
+    "independent_expenditures": {
+     "support": 0,
+     "oppose": 0
+    },
+    "electioneering": 0,
+    "party_coordinated": 0
+   },
+   "own_committee": {
+    "receipts": 2500002,
+    "disbursements": 2400002,
+    "coverage_end": "2026-11-23",
+    "source": "fec_bulk"
+   }
+  }
+ ],
+ "totals": {
+  "independent_expenditures": 0,
+  "electioneering": 0,
+  "party_coordinated": 0,
+  "spender_count": 0,
+  "source": "fec_bulk"
+ },
+ "spenders": [],
+ "donors_behind": null
+}

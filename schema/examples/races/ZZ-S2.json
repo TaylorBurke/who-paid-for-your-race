@@ -1,0 +1,914 @@
+{
+ "meta": {
+  "schema_version": "1.0",
+  "generated_at": "2026-12-04T00:00:00Z",
+  "data_as_of": {
+   "fec_bulk": "2026-11-30",
+   "fec_api": "2026-12-04",
+   "results": "2026-11-30",
+   "state_status": "2026-11-30"
+  },
+  "sources": [
+   {
+    "id": "fec_bulk",
+    "name": "Federal Election Commission bulk data (example)",
+    "url": "https://www.fec.gov/data/browse-data/?tab=bulk-data",
+    "retrieved": "2026-11-30",
+    "license": "Public domain (U.S. government work, FEC)"
+   },
+   {
+    "id": "results_wikipedia",
+    "name": "Wikipedia election results (example)",
+    "url": "https://en.wikipedia.org/wiki/2026_United_States_elections",
+    "retrieved": "2026-11-30",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "id": "census_adults",
+    "name": "U.S. Census Bureau population estimates (example)",
+    "url": "https://www.census.gov/programs-surveys/popest.html",
+    "retrieved": "2026-11-30",
+    "license": "Public domain (U.S. government work, Census)"
+   },
+   {
+    "id": "example_news",
+    "name": "Example news source",
+    "url": "https://example.com/story",
+    "retrieved": "2026-11-30",
+    "license": "Fact cited with attribution; text not reproduced"
+   }
+  ],
+  "methods": {
+   "pro_rata_receipts@1.0": {
+    "name": "Pro rata by committee receipts",
+    "version": "1.0",
+    "methodology_url": "/methodology#donor-attribution"
+   }
+  },
+  "example": true
+ },
+ "race": {
+  "id": "ZZ-S2",
+  "chamber": "Senate",
+  "st": "ZZ",
+  "district": null,
+  "seat_class": 2,
+  "special": false,
+  "at_large": false,
+  "status": "called",
+  "runoff_date": null,
+  "results_as_of": "2026-11-30",
+  "results_source": "results_wikipedia"
+ },
+ "flags": [],
+ "candidates": [
+  {
+   "key": "x-example-candidate-1",
+   "name": "Example Candidate 1",
+   "party": "Democratic",
+   "party_group": "D",
+   "incumbent": false,
+   "winner": true,
+   "vote_pct": 48.0,
+   "votes": 1000000,
+   "outside": {
+    "independent_expenditures": {
+     "support": 40000000,
+     "oppose": 35000000
+    },
+    "electioneering": 250000,
+    "party_coordinated": 1500000
+   },
+   "own_committee": {
+    "receipts": 2500001,
+    "disbursements": 2400001,
+    "coverage_end": "2026-11-23",
+    "source": "fec_bulk"
+   }
+  },
+  {
+   "key": "x-example-candidate-2",
+   "name": "Example Candidate 2",
+   "party": "Republican",
+   "party_group": "R",
+   "incumbent": true,
+   "winner": false,
+   "vote_pct": 44.0,
+   "votes": 950000,
+   "outside": {
+    "independent_expenditures": {
+     "support": 39000000,
+     "oppose": 34000000
+    },
+    "electioneering": 250000,
+    "party_coordinated": 1500000
+   },
+   "own_committee": {
+    "receipts": 2500002,
+    "disbursements": 2400002,
+    "coverage_end": "2026-11-23",
+    "source": "fec_bulk"
+   }
+  },
+  {
+   "key": "x-example-candidate-3",
+   "name": "Example Candidate 3",
+   "party": "Libertarian",
+   "party_group": "other",
+   "incumbent": false,
+   "winner": false,
+   "vote_pct": 0.4,
+   "votes": 900000,
+   "outside": {
+    "independent_expenditures": {
+     "support": 0,
+     "oppose": 0
+    },
+    "electioneering": 0,
+    "party_coordinated": 0
+   },
+   "own_committee": {
+    "receipts": 2500003,
+    "disbursements": 2400003,
+    "coverage_end": "2026-11-23",
+    "source": "fec_bulk"
+   }
+  },
+  {
+   "key": "x-example-candidate-4",
+   "name": "Example Candidate 4",
+   "party": "Green",
+   "party_group": "other",
+   "incumbent": false,
+   "winner": false,
+   "vote_pct": 0.4,
+   "votes": 850000,
+   "outside": {
+    "independent_expenditures": {
+     "support": 0,
+     "oppose": 0
+    },
+    "electioneering": 0,
+    "party_coordinated": 0
+   },
+   "own_committee": {
+    "receipts": 2500004,
+    "disbursements": 2400004,
+    "coverage_end": "2026-11-23",
+    "source": "fec_bulk"
+   }
+  },
+  {
+   "key": "x-example-candidate-5",
+   "name": "Example Candidate 5",
+   "party": "Independent",
+   "party_group": "other",
+   "incumbent": false,
+   "winner": false,
+   "vote_pct": 0.4,
+   "votes": 800000,
+   "outside": {
+    "independent_expenditures": {
+     "support": 0,
+     "oppose": 0
+    },
+    "electioneering": 0,
+    "party_coordinated": 0
+   },
+   "own_committee": {
+    "receipts": 2500005,
+    "disbursements": 2400005,
+    "coverage_end": "2026-11-23",
+    "source": "fec_bulk"
+   }
+  },
+  {
+   "key": "x-example-candidate-6",
+   "name": "Example Candidate 6",
+   "party": "Constitution",
+   "party_group": "other",
+   "incumbent": false,
+   "winner": false,
+   "vote_pct": 0.4,
+   "votes": 750000,
+   "outside": {
+    "independent_expenditures": {
+     "support": 0,
+     "oppose": 0
+    },
+    "electioneering": 0,
+    "party_coordinated": 0
+   },
+   "own_committee": {
+    "receipts": 2500006,
+    "disbursements": 2400006,
+    "coverage_end": "2026-11-23",
+    "source": "fec_bulk"
+   }
+  },
+  {
+   "key": "x-example-candidate-7",
+   "name": "Example Candidate 7",
+   "party": "Working Class",
+   "party_group": "other",
+   "incumbent": false,
+   "winner": false,
+   "vote_pct": 0.4,
+   "votes": 700000,
+   "outside": {
+    "independent_expenditures": {
+     "support": 0,
+     "oppose": 0
+    },
+    "electioneering": 0,
+    "party_coordinated": 0
+   },
+   "own_committee": {
+    "receipts": 2500007,
+    "disbursements": 2400007,
+    "coverage_end": "2026-11-23",
+    "source": "fec_bulk"
+   }
+  },
+  {
+   "key": "x-example-candidate-8",
+   "name": "Example Candidate 8",
+   "party": "No Labels",
+   "party_group": "other",
+   "incumbent": false,
+   "winner": false,
+   "vote_pct": 0.4,
+   "votes": 650000,
+   "outside": {
+    "independent_expenditures": {
+     "support": 0,
+     "oppose": 0
+    },
+    "electioneering": 0,
+    "party_coordinated": 0
+   },
+   "own_committee": {
+    "receipts": 2500008,
+    "disbursements": 2400008,
+    "coverage_end": "2026-11-23",
+    "source": "fec_bulk"
+   }
+  },
+  {
+   "key": "x-example-candidate-9",
+   "name": "Example Candidate 9",
+   "party": "Unity",
+   "party_group": "other",
+   "incumbent": false,
+   "winner": false,
+   "vote_pct": 0.4,
+   "votes": 600000,
+   "outside": {
+    "independent_expenditures": {
+     "support": 0,
+     "oppose": 0
+    },
+    "electioneering": 0,
+    "party_coordinated": 0
+   },
+   "own_committee": {
+    "receipts": 2500009,
+    "disbursements": 2400009,
+    "coverage_end": "2026-11-23",
+    "source": "fec_bulk"
+   }
+  },
+  {
+   "key": "x-example-candidate-10",
+   "name": "Example Candidate 10",
+   "party": "Independent",
+   "party_group": "other",
+   "incumbent": false,
+   "winner": false,
+   "vote_pct": 0.4,
+   "votes": 550000,
+   "outside": {
+    "independent_expenditures": {
+     "support": 0,
+     "oppose": 0
+    },
+    "electioneering": 0,
+    "party_coordinated": 0
+   },
+   "own_committee": {
+    "receipts": 2500010,
+    "disbursements": 2400010,
+    "coverage_end": "2026-11-23",
+    "source": "fec_bulk"
+   }
+  },
+  {
+   "key": "x-example-candidate-11",
+   "name": "Example Candidate 11",
+   "party": "Libertarian",
+   "party_group": "other",
+   "incumbent": false,
+   "winner": false,
+   "vote_pct": 0.4,
+   "votes": 500000,
+   "outside": {
+    "independent_expenditures": {
+     "support": 0,
+     "oppose": 0
+    },
+    "electioneering": 0,
+    "party_coordinated": 0
+   },
+   "own_committee": {
+    "receipts": 2500011,
+    "disbursements": 2400011,
+    "coverage_end": "2026-11-23",
+    "source": "fec_bulk"
+   }
+  },
+  {
+   "key": "x-example-candidate-12",
+   "name": "Example Candidate 12",
+   "party": "Green",
+   "party_group": "other",
+   "incumbent": false,
+   "winner": false,
+   "vote_pct": 0.4,
+   "votes": 450000,
+   "outside": {
+    "independent_expenditures": {
+     "support": 0,
+     "oppose": 0
+    },
+    "electioneering": 0,
+    "party_coordinated": 0
+   },
+   "own_committee": {
+    "receipts": 2500012,
+    "disbursements": 2400012,
+    "coverage_end": "2026-11-23",
+    "source": "fec_bulk"
+   }
+  }
+ ],
+ "totals": {
+  "independent_expenditures": 148000000,
+  "electioneering": 500000,
+  "party_coordinated": 3000000,
+  "spender_count": 10,
+  "source": "fec_bulk"
+ },
+ "spenders": [
+  {
+   "committee_id": "C99900000",
+   "name": "Example Outside Group Number 0 for a Long Committee Name",
+   "committee_type": "V",
+   "total": 7000000,
+   "by_candidate": [
+    {
+     "key": "x-example-candidate-1",
+     "support": 3000000,
+     "oppose": 0
+    },
+    {
+     "key": "x-example-candidate-2",
+     "support": 0,
+     "oppose": 4000000
+    }
+   ],
+   "undisclosed_share": {
+    "value": 0.0,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   }
+  },
+  {
+   "committee_id": "C99900001",
+   "name": "Example Outside Group Number 1 for a Long Committee Name",
+   "committee_type": "O",
+   "total": 6600000,
+   "by_candidate": [
+    {
+     "key": "x-example-candidate-1",
+     "support": 2900000,
+     "oppose": 0
+    },
+    {
+     "key": "x-example-candidate-2",
+     "support": 0,
+     "oppose": 3700000
+    }
+   ],
+   "undisclosed_share": {
+    "value": 0.05,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   }
+  },
+  {
+   "committee_id": "C99900002",
+   "name": "Example Outside Group Number 2 for a Long Committee Name",
+   "committee_type": "V",
+   "total": 6200000,
+   "by_candidate": [
+    {
+     "key": "x-example-candidate-1",
+     "support": 2800000,
+     "oppose": 0
+    },
+    {
+     "key": "x-example-candidate-2",
+     "support": 0,
+     "oppose": 3400000
+    }
+   ],
+   "undisclosed_share": {
+    "value": 0.1,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   }
+  },
+  {
+   "committee_id": "C99900003",
+   "name": "Example Outside Group Number 3 for a Long Committee Name",
+   "committee_type": "O",
+   "total": 5800000,
+   "by_candidate": [
+    {
+     "key": "x-example-candidate-1",
+     "support": 2700000,
+     "oppose": 0
+    },
+    {
+     "key": "x-example-candidate-2",
+     "support": 0,
+     "oppose": 3100000
+    }
+   ],
+   "undisclosed_share": {
+    "value": 0.15,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   }
+  },
+  {
+   "committee_id": "C99900004",
+   "name": "Example Outside Group Number 4 for a Long Committee Name",
+   "committee_type": "V",
+   "total": 5400000,
+   "by_candidate": [
+    {
+     "key": "x-example-candidate-1",
+     "support": 2600000,
+     "oppose": 0
+    },
+    {
+     "key": "x-example-candidate-2",
+     "support": 0,
+     "oppose": 2800000
+    }
+   ],
+   "undisclosed_share": {
+    "value": 0.2,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   }
+  },
+  {
+   "committee_id": "C99900005",
+   "name": "Example Outside Group Number 5 for a Long Committee Name",
+   "committee_type": "O",
+   "total": 5000000,
+   "by_candidate": [
+    {
+     "key": "x-example-candidate-1",
+     "support": 2500000,
+     "oppose": 0
+    },
+    {
+     "key": "x-example-candidate-2",
+     "support": 0,
+     "oppose": 2500000
+    }
+   ],
+   "undisclosed_share": {
+    "value": 0.25,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   }
+  },
+  {
+   "committee_id": "C99900006",
+   "name": "Example Outside Group Number 6 for a Long Committee Name",
+   "committee_type": "V",
+   "total": 4600000,
+   "by_candidate": [
+    {
+     "key": "x-example-candidate-1",
+     "support": 2400000,
+     "oppose": 0
+    },
+    {
+     "key": "x-example-candidate-2",
+     "support": 0,
+     "oppose": 2200000
+    }
+   ],
+   "undisclosed_share": {
+    "value": 0.3,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   }
+  },
+  {
+   "committee_id": "C99900007",
+   "name": "Example Outside Group Number 7 for a Long Committee Name",
+   "committee_type": "O",
+   "total": 4200000,
+   "by_candidate": [
+    {
+     "key": "x-example-candidate-1",
+     "support": 2300000,
+     "oppose": 0
+    },
+    {
+     "key": "x-example-candidate-2",
+     "support": 0,
+     "oppose": 1900000
+    }
+   ],
+   "undisclosed_share": {
+    "value": 0.35,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   }
+  },
+  {
+   "committee_id": "C99900008",
+   "name": "Example Outside Group Number 8 for a Long Committee Name",
+   "committee_type": "V",
+   "total": 3800000,
+   "by_candidate": [
+    {
+     "key": "x-example-candidate-1",
+     "support": 2200000,
+     "oppose": 0
+    },
+    {
+     "key": "x-example-candidate-2",
+     "support": 0,
+     "oppose": 1600000
+    }
+   ],
+   "undisclosed_share": {
+    "value": 0.4,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   }
+  },
+  {
+   "committee_id": "C99900009",
+   "name": "Example Outside Group Number 9 for a Long Committee Name",
+   "committee_type": "O",
+   "total": 3400000,
+   "by_candidate": [
+    {
+     "key": "x-example-candidate-1",
+     "support": 2100000,
+     "oppose": 0
+    },
+    {
+     "key": "x-example-candidate-2",
+     "support": 0,
+     "oppose": 1300000
+    }
+   ],
+   "undisclosed_share": {
+    "value": 0.45,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   }
+  }
+ ],
+ "donors_behind": {
+  "method": "pro_rata_receipts@1.0",
+  "base": 151500000,
+  "breakdown": {
+   "itemized_donors": {
+    "value": 0.62,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   },
+   "unitemized": {
+    "value": 0.08,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   },
+   "undisclosed": {
+    "value": 0.17,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   },
+   "unexplained": {
+    "value": 0.03,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   },
+   "not_analysed": {
+    "value": 0.1,
+    "estimate": true,
+    "method": "pro_rata_receipts@1.0"
+   }
+  },
+  "from_1m_donors_share": {
+   "value": 0.55,
+   "estimate": true,
+   "method": "pro_rata_receipts@1.0"
+  },
+  "top": [
+   {
+    "name": "EXAMPLE DONOR 0",
+    "type": "individual",
+    "state": "ZZ",
+    "discloses_donors": null,
+    "amount": {
+     "value": 5000000,
+     "estimate": true,
+     "method": "pro_rata_receipts@1.0"
+    },
+    "via": [
+     "C99900000",
+     "C99900001"
+    ]
+   },
+   {
+    "name": "EXAMPLE DONOR 1",
+    "type": "corporation",
+    "state": "ZZ",
+    "discloses_donors": null,
+    "amount": {
+     "value": 4500000,
+     "estimate": true,
+     "method": "pro_rata_receipts@1.0"
+    },
+    "via": [
+     "C99900001",
+     "C99900002"
+    ]
+   },
+   {
+    "name": "EXAMPLE DONOR 2",
+    "type": "nonprofit_501c4",
+    "state": "ZZ",
+    "discloses_donors": false,
+    "amount": {
+     "value": 4000000,
+     "estimate": true,
+     "method": "pro_rata_receipts@1.0"
+    },
+    "via": [
+     "C99900002",
+     "C99900003"
+    ]
+   },
+   {
+    "name": "EXAMPLE DONOR 3",
+    "type": "union",
+    "state": "ZZ",
+    "discloses_donors": null,
+    "amount": {
+     "value": 3500000,
+     "estimate": true,
+     "method": "pro_rata_receipts@1.0"
+    },
+    "via": [
+     "C99900003",
+     "C99900004"
+    ]
+   },
+   {
+    "name": "EXAMPLE DONOR 4",
+    "type": "pac",
+    "state": "ZZ",
+    "discloses_donors": null,
+    "amount": {
+     "value": 3000000,
+     "estimate": true,
+     "method": "pro_rata_receipts@1.0"
+    },
+    "via": [
+     "C99900004",
+     "C99900005"
+    ]
+   }
+  ],
+  "flow": {
+   "nodes": [
+    {
+     "id": "d0",
+     "label": "Example Donor 0",
+     "kind": "donor"
+    },
+    {
+     "id": "d1",
+     "label": "Example Donor 1",
+     "kind": "donor"
+    },
+    {
+     "id": "d2",
+     "label": "Example Donor 2",
+     "kind": "donor"
+    },
+    {
+     "id": "d3",
+     "label": "Example Donor 3",
+     "kind": "donor"
+    },
+    {
+     "id": "d4",
+     "label": "Example Donor 4",
+     "kind": "donor"
+    },
+    {
+     "id": "p0",
+     "label": "Example Nonprofit (does not disclose donors)",
+     "kind": "pass_through"
+    },
+    {
+     "id": "u",
+     "label": "Unknown source",
+     "kind": "unknown_source"
+    },
+    {
+     "id": "c0",
+     "label": "Example Outside Group Number 0",
+     "kind": "committee"
+    },
+    {
+     "id": "c1",
+     "label": "Example Outside Group Number 1",
+     "kind": "committee"
+    },
+    {
+     "id": "c2",
+     "label": "Example Outside Group Number 2",
+     "kind": "committee"
+    },
+    {
+     "id": "c3",
+     "label": "Example Outside Group Number 3",
+     "kind": "committee"
+    },
+    {
+     "id": "c4",
+     "label": "Example Outside Group Number 4",
+     "kind": "committee"
+    },
+    {
+     "id": "c5",
+     "label": "Example Outside Group Number 5",
+     "kind": "committee"
+    },
+    {
+     "id": "o",
+     "label": "Other donors and groups",
+     "kind": "other"
+    },
+    {
+     "id": "ads",
+     "label": "Ads and other outside spending in this race",
+     "kind": "ads"
+    }
+   ],
+   "links": [
+    {
+     "from": "d0",
+     "to": "c0",
+     "amount": {
+      "value": 5000000,
+      "estimate": true,
+      "method": "pro_rata_receipts@1.0"
+     }
+    },
+    {
+     "from": "d1",
+     "to": "c1",
+     "amount": {
+      "value": 4000000,
+      "estimate": true,
+      "method": "pro_rata_receipts@1.0"
+     }
+    },
+    {
+     "from": "d2",
+     "to": "c2",
+     "amount": {
+      "value": 3000000,
+      "estimate": true,
+      "method": "pro_rata_receipts@1.0"
+     }
+    },
+    {
+     "from": "d3",
+     "to": "c3",
+     "amount": {
+      "value": 2000000,
+      "estimate": true,
+      "method": "pro_rata_receipts@1.0"
+     }
+    },
+    {
+     "from": "d4",
+     "to": "c4",
+     "amount": {
+      "value": 1000000,
+      "estimate": true,
+      "method": "pro_rata_receipts@1.0"
+     }
+    },
+    {
+     "from": "u",
+     "to": "p0",
+     "amount": {
+      "value": 2000000,
+      "estimate": true,
+      "method": "pro_rata_receipts@1.0"
+     }
+    },
+    {
+     "from": "p0",
+     "to": "c5",
+     "amount": {
+      "value": 2000000,
+      "estimate": true,
+      "method": "pro_rata_receipts@1.0"
+     }
+    },
+    {
+     "from": "c0",
+     "to": "ads",
+     "amount": {
+      "value": 3000000,
+      "estimate": true,
+      "method": "pro_rata_receipts@1.0"
+     }
+    },
+    {
+     "from": "c1",
+     "to": "ads",
+     "amount": {
+      "value": 3000000,
+      "estimate": true,
+      "method": "pro_rata_receipts@1.0"
+     }
+    },
+    {
+     "from": "c2",
+     "to": "ads",
+     "amount": {
+      "value": 3000000,
+      "estimate": true,
+      "method": "pro_rata_receipts@1.0"
+     }
+    },
+    {
+     "from": "c3",
+     "to": "ads",
+     "amount": {
+      "value": 3000000,
+      "estimate": true,
+      "method": "pro_rata_receipts@1.0"
+     }
+    },
+    {
+     "from": "c4",
+     "to": "ads",
+     "amount": {
+      "value": 3000000,
+      "estimate": true,
+      "method": "pro_rata_receipts@1.0"
+     }
+    },
+    {
+     "from": "c5",
+     "to": "ads",
+     "amount": {
+      "value": 3000000,
+      "estimate": true,
+      "method": "pro_rata_receipts@1.0"
+     }
+    },
+    {
+     "from": "o",
+     "to": "ads",
+     "amount": {
+      "value": 60000000,
+      "estimate": true,
+      "method": "pro_rata_receipts@1.0"
+     }
+    }
+   ],
+   "text": "Example: five donors gave through six outside groups; one nonprofit that does not disclose its donors passed an estimated $2 million to one group."
+  }
+ }
+}

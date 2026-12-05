@@ -18,6 +18,7 @@ clean-data: sync
 
 validate: sync
 	$(UV) run python -c "import sys; sys.path.insert(0, 'scripts'); from wpfyr.validate_results import main; sys.exit(main())"
+	$(UV) run python -c "import sys; sys.path.insert(0, 'scripts'); from wpfyr.contract import main; sys.exit(main())"
 
 site:
 	@echo "site: nothing to build yet (Epic 3)"

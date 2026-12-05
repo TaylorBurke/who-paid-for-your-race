@@ -1,0 +1,273 @@
+{
+ "meta": {
+  "schema_version": "1.0",
+  "generated_at": "2026-12-04T00:00:00Z",
+  "data_as_of": {
+   "fec_bulk": "2026-11-30",
+   "fec_api": "2026-12-04",
+   "results": "2026-11-30",
+   "state_status": "2026-11-30"
+  },
+  "sources": [
+   {
+    "id": "fec_bulk",
+    "name": "Federal Election Commission bulk data (example)",
+    "url": "https://www.fec.gov/data/browse-data/?tab=bulk-data",
+    "retrieved": "2026-11-30",
+    "license": "Public domain (U.S. government work, FEC)"
+   },
+   {
+    "id": "results_wikipedia",
+    "name": "Wikipedia election results (example)",
+    "url": "https://en.wikipedia.org/wiki/2026_United_States_elections",
+    "retrieved": "2026-11-30",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "id": "census_adults",
+    "name": "U.S. Census Bureau population estimates (example)",
+    "url": "https://www.census.gov/programs-surveys/popest.html",
+    "retrieved": "2026-11-30",
+    "license": "Public domain (U.S. government work, Census)"
+   },
+   {
+    "id": "example_news",
+    "name": "Example news source",
+    "url": "https://example.com/story",
+    "retrieved": "2026-11-30",
+    "license": "Fact cited with attribution; text not reproduced"
+   }
+  ],
+  "methods": {
+   "pro_rata_receipts@1.0": {
+    "name": "Pro rata by committee receipts",
+    "version": "1.0",
+    "methodology_url": "/methodology#donor-attribution"
+   }
+  },
+  "example": true
+ },
+ "headline": [
+  {
+   "id": "example_total_cost",
+   "label": "Example: projected cost of the midterms",
+   "value": 11900000000,
+   "unit": "USD",
+   "kind": "projection",
+   "as_of": "2026-10-31",
+   "source": "example_news"
+  },
+  {
+   "id": "example_super_pac_share",
+   "label": "Example: share of super PAC money from $1M+ donors",
+   "value": 0.5,
+   "unit": "percent",
+   "kind": "estimate",
+   "method": "pro_rata_receipts@1.0",
+   "as_of": "2026-11-30",
+   "source": "fec_bulk"
+  }
+ ],
+ "concentration": {
+  "super_pac_receipts": 5000000000,
+  "from_1m_donors": {
+   "amount": 3000000000,
+   "share": 0.6,
+   "donor_count": 500
+  },
+  "itemized_donor_count": 1000000,
+  "top_donor_shares": {
+   "top10": 0.2,
+   "top50": 0.4,
+   "top100": 0.5
+  },
+  "single_donor_majority_pacs": 40,
+  "undisclosed_share": {
+   "value": 0.1,
+   "estimate": true,
+   "method": "pro_rata_receipts@1.0"
+  },
+  "by_party_group": [
+   {
+    "party_group": "D",
+    "outside_support": 1000000000,
+    "outside_oppose": 1000000000,
+    "from_1m_donors_share": {
+     "value": 0.6,
+     "estimate": true,
+     "method": "pro_rata_receipts@1.0"
+    },
+    "undisclosed_share": {
+     "value": 0.1,
+     "estimate": true,
+     "method": "pro_rata_receipts@1.0"
+    }
+   },
+   {
+    "party_group": "R",
+    "outside_support": 1000000000,
+    "outside_oppose": 1000000000,
+    "from_1m_donors_share": {
+     "value": 0.6,
+     "estimate": true,
+     "method": "pro_rata_receipts@1.0"
+    },
+    "undisclosed_share": {
+     "value": 0.1,
+     "estimate": true,
+     "method": "pro_rata_receipts@1.0"
+    }
+   },
+   {
+    "party_group": "other",
+    "outside_support": 1000000000,
+    "outside_oppose": 1000000000,
+    "from_1m_donors_share": {
+     "value": 0.6,
+     "estimate": true,
+     "method": "pro_rata_receipts@1.0"
+    },
+    "undisclosed_share": {
+     "value": 0.1,
+     "estimate": true,
+     "method": "pro_rata_receipts@1.0"
+    }
+   }
+  ],
+  "comparison": [
+   {
+    "headline_id": "example_total_cost",
+    "note": "Example: different snapshot dates."
+   }
+  ],
+  "source": "fec_bulk"
+ },
+ "unit_chart": {
+  "mark_usd": 10000000,
+  "marks_total": 500,
+  "marks_from_1m_donors": 300,
+  "donors_1m": 500,
+  "donors_all": 1000000,
+  "us_adults": 260000000,
+  "us_adults_source": "census_adults",
+  "text": "Example: 500 donors gave 60% of all super PAC money."
+ },
+ "states": [
+  {
+   "st": "XX",
+   "name": "Example District",
+   "amendment_resolution": "none",
+   "corporate_powers": "none",
+   "initiative": true,
+   "tile": [
+    0,
+    0
+   ]
+  },
+  {
+   "st": "YY",
+   "name": "Example At-large State",
+   "amendment_resolution": "none",
+   "corporate_powers": "none",
+   "initiative": true,
+   "tile": [
+    1,
+    0
+   ]
+  },
+  {
+   "st": "ZZ",
+   "name": "Example State",
+   "amendment_resolution": "none",
+   "corporate_powers": "none",
+   "initiative": true,
+   "tile": [
+    2,
+    0
+   ]
+  }
+ ],
+ "state_status_last_verified": "2026-11-30",
+ "actions": {
+  "organizations": [
+   {
+    "id": "example_org",
+    "name": "Example Organization",
+    "url": "https://example.com/",
+    "description": "Example description in our own words.",
+    "approach": [
+     "organizing"
+    ],
+    "position_on_amendment": "no_position",
+    "volunteer_url": null
+   }
+  ],
+  "library": {
+   "back_pending_bill": {
+    "title": "Ask legislators to back the bill",
+    "why": "Example reason, one sentence.",
+    "how": [
+     "Example step one.",
+     "Example step two."
+    ],
+    "org_ids": [
+     "example_org"
+    ],
+    "official_link_types": [
+     "state_legislature_bill_tracker"
+    ]
+   },
+   "pass_amendment_resolution": {
+    "title": "Ask for an amendment resolution",
+    "why": "Example reason, one sentence.",
+    "how": [
+     "Example step one.",
+     "Example step two."
+    ],
+    "org_ids": [
+     "example_org"
+    ],
+    "official_link_types": [
+     "state_legislature_bill_tracker"
+    ]
+   },
+   "join_group": {
+    "title": "Join a group near you",
+    "why": "Example reason, one sentence.",
+    "how": [
+     "Example step one.",
+     "Example step two."
+    ],
+    "org_ids": [
+     "example_org"
+    ],
+    "official_link_types": []
+   },
+   "call_congress": {
+    "title": "Ask your members of Congress",
+    "why": "Example reason, one sentence.",
+    "how": [
+     "Example step one.",
+     "Example step two."
+    ],
+    "org_ids": [
+     "example_org"
+    ],
+    "official_link_types": [
+     "house_member_contact",
+     "senate_member_contact"
+    ]
+   }
+  },
+  "talking_points": [
+   {
+    "id": "example_point",
+    "text": "Example talking point.",
+    "sources": [
+     "https://example.com/story"
+    ]
+   }
+  ]
+ },
+ "zip_shard_digits": 3
+}
