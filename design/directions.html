@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Paid For Your Race? Three design directions (A, B, C)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700;112..125,800&family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Martian+Mono:wght@400;600&family=Schibsted+Grotesk:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* ---------- Review frame (not part of any direction) ---------- */
+:root { --frame-bg:#E4E2DD; --frame-ink:#1d1d1b; --frame-muted:#55524c; }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--frame-bg); color:var(--frame-ink); font:16px/1.5 system-ui, sans-serif; }
+.frame-head { max-width:1500px; margin:0 auto; padding:28px 24px 8px; }
+.frame-head h1 { font-size:1.35rem; margin:0 0 6px; }
+.frame-head p { margin:0 0 6px; color:var(--frame-muted); max-width:78ch; }
+.views { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 6px; }
+.views button { font:inherit; font-size:.95rem; min-height:44px; padding:8px 16px; border:1px solid #8f8b83; background:#f4f3f0; color:var(--frame-ink); border-radius:6px; cursor:pointer; }
+.views button[aria-pressed="true"] { background:var(--frame-ink); color:#fff; border-color:var(--frame-ink); }
+.views button:focus-visible { outline:3px solid #1d1d1b; outline-offset:2px; }
+.grid { max-width:1500px; margin:0 auto; padding:12px 24px 64px; display:grid; gap:24px; grid-template-columns:repeat(3, minmax(0,1fr)); align-items:start; }
+.grid[data-view="one"] { grid-template-columns:minmax(0,1fr); max-width:1180px; }
+.grid[data-view="one"] > .dir:not(.is-shown) { display:none; }
+@media (max-width:1100px) { .grid { grid-template-columns:minmax(0,1fr); } }
+.label { font:700 1rem/1 system-ui, sans-serif; letter-spacing:.02em; margin:0 0 10px; display:flex; justify-content:space-between; align-items:baseline; }
+.label span { font-weight:400; color:var(--frame-muted); font-size:.85rem; }
+.dir { container-type:inline-size; }
+.sheet { overflow:hidden; }
+.spec { margin-top:14px; background:#f7f6f3; border:1px solid #c9c5bd; border-radius:8px; padding:14px 16px; font-size:.88rem; }
+.spec h3 { margin:0 0 8px; font-size:.95rem; }
+.spec dl { display:grid; grid-template-columns:7.5em 1fr; gap:4px 10px; margin:0; }
+.spec dt { color:var(--frame-muted); }
+.spec dd { margin:0; }
+.swatches { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; padding:0; list-style:none; }
+.swatches li { display:flex; align-items:center; gap:6px; font:12px/1.2 ui-monospace, monospace; }
+.swatches i { width:22px; height:22px; border-radius:4px; border:1px solid rgba(0,0,0,.25); display:inline-block; }
+.example-note { font:600 11px/1.2 system-ui, sans-serif; letter-spacing:.04em; text-transform:uppercase; }
+.replay { font:inherit; font-size:.85rem; min-height:44px; padding:6px 14px; margin-top:10px; border:1px solid #8f8b83; background:#fff; border-radius:6px; cursor:pointer; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* ======================================================================
+   Direction: OVAL (paper ballot)
+   ====================================================================== */
+.d-oval { --ground:#F6F1E3; --ink:#1B1B1B; --ink-2:#4a463d; --tint:#E8D9A8; --rule:#1B1B1B;
+  --for:#008AA3; --against:#CC5A00; --body:"Public Sans", system-ui, sans-serif; --head:"Archivo", "Public Sans", sans-serif; }
+.d-oval .sheet { background:var(--ground); color:var(--ink); font-family:var(--body); position:relative; padding:0 0 28px; }
+.d-oval .sheet::selection, .d-oval .sheet *::selection { background:var(--tint); }
+.d-oval .band { background:var(--tint); border-bottom:2px solid var(--rule); padding:10px 20px 10px 40px; font:600 .78rem/1.3 var(--body); letter-spacing:.03em; display:flex; justify-content:space-between; gap:12px; }
+.d-oval .reg { position:absolute; width:14px; height:14px; border-top:3px solid var(--ink); border-left:3px solid var(--ink); }
+.d-oval .reg.r1 { top:48px; left:10px; } .d-oval .reg.r2 { top:48px; right:10px; transform:scaleX(-1); }
+.d-oval .timing { position:absolute; left:12px; top:96px; bottom:24px; width:8px;
+  background:repeating-linear-gradient(to bottom, var(--ink) 0 5px, transparent 5px 26px); }
+.d-oval .inner { padding:22px 20px 0 40px; }
+.d-oval h2 { font:800 clamp(1.9rem, 6.2cqi, 3.4rem)/1.04 var(--head); font-stretch:118%; letter-spacing:-.015em; margin:4px 0 12px; max-width:16ch; }
+.d-oval .lede { font-size:1.05rem; max-width:44ch; margin:0 0 20px; color:var(--ink-2); }
+.d-oval .contest { border:2px solid var(--rule); background:#fffdf6; margin:0 0 22px; }
+.d-oval .contest > header { background:var(--ink); color:var(--ground); padding:8px 12px; font:700 .8rem/1.2 var(--head); font-stretch:122%; letter-spacing:.06em; text-transform:uppercase; }
+.d-oval .contest > header small { display:block; font:400 .78rem/1.3 var(--body); letter-spacing:0; text-transform:none; opacity:.85; }
+.d-oval .zip { padding:14px 12px 16px; display:grid; gap:10px; }
+.d-oval .zip label { font-weight:600; }
+.d-oval .zip-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.d-oval .zip input { font:600 1.6rem/1 var(--body); font-variant-numeric:tabular-nums; letter-spacing:.18em; width:7.2em; padding:8px 4px; border:0; border-bottom:2px solid var(--ink); background:transparent; color:var(--ink); }
+.d-oval .zip input:focus-visible { outline:3px solid var(--for); outline-offset:3px; }
+.d-oval .go { font:700 1rem/1 var(--body); min-height:48px; padding:0 22px; background:var(--ink); color:var(--ground); border:0; cursor:pointer; }
+.d-oval .go:focus-visible { outline:3px solid var(--for); outline-offset:3px; }
+.d-oval .hint { font-size:.85rem; color:var(--ink-2); margin:0; }
+.d-oval .cand { display:grid; grid-template-columns:22px 1fr; gap:4px 10px; padding:12px 12px; border-top:1px solid rgba(27,27,27,.35); }
+.d-oval .cand:first-of-type { border-top:0; }
+.d-oval .oval { width:20px; height:13px; margin-top:4px; }
+.d-oval .oval ellipse { fill:transparent; stroke:var(--ink); stroke-width:1.6; }
+.d-oval .oval.won ellipse { fill:var(--ink); }
+.d-oval .name { font-weight:600; }
+.d-oval .name em { font-style:normal; font-weight:400; color:var(--ink-2); }
+.d-oval .bars { grid-column:2; display:grid; gap:5px; margin-top:4px; }
+.d-oval .bar { display:grid; grid-template-columns:4.6em 1fr auto; gap:8px; align-items:center; font-size:.82rem; font-variant-numeric:tabular-nums; }
+.d-oval .bar b { height:10px; display:block; border-radius:0 3px 3px 0; transform-origin:left; }
+.d-oval .bar.for b { background:var(--for); } .d-oval .bar.against b { background:var(--against); }
+.d-oval .scale-note { font-size:.78rem; color:var(--ink-2); padding:8px 12px 12px; margin:0; border-top:1px solid rgba(27,27,27,.35); }
+.d-oval .big { font:800 clamp(2.6rem, 11cqi, 5.4rem)/1 var(--head); font-stretch:115%; letter-spacing:-.02em; margin:28px 0 6px; font-variant-numeric:proportional-nums; }
+.d-oval .src { font-size:.8rem; color:var(--ink-2); }
+.d-oval .src a { color:inherit; text-underline-offset:3px; }
+.d-oval .units { display:grid; grid-template-columns:repeat(20, 1fr); gap:5px 4px; margin:14px 0 6px; max-width:420px; }
+.d-oval .units svg { width:100%; height:auto; }
+.d-oval .units ellipse { fill:transparent; stroke:var(--ink); stroke-width:1.4; }
+.d-oval .units .f ellipse { fill:var(--ink); }
+
+/* ======================================================================
+   Direction: TAPE (itemized receipt)
+   ====================================================================== */
+.d-tape { --bg:#E9E6DF; --paper:#FFFFFC; --ink:#262624; --ink-2:#5a5852; --stamp:#5B2A86;
+  --body:"Literata", Georgia, serif; --head:"Bricolage Grotesque", system-ui, sans-serif; --fig:"Martian Mono", ui-monospace, monospace; }
+.d-tape .sheet { background:var(--bg); color:var(--ink); font-family:var(--body); padding:26px 18px 34px; }
+.d-tape .sheet *::selection { background:#dcd3ea; }
+.d-tape h2 { font:800 clamp(1.9rem, 6.6cqi, 3.5rem)/1.02 var(--head); letter-spacing:-.025em; margin:0 0 12px; max-width:15ch; }
+.d-tape .lede { font-size:1.05rem; line-height:1.6; max-width:44ch; margin:0 0 22px; color:var(--ink-2); }
+.d-tape .tape { --w:min(100%, 380px); width:var(--w); background:var(--paper); padding:22px 20px 26px; position:relative; filter:drop-shadow(0 6px 10px rgba(60,52,40,.14));
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/14px 51% repeat-x, linear-gradient(#000 0 0) top/100% 50% no-repeat;
+          mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/14px 51% repeat-x, linear-gradient(#000 0 0) top/100% 50% no-repeat; }
+.d-tape .tape + .tape { margin-top:26px; }
+.d-tape .mono { font:400 .8rem/1.55 var(--fig); font-variant-numeric:tabular-nums; }
+.d-tape .center { text-align:center; }
+.d-tape .rule { border:0; border-top:1px dashed var(--ink); margin:10px 0; }
+.d-tape .line { display:flex; gap:6px; align-items:baseline; }
+.d-tape .line .dots { flex:1; border-bottom:1px dotted var(--ink-2); transform:translateY(-3px); min-width:12px; }
+.d-tape .zip label { display:block; font:600 .8rem/1.4 var(--fig); margin:6px 0; }
+.d-tape .zip input { font:600 1.5rem/1 var(--fig); letter-spacing:.4em; width:100%; padding:10px 0 10px .4em; border:1px solid var(--ink); background:var(--paper); color:var(--ink); }
+.d-tape .zip input:focus-visible, .d-tape .go:focus-visible { outline:3px solid var(--stamp); outline-offset:3px; }
+.d-tape .go { margin-top:10px; width:100%; min-height:48px; font:600 .9rem/1 var(--fig); letter-spacing:.06em; background:var(--ink); color:var(--paper); border:0; cursor:pointer; }
+.d-tape .hint { font:400 .78rem/1.5 var(--fig); color:var(--ink-2); margin:8px 0 0; }
+.d-tape .item { margin:8px 0 2px; font-weight:600; }
+.d-tape .bar { height:9px; margin:4px 0 8px; transform-origin:left; }
+.d-tape .bar.for { background:var(--ink); }
+.d-tape .bar.against { background:repeating-linear-gradient(135deg, var(--ink) 0 2px, transparent 2px 5px); outline:1px solid var(--ink); outline-offset:-1px; }
+.d-tape .total { font:600 1rem/1.4 var(--fig); }
+.d-tape .big { font:800 clamp(2.6rem, 11cqi, 5.2rem)/1 var(--head); letter-spacing:-.03em; color:var(--stamp); margin:30px 0 4px; }
+.d-tape .src { font-size:.82rem; color:var(--ink-2); }
+.d-tape .src a { color:inherit; text-underline-offset:3px; }
+.d-tape .units { display:grid; grid-template-columns:repeat(20, 1fr); gap:3px; margin:10px 0; }
+.d-tape .units i { aspect-ratio:1; background:repeating-linear-gradient(135deg, var(--ink-2) 0 1px, transparent 1px 4px); outline:1px solid var(--ink-2); outline-offset:-1px; }
+.d-tape .units i.f { background:var(--ink); outline-color:var(--ink); }
+.d-tape .tape.printing > * { animation:print-in 360ms ease-out both; animation-delay:calc(var(--i, 0) * 90ms); }
+@keyframes print-in { from { clip-path:inset(0 0 100% 0); transform:translateY(-6px); } to { clip-path:inset(0 0 0 0); transform:none; } }
+
+/* ======================================================================
+   Direction: NOTICE (paid-for-by disclaimer)
+   ====================================================================== */
+.d-notice { --ground:#FFFFFF; --ink:#111111; --ink-2:#4d4d4d; --hair:#111111;
+  --for:#14804A; --against:#9B3BA8; --body:"Source Serif 4", Georgia, serif; --head:"Schibsted Grotesk", system-ui, sans-serif; }
+.d-notice .sheet { background:var(--ground); color:var(--ink); font-family:var(--body); padding:26px 22px 34px; border:1px solid #cfcfcf; }
+.d-notice .sheet *::selection { background:#e3f0e8; }
+.d-notice h2 { font:800 clamp(1.9rem, 6.4cqi, 3.5rem)/1.03 var(--head); letter-spacing:-.025em; margin:0 0 12px; max-width:17ch; }
+.d-notice .lede { font-size:1.08rem; line-height:1.6; max-width:46ch; margin:0 0 22px; color:var(--ink-2); }
+.d-notice .box { border:1px solid var(--hair); padding:16px 16px 18px; margin:0 0 18px; }
+.d-notice .pfb { font:700 clamp(1.15rem, 4.2cqi, 1.6rem)/1.35 var(--head); letter-spacing:-.01em; }
+.d-notice .pfb { margin:0 0 14px; }
+.d-notice .pfb .blank { display:inline-block; width:9ch; border-bottom:2px solid var(--ink); transform:translateY(-.15em); }
+.d-notice .pfb-zip { margin:0; font:500 1rem/1.3 var(--head); display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+.d-notice .pfb-zip input { font:700 1.4rem/1.2 var(--head); width:6.2ch; border:0; border-bottom:2px solid var(--ink); padding:0 .1em; background:transparent; color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:.06em; }
+.d-notice .pfb-zip input::placeholder { color:#9a9a9a; }
+.d-notice .pfb-zip input:focus-visible, .d-notice .go:focus-visible { outline:3px solid var(--for); outline-offset:3px; }
+.d-notice .fine { font:400 .82rem/1.45 var(--head); color:var(--ink-2); margin:10px 0 0; }
+.d-notice .go { margin-top:14px; min-height:48px; padding:0 22px; font:700 1rem/1 var(--head); background:var(--ink); color:#fff; border:0; cursor:pointer; }
+.d-notice .spender { border:1px solid var(--hair); padding:12px 14px 14px; margin:0 0 12px; }
+.d-notice .spender .who { font:700 .98rem/1.35 var(--head); }
+.d-notice .spender .legal { font:400 .78rem/1.4 var(--head); color:var(--ink-2); margin:2px 0 10px; }
+.d-notice .row { display:grid; grid-template-columns:minmax(7.5em, 34%) 1fr auto; gap:8px; align-items:center; font:500 .84rem/1.3 var(--head); font-variant-numeric:tabular-nums; margin:4px 0; }
+.d-notice .row b { height:10px; display:block; transform-origin:left; border-radius:0 2px 2px 0; }
+.d-notice .row.for b { background:var(--for); } .d-notice .row.against b { background:var(--against); }
+.d-notice .big { font:800 clamp(2.6rem, 11cqi, 5.4rem)/1 var(--head); letter-spacing:-.035em; margin:30px 0 4px; }
+.d-notice .src { font-size:.82rem; color:var(--ink-2); }
+.d-notice .src a { color:inherit; text-underline-offset:3px; }
+.d-notice .units { display:grid; grid-template-columns:repeat(20, 1fr); gap:0; margin:12px 0; border-top:1px solid var(--hair); border-left:1px solid var(--hair); max-width:440px; }
+.d-notice .units i { aspect-ratio:1; border-right:1px solid var(--hair); border-bottom:1px solid var(--hair); }
+.d-notice .units i.f { background:var(--ink); box-shadow:inset 0 0 0 2px var(--ground); }
+.d-notice .draw { animation:draw-box 520ms ease-out both; }
+@keyframes draw-box { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+
+/* Motion shared */
+.grow { animation:grow 600ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes grow { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .grow, .draw, .d-tape .tape.printing > *, .pen { animation:none !important; }
+}
+.pen { stroke-dasharray:60; stroke-dashoffset:60; animation:pen 500ms ease-out forwards; }
+@keyframes pen { to { stroke-dashoffset:0; } }
+</style>
+</head>
+<body>
+<header class="frame-head">
+  <h1>Three design directions for “Who Paid For Your Race?”</h1>
+  <p>Each column is one direction: palette, type, chart style and motion, shown on the same three pieces of the page (the first screen with the ZIP field, one race card, the “515” beat). Labels are neutral on purpose. Judge which you would want to read on your phone; the key is kept separately.</p>
+  <p>Candidate names, groups, ZIP 99901 and dollar amounts in the race cards are <strong>example data</strong>. The $11.9 billion and 515-donor figures are real and sourced. Try the ZIP field (any 5 digits) and the replay buttons to see each direction's motion; with reduced motion on, you see the end state.</p>
+  <div class="views" role="group" aria-label="View">
+    <button type="button" data-view="all" aria-pressed="true">Side by side</button>
+    <button type="button" data-view="A" aria-pressed="false">A only</button>
+    <button type="button" data-view="B" aria-pressed="false">B only</button>
+    <button type="button" data-view="C" aria-pressed="false">C only</button>
+  </div>
+</header>
+
+<main class="grid" data-view="all">
+
+<!-- ============================== A ============================== -->
+<section class="dir d-oval" data-id="A" aria-labelledby="la">
+  <p class="label" id="la">Direction A <span>light, paper</span></p>
+  <div class="sheet">
+    <div class="band"><span>GENERAL ELECTION · NOVEMBER 3, 2026</span><span>Who paid for your race</span></div>
+    <span class="reg r1" aria-hidden="true"></span><span class="reg r2" aria-hidden="true"></span>
+    <span class="timing" aria-hidden="true"></span>
+    <div class="inner">
+      <h2>Who paid for the ads in your race?</h2>
+      <p class="lede">Outside groups spent billions on the 2026 midterms. Type your ZIP code to see who spent for and against the candidates on your ballot, and who funded them.</p>
+
+      <form class="contest" data-form>
+        <header>Write in your ZIP code<small>Your ZIP stays in your browser. We only load our own files.</small></header>
+        <div class="zip">
+          <label for="zip-a">ZIP code</label>
+          <div class="zip-row">
+            <input id="zip-a" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="99901" aria-describedby="hint-a">
+            <button class="go" type="submit">Show my races</button>
+          </div>
+          <p class="hint" id="hint-a" data-hint>5 digits. Example: 99901 (example data).</p>
+        </div>
+      </form>
+
+      <article class="contest" data-card aria-label="Example race card">
+        <header>U.S. House · Example District 1<small><span class="example-note">Example data</span> · Outside spending for and against each candidate</small></header>
+        <div class="cand">
+          <svg class="oval won" viewBox="0 0 20 13" aria-hidden="true"><ellipse class="pen" cx="10" cy="6.5" rx="8.6" ry="5.4"/></svg>
+          <div class="name">Example Candidate A <em>(Democratic)</em> · won, 52.1%</div>
+          <div class="bars">
+            <div class="bar for"><span>For</span><b class="grow" style="width:84%"></b><span>$4.2M</span></div>
+            <div class="bar against"><span>Against</span><b class="grow" style="width:56%"></b><span>$2.8M</span></div>
+          </div>
+        </div>
+        <div class="cand">
+          <svg class="oval" viewBox="0 0 20 13" aria-hidden="true"><ellipse cx="10" cy="6.5" rx="8.6" ry="5.4"/></svg>
+          <div class="name">Example Candidate B <em>(Republican)</em> · 47.9%</div>
+          <div class="bars">
+            <div class="bar for"><span>For</span><b class="grow" style="width:62%"></b><span>$3.1M</span></div>
+            <div class="bar against"><span>Against</span><b class="grow" style="width:100%"></b><span>$5.0M</span></div>
+          </div>
+        </div>
+        <p class="scale-note">Every contest on the page uses one dollar scale, so a quiet race looks quiet. Party is printed as on a ballot; colour means for or against, never party.</p>
+      </article>
+
+      <p class="big">$11.9 billion</p>
+      <p class="src">Projected cost of the 2026 midterms, candidates plus outside groups. OpenSecrets projection, as reported by <a href="https://www.tampafp.com/midterm-election-spending-poised-to-shatter-records-at-nearly-12-billion/">Tampa Free Press</a>.</p>
+      <h3 style="font:700 1.15rem/1.3 var(--head); font-stretch:115%; margin:26px 0 4px;">515 donors gave 73% of super PAC money</h3>
+      <p class="src">Each oval is 1% of super PAC money. Filled: from 515 donors who each gave $1 million or more. Source: <a href="https://www.citizen.org/article/millionaires-and-billionaires-fuel-2026-super-pac-spending/">Public Citizen</a>.</p>
+      <div class="units" data-units="oval" role="img" aria-label="100 ovals, 73 filled: 73% of super PAC money came from 515 donors."></div>
+      <button class="replay" type="button" data-replay>Replay motion</button>
+    </div>
+  </div>
+  <div class="spec">
+    <h3>Direction A</h3>
+    <dl>
+      <dt>World</dt><dd>The paper ballot: contest blocks, ovals, registration and timing marks, square corners.</dd>
+      <dt>Type</dt><dd>Public Sans (reading) · Archivo, extra wide (contest headers, big figures)</dd>
+      <dt>Colour</dt><dd>Restrained. Ballot cream and ink; one tint band. For/against: teal and burnt orange, never party colours.</dd>
+      <dt>Charts</dt><dd>Bars grow out of each candidate's oval on one shared scale; unit chart of ovals.</dd>
+      <dt>Motion</dt><dd>The winner's oval is inked in with a pen stroke, then the bars extend. One moment per card.</dd>
+    </dl>
+    <ul class="swatches" aria-label="Palette">
+      <li><i style="background:#F6F1E3"></i>#F6F1E3</li><li><i style="background:#1B1B1B"></i>#1B1B1B</li><li><i style="background:#E8D9A8"></i>#E8D9A8</li><li><i style="background:#008AA3"></i>for #008AA3</li><li><i style="background:#CC5A00"></i>against #CC5A00</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== B ============================== -->
+<section class="dir d-tape" data-id="B" aria-labelledby="lb">
+  <p class="label" id="lb">Direction B <span>light, paper</span></p>
+  <div class="sheet">
+    <h2>Who paid for the ads in your race?</h2>
+    <p class="lede">The FEC calls political donations “receipts”. Type your ZIP code and we print the receipt for your races: who spent for and against each candidate, and who funded them.</p>
+
+    <form class="tape mono zip" data-form>
+      <div class="center">WHO PAID FOR YOUR RACE<br>2026 GENERAL ELECTION</div>
+      <hr class="rule">
+      <label for="zip-b">ENTER ZIP CODE</label>
+      <input id="zip-b" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="99901" aria-describedby="hint-b">
+      <button class="go" type="submit">PRINT MY RECEIPT</button>
+      <p class="hint" id="hint-b" data-hint>5 digits. Example: 99901 (example data). Your ZIP stays in your browser.</p>
+    </form>
+
+    <article class="tape mono" data-card aria-label="Example race card">
+      <div class="center">U.S. HOUSE · EXAMPLE DISTRICT 1<br><span class="example-note">Example data</span></div>
+      <hr class="rule">
+      <div class="item">EXAMPLE CANDIDATE A (DEM) · WON 52.1%</div>
+      <div class="line"><span>FOR</span><span class="dots"></span><span>$4,200,000</span></div><div class="bar for" style="width:84%"></div>
+      <div class="line"><span>AGAINST</span><span class="dots"></span><span>$2,800,000</span></div><div class="bar against" style="width:56%"></div>
+      <div class="item">EXAMPLE CANDIDATE B (REP) · 47.9%</div>
+      <div class="line"><span>FOR</span><span class="dots"></span><span>$3,100,000</span></div><div class="bar for" style="width:62%"></div>
+      <div class="line"><span>AGAINST</span><span class="dots"></span><span>$5,000,000</span></div><div class="bar against" style="width:100%"></div>
+      <hr class="rule">
+      <div class="line total"><span>OUTSIDE TOTAL</span><span class="dots"></span><span>$15,100,000</span></div>
+      <div class="line"><span>SPENDERS</span><span class="dots"></span><span>7</span></div>
+      <hr class="rule">
+      <div class="center">SOLID = FOR · HATCHED = AGAINST<br>ONE INK. COLOUR NEVER MEANS PARTY.</div>
+    </article>
+
+    <p class="big">$11.9 billion</p>
+    <p class="src">Projected cost of the 2026 midterms, candidates plus outside groups. OpenSecrets projection, as reported by <a href="https://www.tampafp.com/midterm-election-spending-poised-to-shatter-records-at-nearly-12-billion/">Tampa Free Press</a>.</p>
+    <h3 style="font:800 1.25rem/1.25 var(--head); letter-spacing:-.01em; margin:26px 0 4px;">515 donors gave 73% of super PAC money</h3>
+    <p class="src">Each square is 1% of super PAC money. Solid: from 515 donors who each gave $1 million or more. Source: <a href="https://www.citizen.org/article/millionaires-and-billionaires-fuel-2026-super-pac-spending/">Public Citizen</a>.</p>
+    <div class="tape"><div class="units" data-units="tape" role="img" aria-label="100 squares, 73 solid: 73% of super PAC money came from 515 donors."></div></div>
+    <button class="replay" type="button" data-replay>Replay motion</button>
+  </div>
+  <div class="spec">
+    <h3>Direction B</h3>
+    <dl>
+      <dt>World</dt><dd>The itemized receipt: thermal tape with a torn edge, dotted leaders, subtotals and a total.</dd>
+      <dt>Type</dt><dd>Literata (reading) · Bricolage Grotesque (headlines) · Martian Mono (figures and line items only)</dd>
+      <dt>Colour</dt><dd>One ink plus one stamp violet for the single big figure. For/against by texture (solid vs hatched), so it survives any colour blindness and black-and-white printing.</dd>
+      <dt>Charts</dt><dd>Line items with bars under them; unit chart of squares on the tape.</dd>
+      <dt>Motion</dt><dd>Your receipt prints: lines roll out of the slot one after another.</dd>
+    </dl>
+    <ul class="swatches" aria-label="Palette">
+      <li><i style="background:#E9E6DF"></i>#E9E6DF</li><li><i style="background:#FFFFFC"></i>#FFFFFC</li><li><i style="background:#262624"></i>#262624</li><li><i style="background:#5B2A86"></i>stamp #5B2A86</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== C ============================== -->
+<section class="dir d-notice" data-id="C" aria-labelledby="lc">
+  <p class="label" id="lc">Direction C <span>light, print</span></p>
+  <div class="sheet">
+    <h2>Every political ad says who paid for it. Few people read the line.</h2>
+    <p class="lede">Outside groups spent billions on the 2026 midterms. Type your ZIP code to fill in the blank for your own races: who paid, for and against whom, and who funded them.</p>
+
+    <form class="box" data-form>
+      <p class="pfb" aria-hidden="true">Paid for by <span class="blank"></span></p>
+      <p class="pfb-zip"><label for="zip-c">Your ZIP code</label> <input id="zip-c" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="99901" aria-describedby="hint-c"></p>
+      <button class="go" type="submit">Show who paid</button>
+      <p class="fine" id="hint-c" data-hint>5 digits. Example: 99901 (example data). Your ZIP stays in your browser; we only load our own files.</p>
+    </form>
+
+    <article data-card aria-label="Example race card">
+      <p style="font:700 .95rem/1.3 var(--head); margin:0 0 8px;">U.S. House · Example District 1 <span class="example-note" style="color:var(--ink-2)">· Example data</span></p>
+      <div class="spender draw">
+        <div class="who">Paid for by Example Outside Group One</div>
+        <div class="legal">and not authorized by any candidate or candidate's committee.</div>
+        <div class="row for"><span>For Candidate A (D)</span><b class="grow" style="width:84%"></b><span>$4.2M</span></div>
+        <div class="row against"><span>Against Candidate B (R)</span><b class="grow" style="width:60%"></b><span>$3.0M</span></div>
+      </div>
+      <div class="spender draw" style="animation-delay:160ms">
+        <div class="who">Paid for by Example Outside Group Two</div>
+        <div class="legal">and not authorized by any candidate or candidate's committee.</div>
+        <div class="row for"><span>For Candidate B (R)</span><b class="grow" style="width:62%"></b><span>$3.1M</span></div>
+        <div class="row against"><span>Against Candidate A (D)</span><b class="grow" style="width:56%"></b><span>$2.8M</span></div>
+      </div>
+      <p class="fine">Each box is one spender, written as the disclaimer on its ads. Green for, violet against; party is a letter, never a colour.</p>
+    </article>
+
+    <p class="big">$11.9 billion</p>
+    <p class="src">Projected cost of the 2026 midterms, candidates plus outside groups. OpenSecrets projection, as reported by <a href="https://www.tampafp.com/midterm-election-spending-poised-to-shatter-records-at-nearly-12-billion/">Tampa Free Press</a>.</p>
+    <h3 style="font:800 1.25rem/1.25 var(--head); letter-spacing:-.015em; margin:26px 0 4px;">515 donors gave 73% of super PAC money</h3>
+    <p class="src">Each cell is 1% of super PAC money. Filled: from 515 donors who each gave $1 million or more. Source: <a href="https://www.citizen.org/article/millionaires-and-billionaires-fuel-2026-super-pac-spending/">Public Citizen</a>.</p>
+    <div class="units" data-units="notice" role="img" aria-label="100 cells, 73 filled: 73% of super PAC money came from 515 donors."></div>
+    <button class="replay" type="button" data-replay>Replay motion</button>
+  </div>
+  <div class="spec">
+    <h3>Direction C</h3>
+    <dl>
+      <dt>World</dt><dd>The legal disclaimer every ad must carry: black hairline boxes, plain grotesk, white page.</dd>
+      <dt>Type</dt><dd>Source Serif 4 (reading) · Schibsted Grotesk (headlines, disclaimers, figures)</dd>
+      <dt>Colour</dt><dd>Restrained: black on white. For/against: green and violet, never party colours.</dd>
+      <dt>Charts</dt><dd>Each spender is its own “Paid for by” box with for/against bars; unit chart as a ruled grid.</dd>
+      <dt>Motion</dt><dd>Disclaimer boxes draw in left to right as they enter, then the bars extend.</dd>
+    </dl>
+    <ul class="swatches" aria-label="Palette">
+      <li><i style="background:#FFFFFF"></i>#FFFFFF</li><li><i style="background:#111111"></i>#111111</li><li><i style="background:#14804A"></i>for #14804A</li><li><i style="background:#9B3BA8"></i>against #9B3BA8</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script>
+// Unit charts: 100 marks, 73 filled (Public Citizen: 515 donors, 73% of super PAC money).
+for (const el of document.querySelectorAll('[data-units]')) {
+  const kind = el.dataset.units;
+  for (let i = 0; i < 100; i++) {
+    const filled = i < 73;
+    if (kind === 'oval') {
+      const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      s.setAttribute('viewBox', '0 0 20 13'); s.setAttribute('aria-hidden', 'true');
+      if (filled) s.classList.add('f');
+      s.innerHTML = '<ellipse cx="10" cy="6.5" rx="8.4" ry="5.2"/>';
+      el.append(s);
+    } else {
+      const m = document.createElement('i'); if (filled) m.className = 'f'; el.append(m);
+    }
+  }
+}
+// Replay: restart each direction's animations.
+function replay(dir) {
+  const anim = dir.querySelectorAll('.grow, .draw, .pen');
+  anim.forEach(a => { a.style.animation = 'none'; void a.offsetWidth; a.style.animation = ''; });
+  dir.querySelectorAll('.tape').forEach(t => { t.classList.remove('printing'); [...t.children].forEach((c, i) => c.style.setProperty('--i', i)); void t.offsetWidth; t.classList.add('printing'); });
+}
+document.querySelectorAll('[data-replay]').forEach(b => b.addEventListener('click', () => replay(b.closest('.dir'))));
+// ZIP fields: validate, then replay the card (example data only).
+document.querySelectorAll('[data-form]').forEach(f => f.addEventListener('submit', e => {
+  e.preventDefault();
+  const input = f.querySelector('input'); const hint = f.querySelector('[data-hint]');
+  if (!/^\d{5}$/.test(input.value)) { hint.textContent = 'Please enter 5 digits, for example 99901.'; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+  input.removeAttribute('aria-invalid');
+  hint.textContent = 'Showing example data for ' + input.value + '. The real page will load your races.';
+  const dir = f.closest('.dir'); replay(dir); dir.querySelector('[data-card]').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+}));
+// View switcher.
+const grid = document.querySelector('.grid');
+document.querySelectorAll('.views button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.views button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const v = b.dataset.view;
+  grid.dataset.view = v === 'all' ? 'all' : 'one';
+  document.querySelectorAll('.dir').forEach(d => d.classList.toggle('is-shown', d.dataset.id === v));
+}));
+document.querySelectorAll('.d-tape .tape').forEach(t => { [...t.children].forEach((c, i) => c.style.setProperty('--i', i)); t.classList.add('printing'); });
+</script>
+</body>
+</html>

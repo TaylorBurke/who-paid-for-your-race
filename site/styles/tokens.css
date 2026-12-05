@@ -1,0 +1,70 @@
+/* Design tokens: "Optical-scan ballot" (picked 2026-12-04, issue #23).
+   Every colour, font, size, rule and duration on the site comes from here.
+   See docs/design.md for what each token is for and the rules around them. */
+
+:root {
+  /* Colour: ballot paper and ink */
+  --color-ground: #F6F1E3;        /* ballot cream, page background */
+  --color-paper: #FFFDF6;         /* inside a contest block */
+  --color-ink: #1B1B1B;           /* text, rules, header bars, the action button */
+  --color-ink-2: #4A463D;         /* secondary text: ledes, hints, sources */
+  --color-hairline: rgb(27 27 27 / .35);
+  --color-tint: #E8D9A8;          /* the one process tint: top band, text selection */
+
+  /* Colour: data. For/against only, never party. Validated for CVD and contrast. */
+  --color-for: #008AA3;
+  --color-against: #CC5A00;
+
+  /* Type. Both fonts are OFL and self-hosted from site/fonts/ (no third-party requests). */
+  --font-body: "Public Sans", system-ui, sans-serif;
+  --font-head: "Archivo", "Public Sans", system-ui, sans-serif;
+  --head-stretch: 118%;           /* Archivo width axis: wide, like ballot contest titles */
+  --head-stretch-bar: 122%;       /* black contest header bars, caps */
+
+  --text-xs: .78rem;              /* scale notes, header-bar subtitles */
+  --text-sm: .85rem;              /* hints, sources, bar labels */
+  --text-base: 1rem;
+  --text-lede: 1.05rem;
+  --text-zip: 1.6rem;             /* the ZIP write-in field */
+  --text-h2: clamp(1.9rem, 6.2cqi, 3.4rem);
+  --text-figure: clamp(2.6rem, 11cqi, 5.4rem);   /* the one large figure per section */
+  --leading-tight: 1.04;
+  --leading-body: 1.5;
+  --measure: 44ch;
+
+  /* Space: one scale, 4px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --gutter-marks: 40px;           /* left edge reserved for the timing-mark column */
+
+  /* Rules and shapes. Square corners everywhere; ovals are the only round shape. */
+  --rule-contest: 2px solid var(--color-ink);
+  --rule-candidate: 1px solid var(--color-hairline);
+  --radius: 0;
+  --bar-height: 10px;
+  --bar-end-radius: 0 3px 3px 0;  /* data end only; the baseline end stays square */
+  --oval-w: 20px;
+  --oval-h: 13px;
+  --oval-stroke: 1.6px;
+  --target-min: 48px;             /* buttons and inputs */
+  --focus-ring: 3px solid var(--color-for);
+  --focus-offset: 3px;
+
+  /* Motion. One moment per contest: the oval inks in, then the bars extend. */
+  --ease-pen: cubic-bezier(.45, 0, .2, 1);
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-ink: 500ms;               /* pen stroke around the winner's oval */
+  --dur-fill: 160ms;              /* oval fill after the stroke */
+  --dur-bar: 600ms;
+  --stagger: 70ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-ink: 0ms; --dur-fill: 0ms; --dur-bar: 0ms; --stagger: 0ms; }
+}
