@@ -7,7 +7,8 @@ data/processed/ie_spender_committees.csv; nothing large is extracted.
 
 Writes Parquet to $WPFYR_RAW_DIR/fec/parquet/:
   receipts_individual_2026.parquet, receipts_committee_2026.parquet, receipts_summary_2026.parquet
-and data/processed/receipts_coverage_top50.csv.
+and data/processed/receipts_coverage_top50_bulk_only.csv. Run 41_fec_api_receipts.py next: it
+closes the gap with the API and writes the final data/processed/receipts_coverage_top50.csv.
 
 PRIVACY: rows contain individual donors' names and addresses. Federal law (52 U.S.C.
 30111(a)(4)) bars using them to solicit contributions or for commercial purposes. Keep
@@ -19,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import sys
-from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -30,11 +30,16 @@ from wpfyr.fec_receipts import (
     coverage, normalise_receipts, receipts_only, parse_webk, stream_filter, top_spenders,
 )
 from wpfyr.paths import REPO_ROOT, raw_dir
-from wpfyr.provenance import download, open_zip_member
+from wpfyr.provenance import download, load_manifest, open_zip_member
 
 LICENSE = "Public domain (U.S. government work, FEC)"
 BASE = "https://www.fec.gov/files/bulk-downloads/2026/"
 PROCESSED = REPO_ROOT / "data" / "processed"
+NOTES = {
+    "indiv": "FEC bulk individual contributions (Schedule A itemized), 2025-2026 cycle; member itcont.txt",
+    "oth": "FEC bulk committee-to-committee transactions, 2025-2026 cycle; member itoth.txt",
+    "webk": "FEC bulk PAC and party summary (total receipts, coverage end date), 2025-2026 cycle",
+}
 MEMBER = {"indiv": "itcont.txt", "oth": "itoth.txt"}
 
 
@@ -42,18 +47,21 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="re-download and rebuild")
     args = ap.parse_args()
-    snapshot = date.today().isoformat()
     out = raw_dir() / "fec" / "parquet"
     out.mkdir(parents=True, exist_ok=True)
 
     ids = pl.read_csv(PROCESSED / "ie_spender_committees.csv")["committee_id"].to_list()
-    print(f"Spender committees: {len(ids)}; snapshot {snapshot}")
 
     zips = {
         name: download(BASE + f"{name}26.zip", f"fec/2026/{name}26.zip", license=LICENSE,
-                       force=args.force, notes=f"FEC bulk file {name}, 2025-2026 cycle")
+                       force=args.force, notes=NOTES[name])
         for name in ("indiv", "oth", "webk")
     }
+    # The snapshot is when the bulk files were downloaded (a cached download keeps its date),
+    # not today: the earliest retrieval of the three, from the manifest.
+    files = load_manifest()["files"]
+    snapshot = min(files[f"fec/2026/{n}26.zip"]["retrieved_at"] for n in zips)[:10]
+    print(f"Spender committees: {len(ids)}; bulk snapshot {snapshot}")
 
     with open_zip_member(zips["webk"]) as fh:
         webk = parse_webk(fh.read())
@@ -78,7 +86,7 @@ def main() -> None:
     cov = coverage(top, pl.concat([frames["indiv"], frames["oth"]]), webk).with_columns(
         snapshot_date=pl.lit(snapshot)
     )
-    cov.write_csv(PROCESSED / "receipts_coverage_top50.csv")
+    cov.write_csv(PROCESSED / "receipts_coverage_top50_bulk_only.csv")
     print(cov.group_by("status").len())
 
 

@@ -80,7 +80,8 @@ def stream_filter(
             buf.clear()
 
     for line in io.BufferedReader(fh, 1 << 20):  # type: ignore[arg-type]
-        if line[: line.find(b"|")] in wanted:
+        cut = line.find(b"|")
+        if cut != -1 and line[:cut] in wanted:
             buf.append(line if line.endswith(b"\n") else line + b"\n")
             if len(buf) >= batch_lines:
                 flush()
@@ -133,18 +134,26 @@ def normalise_receipts(raw: pl.DataFrame, source: str, snapshot_date: str) -> pl
     )
 
 
-def normalise_efile(rows: list[dict], snapshot_date: str) -> pl.DataFrame:
+def normalise_efile(
+    rows: list[dict], snapshot_date: str, *, latest_only: bool = True, cycle_only: bool = True
+) -> pl.DataFrame:
     """OpenFEC /schedules/schedule_a/efile/ results -> the same columns as `normalise_receipts`.
 
     Efile rows have no sub_id and no bulk-style transaction type (`line_number` is kept
-    instead, in the `line_number` column); they come from raw e-filings, ahead of FEC processing.
+    instead); they come from raw e-filings, ahead of FEC processing. The endpoint also
+    returns lines from superseded originals and from before the cycle, so by default only
+    rows of the most recent filing of each report (`filing.most_recent`) dated 2025-2026
+    are returned. Use `superseded_filings` on the unfiltered result to find the filings an
+    amendment replaced (`latest_only=False, cycle_only=False`).
     """
     def g(r, k):
         v = r.get(k)
         return None if v in ("", None) else v
 
-    recs = [
-        {
+    recs = []
+    for r in rows:
+        f = r.get("filing") or {}
+        recs.append({
             "committee_id": g(r, "committee_id"), "amendment_ind": g(r, "amendment_indicator"),
             "report_type": g(r, "report_type"), "election_pgi": None, "image_num": g(r, "image_number"),
             "transaction_type": None, "line_number": g(r, "line_number"),
@@ -156,16 +165,18 @@ def normalise_efile(rows: list[dict], snapshot_date: str) -> pl.DataFrame:
             "amount": g(r, "contribution_receipt_amount"), "other_id": None,
             "transaction_id": g(r, "transaction_id"), "filing_id": g(r, "file_number"),
             "memo_code": g(r, "memo_code"), "memo_text": g(r, "memo_text"), "sub_id": None,
-        }
-        for r in rows
-    ]
+            "filing_most_recent": bool(f.get("most_recent", True)),
+            "amendment_chain": [int(x) for x in (f.get("amendment_chain") or [])],
+            "coverage_start": g(f, "coverage_start_date"), "coverage_end": g(f, "coverage_end_date"),
+        })
     if not recs:
         return pl.DataFrame()
-    df = pl.DataFrame(recs, schema_overrides={"amount": pl.Float64, "filing_id": pl.Int64, "sub_id": pl.Int64},
+    df = pl.DataFrame(recs, schema_overrides={"amount": pl.Float64, "filing_id": pl.Int64, "sub_id": pl.Int64,
+                                              "amendment_chain": pl.List(pl.Int64)},
                       infer_schema_length=None, strict=False)
-    df = df.with_columns(pl.col(c).cast(pl.String) for c in df.columns
-                         if c not in ("amount", "filing_id", "sub_id"))
-    return df.with_columns(
+    keep_types = ("amount", "filing_id", "sub_id", "amendment_chain", "filing_most_recent")
+    df = df.with_columns(pl.col(c).cast(pl.String) for c in df.columns if c not in keep_types)
+    df = df.with_columns(
         pl.col("transaction_date_raw").str.slice(0, 10).str.to_date("%Y-%m-%d", strict=False).alias("transaction_date"),
     ).with_columns(
         (pl.col("memo_code") == "X").fill_null(False).alias("is_memo"),
@@ -174,26 +185,177 @@ def normalise_efile(rows: list[dict], snapshot_date: str) -> pl.DataFrame:
         pl.lit("efile").alias("source"), pl.lit("api_efile").alias("origin"),
         pl.lit(snapshot_date).str.to_date().alias("snapshot_date"),
     )
+    if latest_only:
+        df = df.filter(pl.col("filing_most_recent"))
+    if cycle_only:
+        df = df.filter(pl.col("in_cycle"))
+    return df
 
 
-def merge_sources(bulk: pl.DataFrame, extra: pl.DataFrame) -> pl.DataFrame:
-    """Union bulk rows with API rows, keeping one row per (committee_id, transaction_id).
+def superseded_filings(efile_all: pl.DataFrame) -> pl.DataFrame:
+    """(committee_id, filing_id) pairs that a newer filing replaced, from unfiltered efile rows.
 
-    Within a key the row with the highest filing_id wins (an amendment supersedes the
-    original), ties go to the bulk row. Rows with no transaction_id are never merged.
-    Bulk rows get origin 'bulk'. Columns missing on either side are filled with null.
+    A row of a non-latest filing marks its own filing; a row of the latest filing marks
+    every other filing in its amendment chain. The API's flags are not always consistent:
+    two filings of the same report (same committee, form and coverage period) can both say
+    `most_recent` with chains that do not name each other. Then only the highest filing
+    number is kept and the others are marked superseded too.
     """
-    b = bulk.with_columns(pl.lit("bulk").alias("origin")) if "origin" not in bulk.columns else bulk
-    df = pl.concat([b, extra], how="diagonal_relaxed") if extra.width else b
-    key = ["committee_id", "transaction_id"]
-    # Step by step (not one nested expression): nested window functions are very slow here.
-    df = df.with_columns(pl.col("filing_id").fill_null(-1).alias("_f"))
-    df = df.with_columns((pl.col("_f") == pl.col("_f").max().over(key)).alias("_latest"))
-    df = df.with_columns((pl.col("_latest") & (pl.col("origin") == "bulk")).any().over(key).alias("_bulk_latest"))
-    keep = pl.col("transaction_id").is_null() | (
-        pl.col("_latest") & ((pl.col("origin") == "bulk") | ~pl.col("_bulk_latest"))
+    if efile_all.is_empty():
+        return pl.DataFrame(schema={"committee_id": pl.String, "filing_id": pl.Int64})
+    old = efile_all.filter(~pl.col("filing_most_recent")).select("committee_id", "filing_id")
+    chain = (
+        efile_all.filter(pl.col("filing_most_recent")).select("committee_id", "filing_id", "amendment_chain")
+        .explode("amendment_chain").filter(pl.col("amendment_chain") != pl.col("filing_id"))
+        .select("committee_id", pl.col("amendment_chain").alias("filing_id"))
     )
-    return df.filter(keep).drop("_f", "_latest", "_bulk_latest")
+    report = ["committee_id", "_form", "coverage_start", "coverage_end"]
+    same_period = (
+        efile_all.filter(pl.col("filing_most_recent"))
+        .with_columns(pl.col("report_type").str.replace(r"[NAT]$", "").fill_null("").alias("_form"))
+        .drop_nulls(["coverage_start", "coverage_end", "filing_id"])
+        .select(*report, "filing_id").unique()
+        .filter(pl.col("filing_id") < pl.col("filing_id").max().over(report))
+        .select("committee_id", "filing_id")
+    )
+    return pl.concat([old, chain, same_period]).drop_nulls().unique()
+
+
+def within_summary_period(extra: pl.DataFrame, webk: pl.DataFrame) -> pl.DataFrame:
+    """Drop API rows from filings whose coverage ends after the committee's bulk summary
+    (webk CVG_END_DT), so itemized rows and the reported total cover the same period.
+    Rows of committees with no summary row, or with no coverage end, are kept."""
+    if extra.is_empty():
+        return extra
+    ends = webk.select(pl.col("CMTE_ID").alias("committee_id"), pl.col("CVG_END_DT").alias("_summary_end"))
+    out = extra.join(ends, on="committee_id", how="left").with_columns(
+        pl.col("coverage_end").str.slice(0, 10).str.to_date("%Y-%m-%d", strict=False).alias("_cov_end"))
+    keep = pl.col("_summary_end").is_null() | pl.col("_cov_end").is_null() | (pl.col("_cov_end") <= pl.col("_summary_end"))
+    return out.filter(keep).drop("_summary_end", "_cov_end")
+
+
+def amended_bulk_filings(bulk: pl.DataFrame, extra: pl.DataFrame) -> pl.DataFrame:
+    """(committee_id, filing_id) of bulk filings that a newer API amendment replaced, when
+    the API's amendment chain does not say so.
+
+    Seen on 2026-12-04 (C00928374): amendments filed after the bulk snapshot repeated the
+    lines of an older bulk report, and their chains did not name it. A bulk filing counts as
+    replaced when a newer API filing whose form is an amendment (report_type ending in A)
+    repeats at least one of its lines exactly (transaction id, amount and date) and its
+    coverage period holds the dates of all of the bulk filing's lines.
+    """
+    empty = pl.DataFrame(schema={"committee_id": pl.String, "filing_id": pl.Int64})
+    if extra.is_empty() or bulk.is_empty():
+        return empty
+    line = ["committee_id", "transaction_id", "amount", "transaction_date"]
+    amend = (
+        extra.filter(pl.col("report_type").str.ends_with("A") & pl.col("transaction_id").is_not_null())
+        .with_columns(pl.col("coverage_start").str.to_date(strict=False).alias("_cs"),
+                      pl.col("coverage_end").str.to_date(strict=False).alias("_ce"))
+        .drop_nulls(["_cs", "_ce"])
+    )
+    if amend.is_empty():
+        return empty
+    b = bulk.filter(pl.col("transaction_id").is_not_null())
+    pairs = (
+        b.select(*line, pl.col("filing_id").alias("bulk_filing"))
+        .join(amend.select(*line, pl.col("filing_id").alias("api_filing"), "_cs", "_ce"), on=line)
+        .filter(pl.col("api_filing") > pl.col("bulk_filing"))
+        .select("committee_id", "bulk_filing", "api_filing", "_cs", "_ce").unique()
+    )
+    if pairs.is_empty():
+        return empty
+    span = b.group_by("committee_id", pl.col("filing_id").alias("bulk_filing")).agg(
+        pl.col("transaction_date").min().alias("_d0"), pl.col("transaction_date").max().alias("_d1"))
+    return (
+        pairs.join(span, on=["committee_id", "bulk_filing"])
+        .filter((pl.col("_d0") >= pl.col("_cs")) & (pl.col("_d1") <= pl.col("_ce")))
+        .select("committee_id", pl.col("bulk_filing").alias("filing_id")).unique()
+    )
+
+
+def merge_sources(
+    bulk: pl.DataFrame, extra: pl.DataFrame, superseded: pl.DataFrame | None = None, stats: dict | None = None,
+) -> pl.DataFrame:
+    """Union bulk rows with API (efile) rows without touching the bulk rows' own duplicates.
+
+    Transaction ids are not unique across reports, so bulk is never deduped against bulk
+    (its sub_id is the unique key). Only:
+      - bulk and API rows of a filing that an amendment replaced (`superseded`) are dropped;
+      - an API row is dropped when bulk already has the same (committee_id, transaction_id,
+        filing_id): the same line of the same report. Bulk wins;
+      - an API row is dropped when bulk has the same (committee_id, transaction_id) in a
+        newer filing: bulk already carries a later version of that report;
+      - an API row is dropped when surviving bulk rows have the same transaction (committee,
+        transaction id, amount and date), whatever the filing.
+    API rows are assumed already filtered to the latest filings (`normalise_efile`).
+    Bulk rows get origin 'bulk'. If `stats` is given, it is filled with the number of rows
+    each rule dropped, so a run can show them.
+    """
+    st = stats if stats is not None else {}
+    b = bulk.with_columns(pl.lit("bulk").alias("origin")) if "origin" not in bulk.columns else bulk
+    sup_keys = ["committee_id", "filing_id"]
+    n = b.height
+    if superseded is not None and superseded.height:
+        b = b.join(superseded.select(sup_keys), on=sup_keys, how="anti")
+    st["bulk_superseded"] = n - b.height
+    if not extra.width:
+        return b
+    keys = ["committee_id", "transaction_id", "filing_id"]
+    api = extra.drop("amendment_chain", strict=False)
+    n = api.height
+    if superseded is not None and superseded.height:
+        api = api.join(superseded.select(sup_keys), on=sup_keys, how="anti")
+    st["api_superseded"] = n - api.height
+    has_tid = pl.col("transaction_id").is_not_null()
+    bulk_keys = b.filter(pl.col("transaction_id").is_not_null()).select(keys).unique()
+    newest_bulk = bulk_keys.group_by("committee_id", "transaction_id").agg(pl.col("filing_id").max().alias("_bulk_f"))
+    api_t = api.filter(has_tid)
+    n = api_t.height
+    api_t = api_t.unique(subset=keys, keep="first", maintain_order=True)
+    st["api_duplicate_lines"] = n - api_t.height
+    n = api_t.height
+    api_t = api_t.join(bulk_keys, on=keys, how="anti")
+    st["api_same_line_in_bulk"] = n - api_t.height
+    n = api_t.height
+    api_t = (
+        api_t.join(newest_bulk, on=["committee_id", "transaction_id"], how="left")
+        .filter(pl.col("_bulk_f").is_null() | (pl.col("_bulk_f") < pl.col("filing_id")))
+        .drop("_bulk_f")
+    )
+    st["api_older_than_bulk"] = n - api_t.height
+    # Safety net: the same transaction (id, amount, date) already in surviving bulk rows.
+    line = ["committee_id", "transaction_id", "amount", "transaction_date"]
+    n = api_t.height
+    api_t = api_t.join(b.filter(pl.col("transaction_id").is_not_null()).select(line).unique(), on=line, how="anti")
+    st["api_same_transaction_in_bulk"] = n - api_t.height
+    api = pl.concat([api_t, api.filter(~has_tid)], how="diagonal_relaxed")
+    return pl.concat([b, api], how="diagonal_relaxed")
+
+
+RECEIPT_FILES = {
+    "individual": "receipts_individual_2026.parquet",
+    "committee": "receipts_committee_2026.parquet",
+    "api_efile": "receipts_api_efile_2026.parquet",
+    "superseded": "receipts_superseded_filings_2026.parquet",
+}
+
+
+def load_receipts(pq_dir) -> pl.DataFrame:
+    """The merged receipts table as the coverage check saw it, rebuilt from disk.
+
+    Do not concatenate the receipts Parquet files by hand: bulk still holds filings that an
+    amendment replaced. This drops them (superseded list written by 41_fec_api_receipts.py)
+    and appends the API rows, which are already deduplicated against bulk.
+    """
+    from pathlib import Path
+    d = Path(pq_dir)
+    bulk = pl.concat([pl.read_parquet(d / RECEIPT_FILES["individual"]),
+                      pl.read_parquet(d / RECEIPT_FILES["committee"])], how="diagonal_relaxed")
+    sup_path, api_path = d / RECEIPT_FILES["superseded"], d / RECEIPT_FILES["api_efile"]
+    sup = pl.read_parquet(sup_path) if sup_path.exists() else None
+    b = merge_sources(bulk, pl.DataFrame(), sup)
+    return pl.concat([b, pl.read_parquet(api_path)], how="diagonal_relaxed") if api_path.exists() else b
 
 
 def receipts_only(df: pl.DataFrame) -> pl.DataFrame:
@@ -221,7 +383,7 @@ def top_spenders(ie: pl.DataFrame, n: int = 50, outlier: float = 100_000_000) ->
     return (
         ie.filter(pl.col("committee_id").is_not_null() & (pl.col("amount").abs() < outlier))
         .group_by("committee_id")
-        .agg(pl.col("committee_name").first(), pl.col("amount").sum().alias("ie_amount"))
+        .agg(pl.col("committee_name").min(), pl.col("amount").sum().alias("ie_amount"))
         .sort(["ie_amount", "committee_id"], descending=[True, False])
         .head(n)
     )
